@@ -15,7 +15,15 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const story = storyById(id);
-  return story ? { title: `${story.headline} · AIGIS`, description: story.dek } : {};
+  if (!story) return {};
+  const title = `${story.headline} · AIGIS`;
+  const image = { url: `/samples/${id}/og.jpg`, width: 1200, height: 630, alt: story.headline };
+  return {
+    title,
+    description: story.dek,
+    openGraph: { type: "article", siteName: "AIGIS", title, description: story.dek, url: `/gallery/${id}`, images: [image] },
+    twitter: { card: "summary_large_image", title, description: story.dek, images: [image] },
+  };
 }
 
 export default async function StoryLanding({ params }: { params: Promise<{ id: string }> }) {

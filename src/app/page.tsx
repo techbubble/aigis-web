@@ -16,7 +16,7 @@ export default async function Home() {
 
         <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
           <div className="flex items-center gap-3">
-            <Logo size={56} />
+            <Logo size={56} spin />
             <span className="text-2xl font-semibold tracking-[0.2em] md:text-3xl">AIGIS</span>
           </div>
           <LandingNav user={user && { email: user.email, name: user.name }} />
@@ -28,9 +28,9 @@ export default async function Home() {
               Maps that <span className="font-serif-display font-normal italic text-glow">think.</span>
             </h1>
             <p className="mx-auto mt-7 max-w-none text-xl leading-relaxed text-mist md:text-2xl">
-              Geographic intelligence from the documents you already have. Drop in research, reports and spreadsheets;
-              AIGIS puts every located, dated fact on a timeline map, analyzes whatever window you select, pulls in the
-              outside context you approve, and tells you what it means.
+              AIGIS surfaces the insights hidden in your information. Drop in research, reports and spreadsheets: it puts
+              every located, dated fact on a timeline map, finds the turns, clusters and contradictions no one has
+              connected yet, and explains what they mean for whatever place and time you select.
             </p>
           </div>
           {/* The pipeline, animated: documents in, extraction in the middle, events landing on the globe. */}

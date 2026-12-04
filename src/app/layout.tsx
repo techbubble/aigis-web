@@ -8,9 +8,15 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
+const description = "AIGIS surfaces new insights from data and reports: what changed, where, and why, on a timeline map. Explore the gallery or bring your own documents.";
+
 export const metadata: Metadata = {
-  title: "AIGIS",
-  description: "AI-native geospatial intelligence: turn documents, spreadsheets, images and news into animated time-series maps.",
+  metadataBase: new URL("https://aigis.studio"),
+  title: "AIGIS · Maps that think",
+  description,
+  applicationName: "AIGIS",
+  openGraph: { type: "website", siteName: "AIGIS", title: "AIGIS · Maps that think", description, url: "/" },
+  twitter: { card: "summary_large_image", title: "AIGIS · Maps that think", description },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+<style>.s{stroke:#1769ff}.d{fill:#8b3dff}@media (prefers-color-scheme:dark){.s{stroke:#6ea2ff}.d{fill:#b388ff}}</style>
+<circle class="s" cx="16" cy="16" r="13.6" stroke-width="2.6"/>
+<ellipse class="s" cx="16" cy="16" rx="4.6" ry="13.6" stroke-width="1.9"/>
+<path class="s" d="M2.4 16h27.2" stroke-width="1.9"/>
+<circle class="d" cx="21.4" cy="10.6" r="4.1"/>
+</svg>
