@@ -17,7 +17,7 @@ export default async function Home() {
         <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
           <div className="flex items-center gap-3">
             <Logo size={56} spin />
-            <span className="text-2xl font-semibold tracking-[0.2em] md:text-3xl">AIGIS</span>
+            <span className="text-2xl font-semibold tracking-[0.2em] md:text-3xl">TELLIGIS</span>
           </div>
           <LandingNav user={user && { email: user.email, name: user.name }} />
         </header>
@@ -28,7 +28,7 @@ export default async function Home() {
               Maps that <span className="font-serif-display font-normal italic text-glow">think.</span>
             </h1>
             <p className="mx-auto mt-7 max-w-none text-xl leading-relaxed text-mist md:text-2xl">
-              AIGIS surfaces the insights hidden in your information. Drop in research, reports and spreadsheets: it puts
+              Telligis surfaces the insights hidden in your information. Drop in research, reports and spreadsheets: it puts
               every located, dated fact on a timeline map, finds the turns, clusters and contradictions no one has
               connected yet, and explains what they mean for whatever place and time you select.
             </p>
@@ -36,7 +36,7 @@ export default async function Home() {
           {/* The pipeline, animated: documents in, extraction in the middle, events landing on the globe. */}
           <div className="relative -mx-6 mt-6 pb-10 md:mx-0 md:mt-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/workflow-hero.svg" alt="Documents flow through extraction into events that land on an animated globe" className="block w-full" width={1200} height={470} />
+            <img src="/workflow-hero.svg?v=telligis" alt="Documents flow through extraction into events that land on an animated globe" className="block w-full" width={1200} height={470} />
           </div>
         </div>
       </section>
@@ -53,7 +53,7 @@ export default async function Home() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-dim">
           <div className="flex items-center gap-2">
-            <Logo size={18} /> AIGIS · geographic intelligence
+            <Logo size={18} /> Telligis · geographic intelligence
           </div>
           <div>Models via Vercel AI Gateway · OpenFreeMap tiles · Photon and Nominatim geocoding (OpenStreetMap)</div>
         </div>

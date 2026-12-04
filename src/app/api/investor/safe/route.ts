@@ -19,7 +19,7 @@ export async function GET(req: Request) {
   const pdf = await renderSafePdf(
     sample ? { name: "Jane Q. Investor", address: "100 Market St, San Francisco, CA 94105", amount: "25000", date: "2026-11-16", email: "jane@example.com", signature: "Jane Q. Investor", signedAt: new Date().toISOString(), ip: "203.0.113.5" } : null,
   );
-  return new Response(new Uint8Array(pdf), { headers: { "content-type": "application/pdf", "content-disposition": 'attachment; filename="AIGIS-SAFE.pdf"', "cache-control": "no-store" } });
+  return new Response(new Uint8Array(pdf), { headers: { "content-type": "application/pdf", "content-disposition": 'attachment; filename="Telligis-SAFE.pdf"', "cache-control": "no-store" } });
 }
 
 // POST: a completed Appendix A. Renders the executed agreement, stores it,
@@ -53,7 +53,7 @@ export async function POST(req: Request) {
 
   const text = `${name},
 
-Thank you for investing in AIGIS. Attached is your executed Simple Agreement for Future Equity (SAFE) with ${SAFE.company} as a PDF.
+Thank you for investing in Telligis. Attached is your executed Simple Agreement for Future Equity (SAFE) with ${SAFE.company} as a PDF.
 
 Purchase Amount: ${fmtAmount(amount)}
 Date of Agreement: ${fmtDate(date)}
@@ -72,7 +72,7 @@ ${SAFE.address}
     await sendMail(email, SAFE.subject, text, {
       cc: SAFE.cc,
       attachments: [
-        { filename: "AIGIS-SAFE.pdf", content: pdf, contentType: "application/pdf" },
+        { filename: "Telligis-SAFE.pdf", content: pdf, contentType: "application/pdf" },
         { filename: SAFE.wirePdfName, content: wire, contentType: "application/pdf" },
       ],
     });

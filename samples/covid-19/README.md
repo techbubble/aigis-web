@@ -1,6 +1,6 @@
 # COVID-19: the first 90 days
 
-Demo sources for AIGIS: the spread of COVID-19 from a market in Wuhan to a pandemic, 31 December 2019 to 21 April 2020. Drop any or all of these into Studio.
+Demo sources for Telligis: the spread of COVID-19 from a market in Wuhan to a pandemic, 31 December 2019 to 21 April 2020. Drop any or all of these into Studio.
 
 - first_cases_and_deaths_by_region.csv: 467 rows, the date each country or province reported its first confirmed case and its first death, with coordinates and the cumulative count reached by 21 April 2020 as the value. Plays back as the spread across the map.
 - weekly_cases_top30_countries.xlsx: 420 rows, weekly cumulative and new cases and deaths for the 30 most affected countries, so marker sizes grow week by week.

@@ -4,10 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AccountMenu, type SessionUser } from "./AccountMenu";
 
-const LINKS = [
-  { href: "/investor", label: "Investor" },
-];
-
 // The landing header's navigation: inline links on wide screens, a
 // hamburger that drops a panel on phones.
 export function LandingNav({ user }: { user: SessionUser }) {
@@ -23,11 +19,6 @@ export function LandingNav({ user }: { user: SessionUser }) {
   return (
     <>
       <nav className="hidden items-center gap-8 text-lg text-mist md:flex md:text-xl">
-        {LINKS.map((l) => (
-          <Link key={l.href} href={l.href} className="hover:text-fog">
-            {l.label}
-          </Link>
-        ))}
         <Link href="/studio" className="rounded-full bg-glow px-6 py-2 text-base font-semibold text-ink shadow-[0_8px_24px_-10px_rgba(23,105,255,0.45)] transition hover:opacity-90">
           New story
         </Link>
@@ -46,11 +37,6 @@ export function LandingNav({ user }: { user: SessionUser }) {
       {open && (
         <div className="absolute inset-x-0 top-full z-40 px-6 pb-4 md:hidden">
           <div className="flex flex-col overflow-hidden rounded-2xl border border-line bg-ink-2 text-lg shadow-2xl">
-            {LINKS.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-line px-5 py-4 text-fog last:border-b-0 hover:bg-fog/10">
-                {l.label}
-              </Link>
-            ))}
             <div className="flex items-center justify-between px-5 py-4">
               <Link href="/studio" onClick={() => setOpen(false)} className="rounded-full bg-glow px-6 py-2 text-base font-semibold text-ink hover:opacity-90">
                 New story

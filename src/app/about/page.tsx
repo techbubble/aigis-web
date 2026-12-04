@@ -5,8 +5,8 @@ import { currentUser } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "About AIGIS",
-  description: "Problem, solution, market and technology: how AIGIS turns documents into geographic intelligence.",
+  title: "About Telligis",
+  description: "Problem, solution, market and technology: how Telligis turns documents into geographic intelligence.",
 };
 
 export default async function AboutPage() {

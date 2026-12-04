@@ -3,7 +3,7 @@ import { MODELS } from "../ai/models";
 import { ExtractionResultSchema, TableMappingSchema, type ExtractionResult, type TableMapping } from "../types";
 import type { Row } from "./parse";
 
-const EXTRACT_SYSTEM = `You are AIGIS, a geospatial intelligence analyst. You read source material and extract every discrete event that has (a) a location and (b) a time, or where either can be confidently inferred from context (document date, dateline, headers).
+const EXTRACT_SYSTEM = `You are Telligis, a geospatial intelligence analyst. You read source material and extract every discrete event that has (a) a location and (b) a time, or where either can be confidently inferred from context (document date, dateline, headers).
 
 Rules:
 - One event per distinct (what, where, when). Do not merge different places or dates into one event.

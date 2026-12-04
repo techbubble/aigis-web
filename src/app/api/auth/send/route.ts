@@ -10,7 +10,7 @@ export async function POST(req: Request) {
   if (!email) return Response.json({ error: "Enter a valid email address" }, { status: 400 });
   const { code, token } = issueCode(email);
   try {
-    await sendMail(email, `${code} is your AIGIS sign-in code`, `Your AIGIS sign-in code is ${code}. It expires in 10 minutes.\n\nIf you did not ask for it, ignore this message.`);
+    await sendMail(email, `${code} is your Telligis sign-in code`, `Your Telligis sign-in code is ${code}. It expires in 10 minutes.\n\nIf you did not ask for it, ignore this message.`);
   } catch (err) {
     console.error("[auth] send failed", err);
     return Response.json({ error: "The code could not be sent. Try again in a moment." }, { status: 502 });

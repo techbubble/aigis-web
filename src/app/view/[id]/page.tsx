@@ -11,24 +11,24 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const story = id.startsWith("sample-") ? storyById(id.slice(7)) : null;
   if (story) {
-    const title = `${story.headline} · AIGIS`;
+    const title = `${story.headline} · Telligis`;
     const image = { url: `/samples/${story.id}/og.jpg`, width: 1200, height: 630, alt: story.headline };
     return {
       title,
       description: story.dek,
-      openGraph: { type: "article", siteName: "AIGIS", title, description: story.dek, url: `/view/${id}`, images: [image] },
+      openGraph: { type: "article", siteName: "Telligis", title, description: story.dek, url: `/view/${id}`, images: [image] },
       twitter: { card: "summary_large_image", title, description: story.dek, images: [image] },
     };
   }
   const ds = await loadDataset(id).catch(() => null);
   if (!ds) return {};
-  const title = `${ds.name} · AIGIS`;
-  const site = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "AIGIS: maps that think" };
-  const description = `${ds.events.length.toLocaleString("en-US")} located, dated events on a timeline map. Select a window and AIGIS explains what changed.`;
+  const title = `${ds.name} · Telligis`;
+  const site = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Telligis: maps that think" };
+  const description = `${ds.events.length.toLocaleString("en-US")} located, dated events on a timeline map. Select a window and Telligis explains what changed.`;
   return {
     title,
     description,
-    openGraph: { type: "article", siteName: "AIGIS", title, description, url: `/view/${id}`, images: [site] },
+    openGraph: { type: "article", siteName: "Telligis", title, description, url: `/view/${id}`, images: [site] },
     twitter: { card: "summary_large_image", title, description, images: [site] },
   };
 }

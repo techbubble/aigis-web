@@ -76,7 +76,7 @@ function build(withBg, land) {
     o.push(`<text x="${x}" y="438" fill="#e5e9f0" font-size="17" text-anchor="middle"><tspan font-weight="700">${verb}</tspan><tspan fill="#aab3c2"> ${detail}</tspan></text>`);
   };
   cap(200, "ANY DOCUMENT", "Read", "PDF, XLSX, CSV, images, text");
-  cap(mx, "AIGIS", "Extract", "place, time, magnitude");
+  cap(mx, "TELLIGIS", "Extract", "place, time, magnitude");
   cap(gx, "ANIMATED MAP", "Discover", "bursts, hotspots, lead/lag");
 
   DOCS.forEach(([label, color, y, b]) => {

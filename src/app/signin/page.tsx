@@ -20,7 +20,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
       <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center px-6 py-6">
         <Link href="/" className="flex items-center gap-3">
           <Logo size={44} />
-          <span className="text-xl font-semibold tracking-[0.2em]">AIGIS</span>
+          <span className="text-xl font-semibold tracking-[0.2em]">TELLIGIS</span>
         </Link>
       </header>
       <div className="relative z-10 flex flex-1 items-center justify-center px-6 pb-24">

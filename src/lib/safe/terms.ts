@@ -15,7 +15,7 @@ export const SAFE = {
   // The email that carries the executed copy.
   mailCompany: "Xibit Corporation",
   cc: "nik@kalyani.ventures",
-  subject: "AIGIS SAFE Agreement",
+  subject: "Telligis SAFE Agreement",
   // How to fund: ACH and wire from the bank details PDF. Other options are
   // sent only in the agreement email, never shown on the site.
   wirePdf: "/investor/xibit-wire-details.pdf",

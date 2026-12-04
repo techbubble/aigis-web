@@ -66,7 +66,7 @@ export function About({ user }: { user: SessionUser }) {
         <div className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
           <Link href="/" className="flex items-center gap-3">
             <Logo size={56} />
-            <span className="text-2xl font-semibold tracking-[0.2em] md:text-3xl">AIGIS</span>
+            <span className="text-2xl font-semibold tracking-[0.2em] md:text-3xl">TELLIGIS</span>
           </Link>
           <LandingNav user={user} />
         </div>
@@ -104,7 +104,7 @@ export function About({ user }: { user: SessionUser }) {
               Maps that <span className="font-serif-display font-normal italic text-glow">think.</span>
             </h1>
             <p className="mx-auto mt-7 max-w-none text-xl leading-relaxed text-mist md:text-2xl">
-              Geographic intelligence from the documents you already have. Drop in research, reports and spreadsheets; AIGIS puts every located, dated fact on a timeline map, analyzes whatever window you select, pulls in the outside context you approve, and tells you what it means.
+              Geographic intelligence from the documents you already have. Drop in research, reports and spreadsheets; Telligis puts every located, dated fact on a timeline map, analyzes whatever window you select, pulls in the outside context you approve, and tells you what it means.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Link href="/#gallery" className="inline-flex h-14 w-56 items-center justify-center rounded-full border-2 border-glow bg-glow text-lg font-semibold text-ink shadow-[0_8px_24px_-10px_rgba(23,105,255,0.45)] transition hover:opacity-90">
@@ -114,7 +114,7 @@ export function About({ user }: { user: SessionUser }) {
           </div>
           <div className="chapter-in relative -mx-6 mt-6 pb-10 md:mx-0 md:mt-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/workflow-hero.svg" alt="Documents flow through extraction into events that land on an animated globe" className="block w-full" width={1200} height={470} />
+            <img src="/workflow-hero.svg?v=telligis" alt="Documents flow through extraction into events that land on an animated globe" className="block w-full" width={1200} height={470} />
           </div>
         </div>
       </section>
@@ -147,7 +147,7 @@ export function About({ user }: { user: SessionUser }) {
         eyebrow="Drop in documents, get intelligence"
         title={
           <>
-            AIGIS reads the files, maps every <em>located, dated</em> fact, and analyzes whatever <em>window</em> you select.
+            Telligis reads the files, maps every <em>located, dated</em> fact, and analyzes whatever <em>window</em> you select.
           </>
         }
         figure={<SolutionFigure />}
@@ -155,8 +155,8 @@ export function About({ user }: { user: SessionUser }) {
         <ul>
           <li>Any input: PDF, CSV, XLSX, Markdown, photos, scans and charts. Every event gets place, time, value and a confidence score.</li>
           <li>Select a span on the timeline and get a briefing: what is inside it, how it compares with the span before, what it may mean.</li>
-          <li>At ingest AIGIS proposes the outside sources that would explain the data. Switch them on and the analysis goes deeper, with citations.</li>
-          <li>Ask in plain language; AIGIS answers with evidence from the data and the outside world, and moves the map itself.</li>
+          <li>At ingest Telligis proposes the outside sources that would explain the data. Switch them on and the analysis goes deeper, with citations.</li>
+          <li>Ask in plain language; Telligis answers with evidence from the data and the outside world, and moves the map itself.</li>
         </ul>
       </Chapter>
 
@@ -175,7 +175,7 @@ export function About({ user }: { user: SessionUser }) {
       >
         <ul>
           <li>Geospatial analytics: about 100 billion dollars a year, growing 11 to 13 percent, built for trained GIS users.</li>
-          <li>AIGIS moves the starting line: anyone with a folder of documents gets the map, the analysis and the conversation.</li>
+          <li>Telligis moves the starting line: anyone with a folder of documents gets the map, the analysis and the conversation.</li>
           <li>Housing and mortgage analysts, insurers, supply chain teams, public health, newsrooms, researchers, policy staff: anyone whose questions start with where and when.</li>
         </ul>
       </Chapter>

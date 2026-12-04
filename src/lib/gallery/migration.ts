@@ -9,7 +9,7 @@ export const sample: Sample = {
   id: "migration",
   title: "Where Americans Are Moving",
   tagline: "Census county estimates + Census Bureau analysis",
-  blurb: "Net domestic migration for the 465 U.S. counties with 150,000 or more residents, every year from 2011 to 2025, from the Census Bureau's county population estimates, read with the Bureau's Vintage 2025 county release and its analysis of domestic migration hot spots. Select any window and AIGIS shows which counties gained and lost movers, by how much, and what the reports say about why.",
+  blurb: "Net domestic migration for the 465 U.S. counties with 150,000 or more residents, every year from 2011 to 2025, from the Census Bureau's county population estimates, read with the Bureau's Vintage 2025 county release and its analysis of domestic migration hot spots. Select any window and Telligis shows which counties gained and lost movers, by how much, and what the reports say about why.",
   files: [
     "census_county_domestic_migration_2011_2025.csv",
     "census_vintage2025_county_estimates_release.pdf",

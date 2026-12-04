@@ -129,7 +129,7 @@ export type Dataset = {
   insights?: Insight[];
   // Outside sources the ingest proposed for deeper analysis; the user turns them on.
   contexts?: ContextTopic[];
-  // What AIGIS found across the whole story: patterns and connections, written
+  // What Telligis found across the whole story: patterns and connections, written
   // by the model over computed evidence. The first thing a viewer reads.
   discoveries?: Discovery[];
   // Studio settings, chosen by the creator and shown as-is to viewers.

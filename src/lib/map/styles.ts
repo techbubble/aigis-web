@@ -686,7 +686,7 @@ export function buildStyle(theme: Theme): StyleSpecification {
 
   return {
     version: 8,
-    name: `AIGIS ${t.name}`,
+    name: `Telligis ${t.name}`,
     glyphs: GLYPHS,
     sources: {
       openmaptiles: {

@@ -11,7 +11,7 @@ export default function VisionPage() {
       </div>
       <h1 className="mt-3 text-balance text-4xl font-semibold leading-tight tracking-tight md:text-5xl">Every document holds an insight nobody has found yet.</h1>
       <p className="mt-6 text-xl leading-relaxed text-mist">
-        Research reports, filings, spreadsheets and news hold more than any reader takes from them: the market that turned before the report said so, the cluster no one connected, the claim the numbers contradict. AIGIS exists to surface those insights. It reads the files, places every located, dated fact on a timeline map, and finds what changed, where and why, before you think to ask. The map is how you see the insight; the insight is the product.
+        Research reports, filings, spreadsheets and news hold more than any reader takes from them: the market that turned before the report said so, the cluster no one connected, the claim the numbers contradict. Telligis exists to surface those insights. It reads the files, places every located, dated fact on a timeline map, and finds what changed, where and why, before you think to ask. The map is how you see the insight; the insight is the product.
       </p>
 
       <Section title="The problem">
@@ -19,12 +19,12 @@ export default function VisionPage() {
         <p>Asking a map questions is now routine; every chat product can do it. Getting an answer that counts the evidence, checks the outside world and states a hypothesis is not. That gap is the product.</p>
       </Section>
 
-      <Section title="What AIGIS does">
+      <Section title="What Telligis does">
         <ul>
           <li><b>Ingest anything.</b> PDF, CSV, XLSX, Markdown, scans, photos and charts. Tables are column-mapped once by a model and converted row by row; prose is read for every event with a place and a time. Every event gets coordinates, a time, a value, a category and a confidence score, with the source quote attached.</li>
           <li><b>Surface what is new.</b> A deterministic pattern engine scores bursts, hotspots and outliers. A discovery pass then reads the whole set for turning points, divergences, leaders and laggards, and connections between what the documents claimed and what the numbers did.</li>
-          <li><b>Brief the window.</b> Whatever region the map shows and whatever span the timeline selects, AIGIS computes the statistics and writes a briefing: a verdict, findings as cards ranked by priority, each with its dates, its places and the number that proves it.</li>
-          <li><b>Go deeper.</b> At ingest AIGIS proposes the outside sources that would explain the data: a rate series, a jobs index, a weather record. Switch one on and the briefing researches it live, with citations.</li>
+          <li><b>Brief the window.</b> Whatever region the map shows and whatever span the timeline selects, Telligis computes the statistics and writes a briefing: a verdict, findings as cards ranked by priority, each with its dates, its places and the number that proves it.</li>
+          <li><b>Go deeper.</b> At ingest Telligis proposes the outside sources that would explain the data: a rate series, a jobs index, a weather record. Switch one on and the briefing researches it live, with citations.</li>
           <li><b>Ask.</b> A conversation that answers with evidence and moves the map to show it. Secondary by design: the product surfaces the insight before the question is asked.</li>
         </ul>
       </Section>
@@ -34,7 +34,7 @@ export default function VisionPage() {
       </Section>
 
       <Section title="Who it is for">
-        <p>Geospatial analytics is roughly a hundred-billion-dollar market growing eleven to thirteen percent a year, nearly all of it sold to trained GIS users. AIGIS moves the starting line to anyone with a folder of documents and a question that begins with where and when: housing and mortgage analysts, insurers, supply chain teams, public health, newsrooms, researchers, policy staff.</p>
+        <p>Geospatial analytics is roughly a hundred-billion-dollar market growing eleven to thirteen percent a year, nearly all of it sold to trained GIS users. Telligis moves the starting line to anyone with a folder of documents and a question that begins with where and when: housing and mortgage analysts, insurers, supply chain teams, public health, newsrooms, researchers, policy staff.</p>
         <p>The first wedge is financial and economic research. The public gallery shows it on {SAMPLES.length} stories built from government data and reports across AI, housing, energy and trade: Freddie Mac and FHFA house prices, EIA power data, Census trade flows, state AI legislation. Each turns thousands of readings and a handful of reports into one intelligent map. Every analyst desk that reads these sources is a seat.</p>
       </Section>
 

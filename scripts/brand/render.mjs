@@ -158,7 +158,7 @@ p{margin-top:28px;font-size:29px;line-height:1.35;color:#475569;width:560px}
 <div class="globe"><img src="${svgUrl(heroGlobe())}" width="472" height="472"></div>
 ${cardHtml}
 <div class="left">
-<div class="brand"><img src="${svgUrl(mark())}"><b>AIGIS</b></div>
+<div class="brand"><img src="${svgUrl(mark())}"><b>TELLIGIS</b></div>
 <h1>Maps that <em>think.</em></h1>
 <p>Surfaces the insights hidden in your data and reports, on a map.</p>
 <div class="foot"><span class="chip n">${count} stories</span>${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
@@ -194,7 +194,7 @@ h1{margin-top:20px;font-size:${size}px;line-height:1.04;font-weight:600;letter-s
 <img class="bg" src="${await dataUrl(photo(s.id))}">
 <div class="shade"></div><div class="shade2"></div>
 <div class="wrap">
-<div class="brand"><img src="${svgUrl(mark({ stroke: "#ffffff", dot: "#a98bff", faint: 0.75 }))}"><b>AIGIS</b><i>Gallery</i></div>
+<div class="brand"><img src="${svgUrl(mark({ stroke: "#ffffff", dot: "#a98bff", faint: 0.75 }))}"><b>TELLIGIS</b><i>Gallery</i></div>
 <span class="chip">${esc(s.topic)}</span>
 <h1>${esc(story.headline)}</h1>
 <div class="stats">${stats}</div>

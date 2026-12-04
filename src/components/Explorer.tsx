@@ -10,6 +10,7 @@ import { MapView } from "./MapView";
 import { Timeline } from "./Timeline";
 import { DetailPanel } from "./DetailPanel";
 import { ChatPanel, type ChatHandle } from "./ChatPanel";
+import { AskBar } from "./AskBar";
 import { DesignPanel } from "./DesignPanel";
 import { SourcesPanel, type LibraryItem } from "./SourcesPanel";
 import { Logo } from "@/components/Logo";
@@ -86,7 +87,7 @@ export function Explorer({
   const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia("(min-width: 768px)").matches, () => true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const panelOpen = wide || mobileOpen;
-  // The chat input is made as tall as the timeline bar so the two line up.
+  // The timeline's height, so the ask bar and the map padding sit above it.
   const timelineRef = useRef<HTMLDivElement>(null);
   const [timelineH, setTimelineH] = useState(0);
   useEffect(() => {
@@ -97,6 +98,9 @@ export function Explorer({
     return () => ro.disconnect();
   }, [hasEvents]);
   const chatRef = useRef<ChatHandle | null>(null);
+  const [chatBusy, setChatBusy] = useState(false);
+  // Room the ask bar takes above the timeline (bar plus gap).
+  const askH = isNew ? 0 : 56;
   const [themeId, setThemeId] = useState(defaultTheme);
   const [marker, setMarker] = useState<MarkerStyle>({ ...DEFAULT_MARKER, ...(dataset.marker ?? {}) });
   const markerColor = marker.color;
@@ -229,7 +233,7 @@ export function Explorer({
           cursor={pTo}
           insetLeft={wide && selected ? 380 : 0}
           insetRight={wide && panelOpen ? 412 : 0}
-          insetBottom={hasEvents ? timelineH + 12 : 0}
+          insetBottom={(hasEvents ? timelineH + 12 : 0) + askH}
           from={pFrom}
           to={pTo}
           highlight={highlight}
@@ -251,7 +255,7 @@ export function Explorer({
           actions on the right collapse into a menu on small screens. */}
       <header className="absolute inset-x-0 top-0 z-30 grid h-14 grid-cols-[auto_1fr_auto] items-center gap-2 border-b border-line bg-ink/85 px-3 backdrop-blur md:grid-cols-[1fr_auto_1fr]">
         <Link href="/" className="flex items-center gap-2.5 justify-self-start text-lg font-semibold tracking-[0.14em] hover:text-glow">
-          <Logo size={40} /> <span className="hidden sm:inline">AIGIS</span>
+          <Logo size={40} /> <span className="hidden sm:inline">TELLIGIS</span>
         </Link>
 
         <div ref={switcherRef} className="relative min-w-0 justify-self-center">
@@ -365,9 +369,33 @@ export function Explorer({
         </div>
       )}
 
+      {/* Phones: an always-visible switch between the map and the panel. */}
+      {tabs.length > 0 && (
+        <div className="absolute left-1/2 top-16 z-40 -translate-x-1/2 md:hidden">
+          <div role="tablist" aria-label="Show" className="flex rounded-full border border-line bg-ink/95 p-1 text-sm font-semibold shadow-[0_8px_24px_-10px_rgba(15,23,42,0.35)] backdrop-blur">
+            <button
+              role="tab"
+              aria-selected={!mobileOpen}
+              onClick={() => setMobileOpen(false)}
+              className={`rounded-full px-5 py-1.5 transition ${!mobileOpen ? "bg-glow text-ink" : "text-mist hover:text-fog"}`}
+            >
+              Map
+            </button>
+            <button
+              role="tab"
+              aria-selected={mobileOpen}
+              onClick={() => (!studio && !isNew && setPanel("chat"), setMobileOpen(true), setSelectedId(null))}
+              className={`rounded-full px-5 py-1.5 transition ${mobileOpen ? "bg-glow text-ink" : "text-mist hover:text-fog"}`}
+            >
+              {studio ? "Studio" : "Intelligence"}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Caption */}
       {caption && (
-        <div className="pointer-events-none absolute left-1/2 top-16 z-10 -translate-x-1/2">
+        <div className="pointer-events-none absolute left-1/2 top-[7rem] z-10 -translate-x-1/2 md:top-16">
           <div className="rounded-full border border-glow/40 bg-ink/85 px-4 py-1.5 text-sm text-fog backdrop-blur">{caption}</div>
         </div>
       )}
@@ -376,7 +404,7 @@ export function Explorer({
 
       {/* Right panel */}
       <aside
-        className={`absolute right-0 top-0 z-20 flex h-full w-[400px] max-w-[92vw] flex-col border-l border-line bg-ink/95 pt-14 backdrop-blur transition-[translate,visibility] duration-300 ${
+        className={`absolute right-0 top-0 z-20 flex h-full w-[400px] max-w-full flex-col border-l border-line bg-ink/95 pt-[6.75rem] backdrop-blur md:max-w-[92vw] md:pt-14 transition-[translate,visibility] duration-300 ${
           panelOpen ? "translate-x-0" : "invisible translate-x-full"
         }`}
         inert={!panelOpen}
@@ -404,7 +432,7 @@ export function Explorer({
         <div className="min-h-0 flex-1">
           {!isNew && (
             <div className={panel === "chat" ? "h-full" : "hidden"}>
-              <ChatPanel dataset={dataset} window={win} viewBounds={viewBounds} filter={filter} contexts={contexts} onContexts={setEnabledContexts} suggestions={suggestions} onFocus={focus} handleRef={chatRef} inputHeight={wide ? timelineH : 0} />
+              <ChatPanel dataset={dataset} window={win} viewBounds={viewBounds} filter={filter} contexts={contexts} onContexts={setEnabledContexts} suggestions={suggestions} onFocus={focus} handleRef={chatRef} onBusy={setChatBusy} />
             </div>
           )}
           {(panel === "sources" || panel === "stories") && studio && (
@@ -444,6 +472,18 @@ export function Explorer({
           onPeriod={setPeriod}
         />
       </div>
+      )}
+      {/* The one chat input, above the timeline; on phones it docks at the
+          bottom of the Intelligence panel while that is open. */}
+      {!isNew && (
+        <AskBar
+          onAsk={ask}
+          onStop={() => chatRef.current?.stop()}
+          busy={chatBusy}
+          bottom={!hasEvents || (!wide && mobileOpen) ? 12 : timelineH + 8}
+          ready={!hasEvents || timelineH > 0}
+          placeholder="Ask anything about this map"
+        />
       )}
       {isNew && !panelOpen && (
         <div className="pointer-events-none absolute inset-x-0 bottom-10 z-10 text-center text-sm text-mist">Open Sources from the menu to drop the files for this story.</div>

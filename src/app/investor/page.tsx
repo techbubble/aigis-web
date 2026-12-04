@@ -6,7 +6,7 @@ import { SAFE } from "@/lib/safe/terms";
 export const dynamic = "force-dynamic";
 
 const COPY: Record<string, { body: string; action: string }> = {
-  Vision: { body: "What AIGIS is, why now, and where it goes: the memo behind the product.", action: "Read the memo" },
+  Vision: { body: "What Telligis is, why now, and where it goes: the memo behind the product.", action: "Read the memo" },
   Deck: { body: "The pitch as slides, and as the narrated page it was built from.", action: "View the deck" },
   SAFE: { body: "Read the agreement, complete Appendix A and sign online. The executed PDF is emailed to you.", action: "Read and sign" },
   Payment: { body: "Bank details for ACH or wire, once the agreement is signed.", action: "Open bank details" },
@@ -16,8 +16,8 @@ const COPY: Record<string, { body: string; action: string }> = {
 export default function InvestorsPage() {
   return (
     <section className="mx-auto max-w-7xl px-6 pb-20 pt-10">
-      <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Invest in AIGIS</h1>
-      <p className="mt-3 text-lg text-mist md:text-xl">Everything you need to evaluate AIGIS and take part in the round, in one private place.</p>
+      <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Invest in Telligis</h1>
+      <p className="mt-3 text-lg text-mist md:text-xl">Everything you need to evaluate Telligis and take part in the round, in one private place.</p>
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {INVESTOR_SECTIONS.map((t) => {
           const external = t.title === "Payment";

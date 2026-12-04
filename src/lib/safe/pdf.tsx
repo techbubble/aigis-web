@@ -111,11 +111,11 @@ export function SafeDocument({ appendix }: { appendix: Appendix | null }) {
         </View>
         {appendix ? (
           <Text style={s.small}>
-            Signed electronically at aigis.studio/investor/safe on {new Date(appendix.signedAt).toUTCString()}
+            Signed electronically at telligis.com/investor/safe on {new Date(appendix.signedAt).toUTCString()}
             {appendix.ip ? ` from ${appendix.ip}` : ""}. The Investor consented to electronic signature and delivery.
           </Text>
         ) : (
-          <Text style={s.small}>Complete and sign this Appendix online at aigis.studio/investor/safe. The executed agreement is delivered by email as a PDF.</Text>
+          <Text style={s.small}>Complete and sign this Appendix online at telligis.com/investor/safe. The executed agreement is delivered by email as a PDF.</Text>
         )}
         <Footer label={label} />
       </Page>

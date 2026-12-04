@@ -10,7 +10,7 @@ export const sample: Sample = {
   id: "interconnection-queue",
   title: "The Interconnection Queue",
   tagline: "Five grid operator queues + Berkeley Lab Queued Up",
-  blurb: "Every generation and storage request in the public interconnection queues of MISO, SPP, CAISO, NYISO and ERCOT: all active requests, plus those withdrawn or completed since 2019, placed by county. Read with Berkeley Lab's Queued Up 2026 report. Select any window and AIGIS shows what entered the line, where, and how much of it walked away.",
+  blurb: "Every generation and storage request in the public interconnection queues of MISO, SPP, CAISO, NYISO and ERCOT: all active requests, plus those withdrawn or completed since 2019, placed by county. Read with Berkeley Lab's Queued Up 2026 report. Select any window and Telligis shows what entered the line, where, and how much of it walked away.",
   files: ["iso_interconnection_queue_requests_dec2026.csv", "lbnl_queued_up_2026_edition.pdf"],
   sources: [
     { label: "MISO, SPP, CAISO, NYISO and ERCOT interconnection queues, 7,866 requests, December 2026", kind: "table" },

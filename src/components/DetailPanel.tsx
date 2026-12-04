@@ -18,7 +18,7 @@ export function DetailPanel({ event, color, onClose, onAsk }: { event: GeoEvent 
     >
       {event && (
         <>
-          <div className="flex items-start gap-3 border-b border-line px-5 pb-4 pt-16">
+          <div className="flex items-start gap-3 border-b border-line px-5 pb-4 pt-[7.25rem] md:pt-16">
             <span className="mt-1.5 h-3 w-3 shrink-0 rounded-full" style={{ background: color, boxShadow: `0 0 12px ${color}` }} />
             <div className="min-w-0 flex-1">
               <div className="text-xs uppercase tracking-wider" style={{ color }}>
@@ -96,7 +96,7 @@ export function DetailPanel({ event, color, onClose, onAsk }: { event: GeoEvent 
               onClick={() => onAsk(`Tell me more about "${event.title}" at ${event.place} on ${fmtDate(event.t)} and what happened around it.`)}
               className="w-full rounded-md border border-line bg-ink-2 px-3 py-2 text-sm text-fog hover:bg-ink-3"
             >
-              Ask AIGIS about this event
+              Ask Telligis about this event
             </button>
           </div>
         </>
@@ -117,6 +117,6 @@ function Row({ k, v, mono }: { k: string; v: string; mono?: boolean }) {
 
 function geocoderLabel(g: GeoEvent["geocoder"]) {
   if (g === "exif") return "Photo GPS (EXIF)";
-  return g === "source" ? "coordinates in source" : g === "model" ? "AIGIS" : g === "photon" ? "Photon (OSM)" : "Nominatim (OSM)";
+  return g === "source" ? "coordinates in source" : g === "model" ? "Telligis" : g === "photon" ? "Photon (OSM)" : "Nominatim (OSM)";
 }
 

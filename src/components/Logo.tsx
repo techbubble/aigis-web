@@ -1,4 +1,4 @@
-// The AIGIS mark: a globe, its meridian (vertical oval), its equator
+// The Telligis mark: a globe, its meridian (vertical oval), its equator
 // (horizontal oval, edge-on at rest) and the purple location dot.
 // With `spin`, the meridian turns a half revolution, then the equator does,
 // alternating, while the dot stays put.
@@ -24,11 +24,11 @@ function keyframes(name: string, axis: "X" | "Y", from: number, to: number, star
 }
 
 const SPIN_CSS = [
-  keyframes("aigis-meridian", "X", 0, 40, REST),
-  keyframes("aigis-equator", "Y", 50, 90, 0),
-  `.aigis-m{transform-origin:16px 16px;transform:scaleX(${REST});animation:aigis-meridian ${CYCLE}s linear infinite}`,
-  `.aigis-e{transform-origin:16px 16px;transform:scaleY(0.003);animation:aigis-equator ${CYCLE}s linear infinite}`,
-  `@media (prefers-reduced-motion:reduce){.aigis-m,.aigis-e{animation:none}}`,
+  keyframes("telligis-meridian", "X", 0, 40, REST),
+  keyframes("telligis-equator", "Y", 50, 90, 0),
+  `.telligis-m{transform-origin:16px 16px;transform:scaleX(${REST});animation:telligis-meridian ${CYCLE}s linear infinite}`,
+  `.telligis-e{transform-origin:16px 16px;transform:scaleY(0.003);animation:telligis-equator ${CYCLE}s linear infinite}`,
+  `@media (prefers-reduced-motion:reduce){.telligis-m,.telligis-e{animation:none}}`,
 ].join("");
 
 export function Logo({ size = 28, spin = false }: { size?: number; spin?: boolean }) {
@@ -39,8 +39,8 @@ export function Logo({ size = 28, spin = false }: { size?: number; spin?: boolea
       <g stroke="var(--glow)" strokeWidth="1" opacity="0.6">
         {spin ? (
           <>
-            <ellipse className="aigis-m" cx="16" cy="16" rx="14" ry="14" vectorEffect="non-scaling-stroke" />
-            <ellipse className="aigis-e" cx="16" cy="16" rx="14" ry="14" vectorEffect="non-scaling-stroke" />
+            <ellipse className="telligis-m" cx="16" cy="16" rx="14" ry="14" vectorEffect="non-scaling-stroke" />
+            <ellipse className="telligis-e" cx="16" cy="16" rx="14" ry="14" vectorEffect="non-scaling-stroke" />
           </>
         ) : (
           <>

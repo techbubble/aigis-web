@@ -9,7 +9,7 @@ export const sample: Sample = {
   id: "business-formation",
   title: "The New Business Boom",
   tagline: "Census Business Formation Statistics + Census and Fed research",
-  blurb: "Business applications and high-propensity applications for all 50 states and D.C., quarterly from 2018 to September 2026, from the Census Bureau's Business Formation Statistics, read with the Bureau's latest monthly release and Federal Reserve research on the pandemic surge. Select any window and AIGIS shows which states filed the most, how far they ran above 2019, and what the research says about why.",
+  blurb: "Business applications and high-propensity applications for all 50 states and D.C., quarterly from 2018 to September 2026, from the Census Bureau's Business Formation Statistics, read with the Bureau's latest monthly release and Federal Reserve research on the pandemic surge. Select any window and Telligis shows which states filed the most, how far they ran above 2019, and what the research says about why.",
   files: [
     "census_bfs_state_business_applications.csv",
     "census_bfs_release_october_2026.pdf",

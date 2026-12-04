@@ -16,12 +16,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const story = storyById(id);
   if (!story) return {};
-  const title = `${story.headline} · AIGIS`;
+  const title = `${story.headline} · Telligis`;
   const image = { url: `/samples/${id}/og.jpg`, width: 1200, height: 630, alt: story.headline };
   return {
     title,
     description: story.dek,
-    openGraph: { type: "article", siteName: "AIGIS", title, description: story.dek, url: `/gallery/${id}`, images: [image] },
+    openGraph: { type: "article", siteName: "Telligis", title, description: story.dek, url: `/gallery/${id}`, images: [image] },
     twitter: { card: "summary_large_image", title, description: story.dek, images: [image] },
   };
 }
@@ -45,7 +45,7 @@ export default async function StoryLanding({ params }: { params: Promise<{ id: s
         <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
           <Link href="/" className="flex items-center gap-3">
             <Logo size={56} />
-            <span className="text-2xl font-semibold tracking-[0.2em] md:text-3xl">AIGIS</span>
+            <span className="text-2xl font-semibold tracking-[0.2em] md:text-3xl">TELLIGIS</span>
           </Link>
           <LandingNav user={user && { email: user.email, name: user.name }} />
         </header>
@@ -129,14 +129,14 @@ export default async function StoryLanding({ params }: { params: Promise<{ id: s
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-xs leading-relaxed text-dim">Figures are computed from the story&apos;s files by AIGIS; quotations are verbatim from the reports.</p>
+          <p className="mt-6 text-xs leading-relaxed text-dim">Figures are computed from the story&apos;s files by Telligis; quotations are verbatim from the reports.</p>
         </section>
       </article>
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-dim">
           <div className="flex items-center gap-2">
-            <Logo size={18} /> AIGIS · geographic intelligence
+            <Logo size={18} /> Telligis · geographic intelligence
           </div>
           <Link href="/#gallery" className="hover:text-fog">
             More stories in the Gallery &rarr;

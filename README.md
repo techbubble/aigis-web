@@ -1,10 +1,10 @@
-# AIGIS
+# Telligis
 
 **Maps that think.**
 
-AIGIS is a geographic intelligence system. Drop in research reports, filings, spreadsheets, scans or news. AIGIS pulls out every fact that has a place and a time, puts it on a timeline map, and then does the analyst's work: select any window on the timeline and it counts what is inside, compares it with the window before, pulls in the outside context you have switched on, and writes a briefing on what changed, where, and what it may mean. Ask it questions and it answers from the data and the outside world, with citations, and moves the map itself.
+Telligis is a geographic intelligence system. Drop in research reports, filings, spreadsheets, scans or news. Telligis pulls out every fact that has a place and a time, puts it on a timeline map, and then does the analyst's work: select any window on the timeline and it counts what is inside, compares it with the window before, pulls in the outside context you have switched on, and writes a briefing on what changed, where, and what it may mean. Ask it questions and it answers from the data and the outside world, with citations, and moves the map itself.
 
-Live at [aigis.studio](https://aigis.studio).
+Live at [telligis.com](https://telligis.com).
 
 ![Documents flow through extraction into events that land on an animated globe](public/workflow.svg)
 
@@ -14,7 +14,7 @@ Live at [aigis.studio](https://aigis.studio).
 2. **Analyze.** A deterministic pattern engine scores temporal bursts, spatial hotspots, value outliers, lead/lag correlations between categories, and gaps. The findings are stored with the dataset and become evidence for the briefings and the agent.
 3. **Discover.** A discovery pass reads computed evidence for the whole story (time slices, each place's trajectory when the events carry a value, how categories diverge, what the documents state, the pattern engine's findings) and writes the five to eight findings a reader should see first: turning points, divergences, leaders and laggards, connections between what the documents claimed and what the numbers did, outliers. They open the Intelligence panel as cards; each one points the map at its evidence.
 4. **Propose context.** After extraction the model proposes four to six outside sources that would explain the events: an industry index, a government series, a regulator's actions, a news beat. They are stored with the story as switches. Nothing is fetched until a user turns one on.
-5. **Brief the window.** The timeline window is the unit of analysis. For whatever span is selected, AIGIS computes the counts by category and place, the value distribution, the change against the previous span of equal length and the findings that overlap it, researches each enabled context topic on the live web, and streams a briefing: headline, what the window shows, outside context with citations, what it may mean, what to ask next.
+5. **Brief the window.** The timeline window is the unit of analysis. For whatever span is selected, Telligis computes the counts by category and place, the value distribution, the change against the previous span of equal length and the findings that overlap it, researches each enabled context topic on the live web, and streams a briefing: headline, what the window shows, outside context with citations, what it may mean, what to ask next.
 6. **Explore.** Ask questions in the panel. The agent knows what the viewer is looking at, cites places, dates and counts, queries the dataset through tools, researches outside sources when a context topic is on, and moves the map itself (filter, highlight, fly) so the answer is shown, not just described.
 7. **Appearance.** Pick a basemap and marker style in Studio and save the map position viewers open on.
 

@@ -29,7 +29,7 @@ export default function DeckPage() {
       </div>
       {pdf && (
         <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-ink-2">
-          <iframe src={docUrl("deck")} title="AIGIS deck" className="h-[80vh] w-full" />
+          <iframe src={docUrl("deck")} title="Telligis deck" className="h-[80vh] w-full" />
         </div>
       )}
     </section>

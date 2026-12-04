@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls, type UIMessage } from "ai";
 import type { FocusMapInputT } from "@/lib/ai/tools";
@@ -9,7 +9,7 @@ import { Briefing } from "./Briefing";
 import { Markdown } from "./Markdown";
 import type { Filter } from "./explorer-state";
 
-export type ChatHandle = { ask: (q: string) => void };
+export type ChatHandle = { ask: (q: string) => void; stop: () => void };
 
 export function ChatPanel({
   dataset,
@@ -21,7 +21,7 @@ export function ChatPanel({
   suggestions,
   onFocus,
   handleRef,
-  inputHeight = 0,
+  onBusy,
 }: {
   dataset: Dataset;
   window: [number, number];
@@ -32,11 +32,10 @@ export function ChatPanel({
   suggestions: string[];
   onFocus: (f: FocusMapInputT) => void;
   handleRef: React.MutableRefObject<ChatHandle | null>;
-  // When set, the input block is this tall (matches the timeline bar beside it).
-  inputHeight?: number;
+  // Reports when an answer is in flight, for the ask bar's Stop button.
+  onBusy?: (busy: boolean) => void;
 }) {
   const datasetId = dataset.id;
-  const [input, setInput] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
   const onFocusRef = useRef(onFocus);
   useEffect(() => {
@@ -76,8 +75,12 @@ export function ChatPanel({
       ask: (q: string) => {
         void sendMessage({ text: q });
       },
+      stop: () => void stop(),
     };
-  }, [handleRef, sendMessage]);
+  }, [handleRef, sendMessage, stop]);
+  useEffect(() => {
+    onBusy?.(busy);
+  }, [busy, onBusy]);
 
   useEffect(() => {
     if (!messages.length) return;
@@ -86,16 +89,9 @@ export function ChatPanel({
     if (list) list.scrollTo({ top: list.scrollHeight, behavior: "smooth" });
   }, [messages, status]);
 
-  const submit = () => {
-    const q = input.trim();
-    if (!q || busy) return;
-    setInput("");
-    void sendMessage({ text: q });
-  };
-
   return (
     <div className="flex h-full flex-col">
-      <div className="scroll-thin flex-1 space-y-4 overflow-auto px-4 py-4">
+      <div className="scroll-thin flex-1 space-y-4 overflow-auto px-4 pb-20 pt-4 md:pb-4">
         <Briefing dataset={dataset} window={win} viewBounds={viewBounds} filter={filter} contexts={contexts} onContexts={onContexts} />
         {messages.length === 0 && (
           <div className="text-sm text-mist">
@@ -116,39 +112,6 @@ export function ChatPanel({
         {error && <div className="rounded border border-red-200 bg-red-50 p-2 text-xs text-red-600">{error.message}</div>}
         <div ref={bottomRef} />
       </div>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          submit();
-        }}
-        className="flex shrink-0 flex-col border-t border-line p-3"
-        style={inputHeight ? { height: inputHeight } : undefined}
-      >
-        <div className="flex min-h-0 flex-1 items-end gap-2 rounded-lg border border-line bg-ink-2 p-1.5 focus-within:border-glow">
-          <textarea
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                submit();
-              }
-            }}
-            rows={1}
-            placeholder="Ask a follow-up"
-            className={`flex-1 resize-none bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-dim ${inputHeight ? "h-full" : "max-h-32"}`}
-          />
-          {busy ? (
-            <button type="button" onClick={() => stop()} className="rounded-md border border-line px-3 py-1.5 text-xs text-mist hover:text-fog">
-              Stop
-            </button>
-          ) : (
-            <button type="submit" disabled={!input.trim()} className="rounded-md bg-glow px-3 py-1.5 text-xs font-semibold text-ink disabled:opacity-40">
-              Send
-            </button>
-          )}
-        </div>
-      </form>
     </div>
   );
 }

@@ -158,7 +158,7 @@ export function Briefing({
       <div className="space-y-3">
         {tabs}
         <div className="text-xs leading-relaxed text-mist">
-          Pick what AIGIS should look up on the web for the dates and places on the map. Each selection adds cited findings to the analysis.
+          Pick what Telligis should look up on the web for the dates and places on the map. Each selection adds cited findings to the analysis.
           {contexts.length === 0 ? " No research topics were proposed for this story." : ""}
         </div>
         <div className="space-y-1.5">
@@ -254,22 +254,22 @@ export function Briefing({
               {f.kind && <span className="uppercase tracking-wider text-dim">{KIND[f.kind]}</span>}
               {f.when && <span className="ml-auto font-mono text-dim">{f.when}</span>}
             </div>
-            <div className="mt-1.5 flex items-start justify-between gap-3">
-              <div className="min-w-0 flex-1">
-                <div className="text-base font-semibold leading-snug text-fog">{f.title}</div>
-                {f.detail && <div className="mt-1.5 text-[13px] leading-relaxed text-mist">{f.detail}</div>}
-              </div>
+            {/* Phones: the number gets its own row under the title, its label
+                beside it. Wider screens: title and number share the top row.
+                The detail always runs the full width below. */}
+            <div className="mt-1.5 flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-3">
+              <div className="min-w-0 flex-1 text-base font-semibold leading-snug text-fog">{f.title}</div>
               {m?.value && (
-                <div className="shrink-0 text-right">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 md:max-w-[45%] md:shrink-0 md:flex-col md:items-end md:gap-0 md:text-right">
                   <div className={`font-mono text-2xl font-semibold leading-none ${dirColor}`}>
                     {dir === "up" ? "▲ " : dir === "down" ? "▼ " : ""}
                     {m.value}
                   </div>
-                  {m.label && <div className="mt-1 text-[10px] text-dim">{m.label}</div>}
-                  {m.change && <div className="text-[10px] text-dim">{m.change}</div>}
+                  {(m.label || m.change) && <div className="text-[10px] leading-tight text-dim md:mt-1">{[m.label, m.change].filter(Boolean).join(" · ")}</div>}
                 </div>
               )}
             </div>
+            {f.detail && <div className="mt-2 text-[13px] leading-relaxed text-mist">{f.detail}</div>}
             {((f.places?.length ?? 0) > 0 || (f.cites?.length ?? 0) > 0) && (
               <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
                 {f.places?.filter((p): p is string => typeof p === "string").map((p) => (

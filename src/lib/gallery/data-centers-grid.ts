@@ -10,7 +10,7 @@ export const sample: Sample = {
   id: "data-centers-grid",
   title: "Data Centers and the Grid",
   tagline: "EIA sales and generator inventory + Berkeley Lab research",
-  blurb: "Commercial electricity sales for every state, quarterly since 2019, alongside every power plant addition of 10 MW or more that came online since 2019 or is scheduled through 2028, read with Berkeley Lab's data center energy report and its brief on large-load tariffs. Select any window and AIGIS shows where demand climbed and what was built to meet it.",
+  blurb: "Commercial electricity sales for every state, quarterly since 2019, alongside every power plant addition of 10 MW or more that came online since 2019 or is scheduled through 2028, read with Berkeley Lab's data center energy report and its brief on large-load tariffs. Select any window and Telligis shows where demand climbed and what was built to meet it.",
   files: [
     "eia_861m_commercial_electricity_sales_by_state.csv",
     "eia_860m_new_generators_2019_2028.csv",

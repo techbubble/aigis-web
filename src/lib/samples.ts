@@ -22,7 +22,7 @@ export const SAMPLES: Sample[] = [
     id: "housing-markets",
     title: "U.S. Housing Markets",
     tagline: "Freddie Mac index + Freddie Mac and FHFA research",
-    blurb: "The Freddie Mac House Price Index for 185 metros, quarterly since 2019, read together with three Freddie Mac Multifamily Outlooks and the FHFA quarterly report. Select any window and AIGIS tells you which markets turned, by how much, and what the research and outside sources say about why.",
+    blurb: "The Freddie Mac House Price Index for 185 metros, quarterly since 2019, read together with three Freddie Mac Multifamily Outlooks and the FHFA quarterly report. Select any window and Telligis tells you which markets turned, by how much, and what the research and outside sources say about why.",
     files: ["freddie_mac_hpi_metros.csv", "freddie_mac_multifamily_outlook_2024.pdf", "freddie_mac_multifamily_midyear_outlook_2024.pdf", "freddie_mac_multifamily_outlook_2025.pdf", "fhfa_house_price_index_report_2026q2.pdf"],
     sources: [
       { label: "Freddie Mac House Price Index, 185 metros, quarterly 2019 to 2026", kind: "table" },

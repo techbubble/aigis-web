@@ -9,7 +9,7 @@ export const sample: Sample = {
   id: "federal-ai-money",
   title: "Federal AI Money",
   tagline: "USAspending awards + National AI Research Institutes report",
-  blurb: "Twelve fiscal years of federal obligations on awards that mention artificial intelligence or machine learning, by recipient county and agency, plus each year's 80 largest recipients. Read alongside the federal report on the National AI Research Institutes. Select any window and AIGIS shows where the money landed, which agencies sent it and who received it.",
+  blurb: "Twelve fiscal years of federal obligations on awards that mention artificial intelligence or machine learning, by recipient county and agency, plus each year's 80 largest recipients. Read alongside the federal report on the National AI Research Institutes. Select any window and Telligis shows where the money landed, which agencies sent it and who received it.",
   files: [
     "usaspending_ai_obligations_by_county_fy2015_2026.csv",
     "usaspending_ai_top_recipients_fy2015_2026.csv",

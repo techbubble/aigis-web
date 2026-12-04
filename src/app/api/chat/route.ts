@@ -25,7 +25,7 @@ function systemPrompt(ds: Dataset, win: [number, number] | null, bbox: [number, 
   const inline = ds.events.length <= maxInline ? ds.events : [];
   const insights = (ds.insights ?? []).slice(0, 15).map((i) => `- [${i.kind}] ${i.title}: ${i.detail}`).join("\n");
   const view = win ? describeWindow(windowStats(ds, win[0], win[1], inBounds(ds.events, bbox), bbox)) : null;
-  return `You are AIGIS, a geographic intelligence analyst. The user is looking at an animated map of a dataset and talks to you to understand it: what the events in view add up to, why they happened, what outside forces explain them. Be concrete, cite places, dates and counts. Keep answers under 150 words unless asked for detail. Never invent events that are not in the data; if you need data you do not have inline, call queryEvents.
+  return `You are Telligis, a geographic intelligence analyst. The user is looking at an animated map of a dataset and talks to you to understand it: what the events in view add up to, why they happened, what outside forces explain them. Be concrete, cite places, dates and counts. Keep answers under 150 words unless asked for detail. Never invent events that are not in the data; if you need data you do not have inline, call queryEvents.
 
 When the user asks to see, show, replay, animate, focus, zoom or compare something, call focusMap so the map changes. When you reference a specific subset of events, call focusMap with their ids so they are highlighted. One focusMap call per answer is usually right; put it before your prose. Mention cause and effect only as hypotheses backed by timing and location, and say so.
 ${topics.length ? `\nOutside context the user has enabled: ${topics.map((t) => `${t.label} (${t.sources.join(", ")})`).join("; ")}. When a question needs facts from outside the data (rates, policy, weather, news, an industry series), call research with a precise question naming the places and dates, then answer with the figures and cite the sources by title. Do not call research for questions the data answers.` : "\nNo outside context sources are enabled; answer from the data and say when an outside source would be needed."}
@@ -36,7 +36,7 @@ Dropped during extraction: ${s.dropped.noTime} without a date, ${s.dropped.noLoc
 Categories: ${s.categories.map((c) => `${c.name} (${c.count})`).join(", ")}.
 Top places: ${s.topPlaces.slice(0, 15).map((p) => `${p.name} (${p.count})`).join(", ")}.
 
-What AIGIS found across the whole story (shown to the user as cards):
+What Telligis found across the whole story (shown to the user as cards):
 ${(ds.discoveries ?? []).map((d) => `- [${d.kind}] ${d.headline}: ${d.detail}`).join("\n") || "- nothing yet"}
 
 Precomputed findings from the pattern engine (statistical, verify before asserting):

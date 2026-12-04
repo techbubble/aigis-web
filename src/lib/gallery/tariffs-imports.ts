@@ -9,7 +9,7 @@ export const sample: Sample = {
   id: "tariffs-imports",
   title: "Tariffs and U.S. Imports",
   tagline: "Census trade data + Census and CRS reports",
-  blurb: "Monthly U.S. goods imports from the 60 largest trading partners, January 2022 to September 2026, from the Census Bureau, read together with the September 2026 trade release and the Congressional Research Service tracker of 2025 tariff actions. Select any window and AIGIS shows which partners gained or lost ground, and what the tariff record says about why.",
+  blurb: "Monthly U.S. goods imports from the 60 largest trading partners, January 2022 to September 2026, from the Census Bureau, read together with the September 2026 trade release and the Congressional Research Service tracker of 2025 tariff actions. Select any window and Telligis shows which partners gained or lost ground, and what the tariff record says about why.",
   files: ["census_us_imports_by_country.csv", "census_ft900_september_2026_release.pdf", "crs_presidential_2025_tariff_actions.pdf"],
   sources: [
     { label: "Census Bureau U.S. imports by partner country, 60 partners, monthly 2022 to 2026", kind: "table" },

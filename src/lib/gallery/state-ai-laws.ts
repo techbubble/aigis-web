@@ -8,7 +8,7 @@ export const sample: Sample = {
   id: "state-ai-laws",
   title: "State AI Laws",
   tagline: "NCSL bill tracking + Wyoming LSO and Federal Register",
-  blurb: "Every artificial intelligence bill NCSL tracked in the states in 2025 and 2026, 2,695 of them, placed at each state capital and dated by enactment or introduction, with yearly counts back to 2019. Read alongside a Wyoming legislative memo on other states' AI laws and the December 2025 executive order aimed at them. Select any window and AIGIS shows which states acted, on what, and how the federal response lines up.",
+  blurb: "Every artificial intelligence bill NCSL tracked in the states in 2025 and 2026, 2,695 of them, placed at each state capital and dated by enactment or introduction, with yearly counts back to 2019. Read alongside a Wyoming legislative memo on other states' AI laws and the December 2025 executive order aimed at them. Select any window and Telligis shows which states acted, on what, and how the federal response lines up.",
   files: [
     "ncsl_state_ai_bills_2025_2026.csv",
     "ncsl_state_ai_bills_by_year_2019_2024.csv",

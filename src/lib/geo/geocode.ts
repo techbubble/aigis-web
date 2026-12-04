@@ -2,7 +2,7 @@
 // fallback; both are free OSM-backed services, respect their usage policies.
 // Whatever they cannot resolve (or when they are down or rate limited) goes
 // to the language model in batches, which knows cities, venues and landmarks well
-// enough for a map at the scale AIGIS draws.
+// enough for a map at the scale Telligis draws.
 import { generateText, Output } from "ai";
 import { z } from "zod";
 import { MODELS } from "../ai/models";
@@ -10,7 +10,7 @@ import { MODELS } from "../ai/models";
 type Hit = { lat: number; lng: number; provider: "photon" | "nominatim" | "model" } | null;
 
 const cache = new Map<string, Hit>();
-const UA = "AIGIS/0.1 (aigis.studio)";
+const UA = "Telligis/0.1 (telligis.com)";
 
 function norm(q: string) {
   return q.trim().toLowerCase().replace(/\s+/g, " ");

@@ -11,7 +11,7 @@
 <path d="M 712 218 H 838" stroke="#334155" stroke-width="2" stroke-dasharray="6 8" fill="none"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
 <text x="200" y="408" fill="#8b95a7" font-size="14" text-anchor="middle" letter-spacing="2">ANY DOCUMENT</text>
 <text x="200" y="438" fill="#e5e9f0" font-size="17" text-anchor="middle"><tspan font-weight="700">Read</tspan><tspan fill="#aab3c2"> PDF, XLSX, CSV, images, text</tspan></text>
-<text x="600" y="408" fill="#8b95a7" font-size="14" text-anchor="middle" letter-spacing="2">AIGIS</text>
+<text x="600" y="408" fill="#8b95a7" font-size="14" text-anchor="middle" letter-spacing="2">TELLIGIS</text>
 <text x="600" y="438" fill="#e5e9f0" font-size="17" text-anchor="middle"><tspan font-weight="700">Extract</tspan><tspan fill="#aab3c2"> place, time, magnitude</tspan></text>
 <text x="1000" y="408" fill="#8b95a7" font-size="14" text-anchor="middle" letter-spacing="2">ANIMATED MAP</text>
 <text x="1000" y="438" fill="#e5e9f0" font-size="17" text-anchor="middle"><tspan font-weight="700">Discover</tspan><tspan fill="#aab3c2"> bursts, hotspots, lead/lag</tspan></text>
