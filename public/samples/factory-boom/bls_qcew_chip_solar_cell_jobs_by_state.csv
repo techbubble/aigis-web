@@ -1,0 +1,572 @@
+date,place,lat,lng,category,headline,chip_jobs_thousands,chip_jobs_yoy_pct
+2019-03-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 184,048 jobs",184.048,
+2019-06-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 185,818 jobs",185.818,
+2019-09-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 184,574 jobs",184.574,
+2019-12-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 184,261 jobs",184.261,
+2020-03-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 185,537 jobs, +0.8% YoY",185.537,0.8
+2020-06-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 185,311 jobs, -0.3% YoY",185.311,-0.3
+2020-09-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 184,346 jobs, -0.1% YoY",184.346,-0.1
+2020-12-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 185,700 jobs, +0.8% YoY",185.700,0.8
+2021-03-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 185,158 jobs, -0.2% YoY",185.158,-0.2
+2021-06-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 186,795 jobs, +0.8% YoY",186.795,0.8
+2021-09-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 187,446 jobs, +1.7% YoY",187.446,1.7
+2021-12-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 191,575 jobs, +3.2% YoY",191.575,3.2
+2022-03-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 194,057 jobs, +4.8% YoY",194.057,4.8
+2022-06-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 199,473 jobs, +6.8% YoY",199.473,6.8
+2022-09-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 202,387 jobs, +8.0% YoY",202.387,8.0
+2022-12-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 205,436 jobs, +7.2% YoY",205.436,7.2
+2023-03-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 203,455 jobs, +4.8% YoY",203.455,4.8
+2023-06-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 204,996 jobs, +2.8% YoY",204.996,2.8
+2023-09-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 203,051 jobs, +0.3% YoY",203.051,0.3
+2023-12-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 202,663 jobs, -1.3% YoY",202.663,-1.3
+2024-03-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 202,427 jobs, -0.5% YoY",202.427,-0.5
+2024-06-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 206,512 jobs, +0.7% YoY",206.512,0.7
+2024-09-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 203,686 jobs, +0.3% YoY",203.686,0.3
+2024-12-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 202,971 jobs, +0.2% YoY",202.971,0.2
+2025-03-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 197,091 jobs, -2.6% YoY",197.091,-2.6
+2025-06-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 198,791 jobs, -3.7% YoY",198.791,-3.7
+2025-09-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 194,615 jobs, -4.5% YoY",194.615,-4.5
+2025-12-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 195,978 jobs, -3.4% YoY",195.978,-3.4
+2026-03-31,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 190,403 jobs, -3.4% YoY",190.403,-3.4
+2026-06-30,United States,37.4157,-92.3465,Semiconductors and solar cells,"United States chip and solar cell plants: 194,487 jobs, -2.2% YoY",194.487,-2.2
+2019-03-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 18,692 jobs",18.692,
+2019-06-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 19,059 jobs",19.059,
+2019-09-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 19,711 jobs",19.711,
+2019-12-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 19,942 jobs",19.942,
+2020-03-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 20,436 jobs, +9.3% YoY",20.436,9.3
+2020-06-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 20,523 jobs, +7.7% YoY",20.523,7.7
+2020-09-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 20,498 jobs, +4.0% YoY",20.498,4.0
+2020-12-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 20,735 jobs, +4.0% YoY",20.735,4.0
+2021-03-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 20,680 jobs, +1.2% YoY",20.680,1.2
+2021-06-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 20,625 jobs, +0.5% YoY",20.625,0.5
+2021-09-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 20,620 jobs, +0.6% YoY",20.620,0.6
+2021-12-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 20,804 jobs, +0.3% YoY",20.804,0.3
+2022-03-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 20,923 jobs, +1.2% YoY",20.923,1.2
+2022-06-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 21,650 jobs, +5.0% YoY",21.650,5.0
+2022-09-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 22,154 jobs, +7.4% YoY",22.154,7.4
+2022-12-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 23,029 jobs, +10.7% YoY",23.029,10.7
+2023-03-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 22,127 jobs, +5.8% YoY",22.127,5.8
+2023-06-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 22,328 jobs, +3.1% YoY",22.328,3.1
+2023-09-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 22,121 jobs, -0.1% YoY",22.121,-0.1
+2023-12-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 22,029 jobs, -4.3% YoY",22.029,-4.3
+2024-03-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 21,991 jobs, -0.6% YoY",21.991,-0.6
+2024-06-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 22,366 jobs, +0.2% YoY",22.366,0.2
+2024-09-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 21,556 jobs, -2.6% YoY",21.556,-2.6
+2024-12-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 21,226 jobs, -3.6% YoY",21.226,-3.6
+2025-03-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 20,034 jobs, -8.9% YoY",20.034,-8.9
+2025-06-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 19,964 jobs, -10.7% YoY",19.964,-10.7
+2025-09-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 19,311 jobs, -10.4% YoY",19.311,-10.4
+2025-12-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 19,573 jobs, -7.8% YoY",19.573,-7.8
+2026-03-31,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 19,010 jobs, -5.1% YoY",19.010,-5.1
+2026-06-30,Arizona,33.3714,-111.8825,Semiconductors and solar cells,"Arizona chip and solar cell plants: 19,528 jobs, -2.2% YoY",19.528,-2.2
+2019-03-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 42,765 jobs",42.765,
+2019-06-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 42,447 jobs",42.447,
+2019-09-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 41,555 jobs",41.555,
+2019-12-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 41,547 jobs",41.547,
+2020-03-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 42,776 jobs, +0.0% YoY",42.776,0.0
+2020-06-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 42,213 jobs, -0.6% YoY",42.213,-0.6
+2020-09-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 42,087 jobs, +1.3% YoY",42.087,1.3
+2020-12-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 42,544 jobs, +2.4% YoY",42.544,2.4
+2021-03-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 42,188 jobs, -1.4% YoY",42.188,-1.4
+2021-06-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 42,310 jobs, +0.2% YoY",42.310,0.2
+2021-09-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 42,871 jobs, +1.9% YoY",42.871,1.9
+2021-12-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 43,671 jobs, +2.6% YoY",43.671,2.6
+2022-03-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 44,329 jobs, +5.1% YoY",44.329,5.1
+2022-06-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 44,868 jobs, +6.0% YoY",44.868,6.0
+2022-09-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 45,777 jobs, +6.8% YoY",45.777,6.8
+2022-12-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 45,937 jobs, +5.2% YoY",45.937,5.2
+2023-03-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 45,826 jobs, +3.4% YoY",45.826,3.4
+2023-06-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 45,827 jobs, +2.1% YoY",45.827,2.1
+2023-09-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 45,685 jobs, -0.2% YoY",45.685,-0.2
+2023-12-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 45,754 jobs, -0.4% YoY",45.754,-0.4
+2024-03-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 44,480 jobs, -2.9% YoY",44.480,-2.9
+2024-06-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 46,196 jobs, +0.8% YoY",46.196,0.8
+2024-09-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 45,832 jobs, +0.3% YoY",45.832,0.3
+2024-12-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 47,061 jobs, +2.9% YoY",47.061,2.9
+2025-03-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 46,695 jobs, +5.0% YoY",46.695,5.0
+2025-06-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 47,196 jobs, +2.2% YoY",47.196,2.2
+2025-09-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 47,549 jobs, +3.7% YoY",47.549,3.7
+2025-12-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 47,653 jobs, +1.3% YoY",47.653,1.3
+2026-03-31,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 47,752 jobs, +2.3% YoY",47.752,2.3
+2026-06-30,California,35.4910,-119.3479,Semiconductors and solar cells,"California chip and solar cell plants: 50,104 jobs, +6.2% YoY",50.104,6.2
+2019-03-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,188 jobs",2.188,
+2019-06-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,176 jobs",2.176,
+2019-09-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,119 jobs",2.119,
+2019-12-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,062 jobs",2.062,
+2020-03-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,980 jobs, -9.5% YoY",1.980,-9.5
+2020-06-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,904 jobs, -12.5% YoY",1.904,-12.5
+2020-09-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,931 jobs, -8.9% YoY",1.931,-8.9
+2020-12-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,970 jobs, -4.5% YoY",1.970,-4.5
+2021-03-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,689 jobs, -14.7% YoY",1.689,-14.7
+2021-06-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,756 jobs, -7.8% YoY",1.756,-7.8
+2021-09-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,764 jobs, -8.6% YoY",1.764,-8.6
+2021-12-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,826 jobs, -7.3% YoY",1.826,-7.3
+2022-03-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,087 jobs, +23.6% YoY",2.087,23.6
+2022-06-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,132 jobs, +21.4% YoY",2.132,21.4
+2022-09-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,176 jobs, +23.4% YoY",2.176,23.4
+2022-12-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,233 jobs, +22.3% YoY",2.233,22.3
+2023-03-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,274 jobs, +9.0% YoY",2.274,9.0
+2023-06-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,397 jobs, +12.4% YoY",2.397,12.4
+2023-09-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,332 jobs, +7.2% YoY",2.332,7.2
+2023-12-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,341 jobs, +4.8% YoY",2.341,4.8
+2024-03-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,523 jobs, +10.9% YoY",2.523,10.9
+2024-06-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,474 jobs, +3.2% YoY",2.474,3.2
+2024-09-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,374 jobs, +1.8% YoY",2.374,1.8
+2024-12-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 2,332 jobs, -0.4% YoY",2.332,-0.4
+2025-03-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,970 jobs, -21.9% YoY",1.970,-21.9
+2025-06-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,784 jobs, -27.9% YoY",1.784,-27.9
+2025-09-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,792 jobs, -24.5% YoY",1.792,-24.5
+2025-12-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,821 jobs, -21.9% YoY",1.821,-21.9
+2026-03-31,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,862 jobs, -5.5% YoY",1.862,-5.5
+2026-06-30,Colorado,39.5347,-105.1854,Semiconductors and solar cells,"Colorado chip and solar cell plants: 1,906 jobs, +6.8% YoY",1.906,6.8
+2019-03-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,514 jobs",8.514,
+2019-06-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,715 jobs",8.715,
+2019-09-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,632 jobs",8.632,
+2019-12-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,661 jobs",8.661,
+2020-03-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,813 jobs, +3.5% YoY",8.813,3.5
+2020-06-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 9,004 jobs, +3.3% YoY",9.004,3.3
+2020-09-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 9,099 jobs, +5.4% YoY",9.099,5.4
+2020-12-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 9,130 jobs, +5.4% YoY",9.130,5.4
+2021-03-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,982 jobs, +1.9% YoY",8.982,1.9
+2021-06-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 9,143 jobs, +1.5% YoY",9.143,1.5
+2021-09-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,953 jobs, -1.6% YoY",8.953,-1.6
+2021-12-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,957 jobs, -1.9% YoY",8.957,-1.9
+2022-03-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,927 jobs, -0.6% YoY",8.927,-0.6
+2022-06-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 9,164 jobs, +0.2% YoY",9.164,0.2
+2022-09-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 9,126 jobs, +1.9% YoY",9.126,1.9
+2022-12-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 9,045 jobs, +1.0% YoY",9.045,1.0
+2023-03-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 9,058 jobs, +1.5% YoY",9.058,1.5
+2023-06-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 9,283 jobs, +1.3% YoY",9.283,1.3
+2023-09-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 9,195 jobs, +0.8% YoY",9.195,0.8
+2023-12-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 9,151 jobs, +1.2% YoY",9.151,1.2
+2024-03-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 9,063 jobs, +0.1% YoY",9.063,0.1
+2024-06-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,880 jobs, -4.3% YoY",8.880,-4.3
+2024-09-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,761 jobs, -4.7% YoY",8.761,-4.7
+2024-12-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,631 jobs, -5.7% YoY",8.631,-5.7
+2025-03-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,575 jobs, -5.4% YoY",8.575,-5.4
+2025-06-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,697 jobs, -2.1% YoY",8.697,-2.1
+2025-09-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,489 jobs, -3.1% YoY",8.489,-3.1
+2025-12-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,452 jobs, -2.1% YoY",8.452,-2.1
+2026-03-31,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,386 jobs, -2.2% YoY",8.386,-2.2
+2026-06-30,Florida,27.8393,-81.6360,Semiconductors and solar cells,"Florida chip and solar cell plants: 8,325 jobs, -4.3% YoY",8.325,-4.3
+2019-03-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 8,227 jobs",8.227,
+2019-06-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 8,346 jobs",8.346,
+2019-09-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 8,035 jobs",8.035,
+2019-12-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,876 jobs",7.876,
+2020-03-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,872 jobs, -4.3% YoY",7.872,-4.3
+2020-06-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 8,018 jobs, -3.9% YoY",8.018,-3.9
+2020-09-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,882 jobs, -1.9% YoY",7.882,-1.9
+2020-12-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,832 jobs, -0.6% YoY",7.832,-0.6
+2021-03-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,581 jobs, -3.7% YoY",7.581,-3.7
+2021-06-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,557 jobs, -5.7% YoY",7.557,-5.7
+2021-09-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,329 jobs, -7.0% YoY",7.329,-7.0
+2021-12-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,287 jobs, -7.0% YoY",7.287,-7.0
+2022-03-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 6,846 jobs, -9.7% YoY",6.846,-9.7
+2022-06-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,112 jobs, -5.9% YoY",7.112,-5.9
+2022-09-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,229 jobs, -1.4% YoY",7.229,-1.4
+2022-12-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,095 jobs, -2.6% YoY",7.095,-2.6
+2023-03-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 6,743 jobs, -1.5% YoY",6.743,-1.5
+2023-06-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 6,666 jobs, -6.3% YoY",6.666,-6.3
+2023-09-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 6,492 jobs, -10.2% YoY",6.492,-10.2
+2023-12-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 6,291 jobs, -11.3% YoY",6.291,-11.3
+2024-03-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 6,344 jobs, -5.9% YoY",6.344,-5.9
+2024-06-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 6,675 jobs, +0.1% YoY",6.675,0.1
+2024-09-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 6,846 jobs, +5.5% YoY",6.846,5.5
+2024-12-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 6,994 jobs, +11.2% YoY",6.994,11.2
+2025-03-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,099 jobs, +11.9% YoY",7.099,11.9
+2025-06-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,194 jobs, +7.8% YoY",7.194,7.8
+2025-09-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,096 jobs, +3.7% YoY",7.096,3.7
+2025-12-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,126 jobs, +1.9% YoY",7.126,1.9
+2026-03-31,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,303 jobs, +2.9% YoY",7.303,2.9
+2026-06-30,Idaho,44.2205,-115.2246,Semiconductors and solar cells,"Idaho chip and solar cell plants: 7,420 jobs, +3.1% YoY",7.420,3.1
+2019-03-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 8,245 jobs",8.245,
+2019-06-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 8,219 jobs",8.219,
+2019-09-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 8,033 jobs",8.033,
+2019-12-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,898 jobs",7.898,
+2020-03-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,770 jobs, -5.8% YoY",7.770,-5.8
+2020-06-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,738 jobs, -5.9% YoY",7.738,-5.9
+2020-09-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,701 jobs, -4.1% YoY",7.701,-4.1
+2020-12-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,690 jobs, -2.6% YoY",7.690,-2.6
+2021-03-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,624 jobs, -1.9% YoY",7.624,-1.9
+2021-06-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,756 jobs, +0.2% YoY",7.756,0.2
+2021-09-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,873 jobs, +2.2% YoY",7.873,2.2
+2021-12-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,949 jobs, +3.4% YoY",7.949,3.4
+2022-03-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 8,048 jobs, +5.6% YoY",8.048,5.6
+2022-06-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 8,148 jobs, +5.1% YoY",8.148,5.1
+2022-09-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 8,076 jobs, +2.6% YoY",8.076,2.6
+2022-12-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 8,138 jobs, +2.4% YoY",8.138,2.4
+2023-03-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 8,335 jobs, +3.6% YoY",8.335,3.6
+2023-06-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 8,453 jobs, +3.7% YoY",8.453,3.7
+2023-09-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 8,373 jobs, +3.7% YoY",8.373,3.7
+2023-12-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 8,150 jobs, +0.1% YoY",8.150,0.1
+2024-03-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 8,054 jobs, -3.4% YoY",8.054,-3.4
+2024-06-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,971 jobs, -5.7% YoY",7.971,-5.7
+2024-09-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,749 jobs, -7.5% YoY",7.749,-7.5
+2024-12-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,620 jobs, -6.5% YoY",7.620,-6.5
+2025-03-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,089 jobs, -12.0% YoY",7.089,-12.0
+2025-06-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,194 jobs, -9.7% YoY",7.194,-9.7
+2025-09-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,096 jobs, -8.4% YoY",7.096,-8.4
+2025-12-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,098 jobs, -6.9% YoY",7.098,-6.9
+2026-03-31,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,109 jobs, +0.3% YoY",7.109,0.3
+2026-06-30,Massachusetts,42.2737,-71.3504,Semiconductors and solar cells,"Massachusetts chip and solar cell plants: 7,308 jobs, +1.6% YoY",7.308,1.6
+2019-03-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,Michigan chip and solar cell plants: 418 jobs,0.418,
+2019-06-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,Michigan chip and solar cell plants: 426 jobs,0.426,
+2019-09-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,Michigan chip and solar cell plants: 416 jobs,0.416,
+2019-12-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,Michigan chip and solar cell plants: 427 jobs,0.427,
+2020-03-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 445 jobs, +6.5% YoY",0.445,6.5
+2020-06-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 441 jobs, +3.5% YoY",0.441,3.5
+2020-09-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 451 jobs, +8.4% YoY",0.451,8.4
+2020-12-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 460 jobs, +7.7% YoY",0.460,7.7
+2021-03-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 484 jobs, +8.8% YoY",0.484,8.8
+2021-06-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 513 jobs, +16.3% YoY",0.513,16.3
+2021-09-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 494 jobs, +9.5% YoY",0.494,9.5
+2021-12-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 509 jobs, +10.7% YoY",0.509,10.7
+2022-03-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 649 jobs, +34.1% YoY",0.649,34.1
+2022-06-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 709 jobs, +38.2% YoY",0.709,38.2
+2022-09-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 701 jobs, +41.9% YoY",0.701,41.9
+2022-12-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 702 jobs, +37.9% YoY",0.702,37.9
+2023-03-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 876 jobs, +35.0% YoY",0.876,35.0
+2023-06-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 886 jobs, +25.0% YoY",0.886,25.0
+2023-09-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 870 jobs, +24.1% YoY",0.870,24.1
+2023-12-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 912 jobs, +29.9% YoY",0.912,29.9
+2024-03-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 853 jobs, -2.6% YoY",0.853,-2.6
+2024-06-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 873 jobs, -1.5% YoY",0.873,-1.5
+2024-09-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 884 jobs, +1.6% YoY",0.884,1.6
+2024-12-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 897 jobs, -1.6% YoY",0.897,-1.6
+2025-03-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 1,020 jobs, +19.6% YoY",1.020,19.6
+2025-06-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 1,400 jobs, +60.4% YoY",1.400,60.4
+2025-09-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 1,811 jobs, +104.9% YoY",1.811,104.9
+2025-12-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 2,291 jobs, +155.4% YoY",2.291,155.4
+2026-03-31,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 2,398 jobs, +135.1% YoY",2.398,135.1
+2026-06-30,Michigan,42.8647,-84.2132,Semiconductors and solar cells,"Michigan chip and solar cell plants: 2,437 jobs, +74.1% YoY",2.437,74.1
+2019-03-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,244 jobs",2.244,
+2019-06-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,220 jobs",2.220,
+2019-09-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,184 jobs",2.184,
+2019-12-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,164 jobs",2.164,
+2020-03-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,188 jobs, -2.5% YoY",2.188,-2.5
+2020-06-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,190 jobs, -1.4% YoY",2.190,-1.4
+2020-09-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,115 jobs, -3.2% YoY",2.115,-3.2
+2020-12-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,092 jobs, -3.3% YoY",2.092,-3.3
+2021-03-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,088 jobs, -4.6% YoY",2.088,-4.6
+2021-06-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,135 jobs, -2.5% YoY",2.135,-2.5
+2021-09-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,145 jobs, +1.4% YoY",2.145,1.4
+2021-12-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,184 jobs, +4.4% YoY",2.184,4.4
+2022-03-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,197 jobs, +5.2% YoY",2.197,5.2
+2022-06-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,278 jobs, +6.7% YoY",2.278,6.7
+2022-09-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,335 jobs, +8.9% YoY",2.335,8.9
+2022-12-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,398 jobs, +9.8% YoY",2.398,9.8
+2023-03-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,408 jobs, +9.6% YoY",2.408,9.6
+2023-06-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,448 jobs, +7.5% YoY",2.448,7.5
+2023-09-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,465 jobs, +5.6% YoY",2.465,5.6
+2023-12-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,454 jobs, +2.3% YoY",2.454,2.3
+2024-03-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,464 jobs, +2.3% YoY",2.464,2.3
+2024-06-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,513 jobs, +2.7% YoY",2.513,2.7
+2024-09-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,486 jobs, +0.9% YoY",2.486,0.9
+2024-12-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,512 jobs, +2.4% YoY",2.512,2.4
+2025-03-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,551 jobs, +3.5% YoY",2.551,3.5
+2025-06-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,632 jobs, +4.7% YoY",2.632,4.7
+2025-09-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,586 jobs, +4.0% YoY",2.586,4.0
+2025-12-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,555 jobs, +1.7% YoY",2.555,1.7
+2026-03-31,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,557 jobs, +0.2% YoY",2.557,0.2
+2026-06-30,Minnesota,45.1900,-93.5588,Semiconductors and solar cells,"Minnesota chip and solar cell plants: 2,586 jobs, -1.7% YoY",2.586,-1.7
+2019-03-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,102 jobs",2.102,
+2019-06-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,122 jobs",2.122,
+2019-09-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,095 jobs",2.095,
+2019-12-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,103 jobs",2.103,
+2020-03-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,060 jobs, -2.0% YoY",2.060,-2.0
+2020-06-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 1,660 jobs, -21.8% YoY",1.660,-21.8
+2020-09-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 1,886 jobs, -10.0% YoY",1.886,-10.0
+2020-12-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 1,938 jobs, -7.8% YoY",1.938,-7.8
+2021-03-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,030 jobs, -1.5% YoY",2.030,-1.5
+2021-06-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,096 jobs, +26.3% YoY",2.096,26.3
+2021-09-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,124 jobs, +12.6% YoY",2.124,12.6
+2021-12-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,159 jobs, +11.4% YoY",2.159,11.4
+2022-03-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,233 jobs, +10.0% YoY",2.233,10.0
+2022-06-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,349 jobs, +12.1% YoY",2.349,12.1
+2022-09-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,327 jobs, +9.6% YoY",2.327,9.6
+2022-12-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,380 jobs, +10.2% YoY",2.380,10.2
+2023-03-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,405 jobs, +7.7% YoY",2.405,7.7
+2023-06-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,451 jobs, +4.3% YoY",2.451,4.3
+2023-09-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,354 jobs, +1.2% YoY",2.354,1.2
+2023-12-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,374 jobs, -0.3% YoY",2.374,-0.3
+2024-03-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,460 jobs, +2.3% YoY",2.460,2.3
+2024-06-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,488 jobs, +1.5% YoY",2.488,1.5
+2024-09-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,469 jobs, +4.9% YoY",2.469,4.9
+2024-12-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,475 jobs, +4.3% YoY",2.475,4.3
+2025-03-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,310 jobs, -6.1% YoY",2.310,-6.1
+2025-06-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,283 jobs, -8.2% YoY",2.283,-8.2
+2025-09-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,260 jobs, -8.5% YoY",2.260,-8.5
+2025-12-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,267 jobs, -8.4% YoY",2.267,-8.4
+2026-03-31,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,328 jobs, +0.8% YoY",2.328,0.8
+2026-06-30,New Jersey,40.4382,-74.4245,Semiconductors and solar cells,"New Jersey chip and solar cell plants: 2,351 jobs, +3.0% YoY",2.351,3.0
+2019-03-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 2,384 jobs",2.384,
+2019-06-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 2,677 jobs",2.677,
+2019-09-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 2,807 jobs",2.807,
+2019-12-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 2,914 jobs",2.914,
+2020-03-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 2,955 jobs, +24.0% YoY",2.955,24.0
+2020-06-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 2,858 jobs, +6.8% YoY",2.858,6.8
+2020-09-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 2,828 jobs, +0.7% YoY",2.828,0.7
+2020-12-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 2,913 jobs, -0.0% YoY",2.913,-0.0
+2021-03-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 2,915 jobs, -1.4% YoY",2.915,-1.4
+2021-06-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 2,939 jobs, +2.8% YoY",2.939,2.8
+2021-09-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,002 jobs, +6.2% YoY",3.002,6.2
+2021-12-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,044 jobs, +4.5% YoY",3.044,4.5
+2022-03-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,024 jobs, +3.7% YoY",3.024,3.7
+2022-06-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,066 jobs, +4.3% YoY",3.066,4.3
+2022-09-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,268 jobs, +8.9% YoY",3.268,8.9
+2022-12-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,296 jobs, +8.3% YoY",3.296,8.3
+2023-03-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,183 jobs, +5.3% YoY",3.183,5.3
+2023-06-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,293 jobs, +7.4% YoY",3.293,7.4
+2023-09-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,448 jobs, +5.5% YoY",3.448,5.5
+2023-12-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,789 jobs, +15.0% YoY",3.789,15.0
+2024-03-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,886 jobs, +22.1% YoY",3.886,22.1
+2024-06-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 4,053 jobs, +23.1% YoY",4.053,23.1
+2024-09-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 4,241 jobs, +23.0% YoY",4.241,23.0
+2024-12-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 4,384 jobs, +15.7% YoY",4.384,15.7
+2025-03-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 4,342 jobs, +11.7% YoY",4.342,11.7
+2025-06-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 4,324 jobs, +6.7% YoY",4.324,6.7
+2025-09-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 4,000 jobs, -5.7% YoY",4.000,-5.7
+2025-12-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,981 jobs, -9.2% YoY",3.981,-9.2
+2026-03-31,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,530 jobs, -18.7% YoY",3.530,-18.7
+2026-06-30,New Mexico,34.6078,-106.3322,Semiconductors and solar cells,"New Mexico chip and solar cell plants: 3,502 jobs, -19.0% YoY",3.502,-19.0
+2019-03-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 6,781 jobs",6.781,
+2019-06-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 6,860 jobs",6.860,
+2019-09-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 6,889 jobs",6.889,
+2019-12-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 6,760 jobs",6.760,
+2020-03-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,140 jobs, +5.3% YoY",7.140,5.3
+2020-06-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,089 jobs, +3.3% YoY",7.089,3.3
+2020-09-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,184 jobs, +4.3% YoY",7.184,4.3
+2020-12-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,108 jobs, +5.1% YoY",7.108,5.1
+2021-03-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,225 jobs, +1.2% YoY",7.225,1.2
+2021-06-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,284 jobs, +2.8% YoY",7.284,2.8
+2021-09-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,249 jobs, +0.9% YoY",7.249,0.9
+2021-12-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,673 jobs, +7.9% YoY",7.673,7.9
+2022-03-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,795 jobs, +7.9% YoY",7.795,7.9
+2022-06-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,741 jobs, +6.3% YoY",7.741,6.3
+2022-09-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,733 jobs, +6.7% YoY",7.733,6.7
+2022-12-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,973 jobs, +3.9% YoY",7.973,3.9
+2023-03-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,925 jobs, +1.7% YoY",7.925,1.7
+2023-06-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,885 jobs, +1.9% YoY",7.885,1.9
+2023-09-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,550 jobs, -2.4% YoY",7.550,-2.4
+2023-12-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,418 jobs, -7.0% YoY",7.418,-7.0
+2024-03-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 8,196 jobs, +3.4% YoY",8.196,3.4
+2024-06-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 8,076 jobs, +2.4% YoY",8.076,2.4
+2024-09-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,780 jobs, +3.0% YoY",7.780,3.0
+2024-12-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 8,157 jobs, +10.0% YoY",8.157,10.0
+2025-03-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,911 jobs, -3.5% YoY",7.911,-3.5
+2025-06-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,865 jobs, -2.6% YoY",7.865,-2.6
+2025-09-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,613 jobs, -2.1% YoY",7.613,-2.1
+2025-12-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,786 jobs, -4.5% YoY",7.786,-4.5
+2026-03-31,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,512 jobs, -5.0% YoY",7.512,-5.0
+2026-06-30,New York,41.4718,-74.5908,Semiconductors and solar cells,"New York chip and solar cell plants: 7,777 jobs, -1.1% YoY",7.777,-1.1
+2019-03-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,266 jobs",5.266,
+2019-06-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,289 jobs",5.289,
+2019-09-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,278 jobs",5.278,
+2019-12-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,214 jobs",5.214,
+2020-03-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,178 jobs, -1.7% YoY",5.178,-1.7
+2020-06-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,302 jobs, +0.2% YoY",5.302,0.2
+2020-09-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,207 jobs, -1.3% YoY",5.207,-1.3
+2020-12-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,148 jobs, -1.3% YoY",5.148,-1.3
+2021-03-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,372 jobs, +3.7% YoY",5.372,3.7
+2021-06-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,567 jobs, +5.0% YoY",5.567,5.0
+2021-09-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,632 jobs, +8.2% YoY",5.632,8.2
+2021-12-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,650 jobs, +9.8% YoY",5.650,9.8
+2022-03-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,617 jobs, +4.6% YoY",5.617,4.6
+2022-06-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,682 jobs, +2.1% YoY",5.682,2.1
+2022-09-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,787 jobs, +2.8% YoY",5.787,2.8
+2022-12-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,788 jobs, +2.4% YoY",5.788,2.4
+2023-03-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,844 jobs, +4.0% YoY",5.844,4.0
+2023-06-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 6,184 jobs, +8.8% YoY",6.184,8.8
+2023-09-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 6,207 jobs, +7.3% YoY",6.207,7.3
+2023-12-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 6,127 jobs, +5.9% YoY",6.127,5.9
+2024-03-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 6,159 jobs, +5.4% YoY",6.159,5.4
+2024-06-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 6,262 jobs, +1.3% YoY",6.262,1.3
+2024-09-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 6,196 jobs, -0.2% YoY",6.196,-0.2
+2024-12-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,671 jobs, -7.4% YoY",5.671,-7.4
+2025-03-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,284 jobs, -14.2% YoY",5.284,-14.2
+2025-06-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 5,047 jobs, -19.4% YoY",5.047,-19.4
+2025-09-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 4,693 jobs, -24.3% YoY",4.693,-24.3
+2025-12-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 4,490 jobs, -20.8% YoY",4.490,-20.8
+2026-03-31,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 4,078 jobs, -22.8% YoY",4.078,-22.8
+2026-06-30,North Carolina,35.5387,-79.6750,Semiconductors and solar cells,"North Carolina chip and solar cell plants: 4,020 jobs, -20.3% YoY",4.020,-20.3
+2019-03-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 2,540 jobs",2.540,
+2019-06-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 2,620 jobs",2.620,
+2019-09-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 2,713 jobs",2.713,
+2019-12-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 2,776 jobs",2.776,
+2020-03-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 2,901 jobs, +14.2% YoY",2.901,14.2
+2020-06-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 2,933 jobs, +11.9% YoY",2.933,11.9
+2020-09-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 2,964 jobs, +9.3% YoY",2.964,9.3
+2020-12-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 3,055 jobs, +10.1% YoY",3.055,10.1
+2021-03-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 3,217 jobs, +10.9% YoY",3.217,10.9
+2021-06-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 3,228 jobs, +10.1% YoY",3.228,10.1
+2021-09-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 3,309 jobs, +11.6% YoY",3.309,11.6
+2021-12-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 3,444 jobs, +12.7% YoY",3.444,12.7
+2022-03-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 3,558 jobs, +10.6% YoY",3.558,10.6
+2022-06-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 3,753 jobs, +16.3% YoY",3.753,16.3
+2022-09-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 3,780 jobs, +14.2% YoY",3.780,14.2
+2022-12-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,018 jobs, +16.7% YoY",4.018,16.7
+2023-03-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,191 jobs, +17.8% YoY",4.191,17.8
+2023-06-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,068 jobs, +8.4% YoY",4.068,8.4
+2023-09-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,145 jobs, +9.7% YoY",4.145,9.7
+2023-12-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,170 jobs, +3.8% YoY",4.170,3.8
+2024-03-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,237 jobs, +1.1% YoY",4.237,1.1
+2024-06-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,380 jobs, +7.7% YoY",4.380,7.7
+2024-09-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,402 jobs, +6.2% YoY",4.402,6.2
+2024-12-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,478 jobs, +7.4% YoY",4.478,7.4
+2025-03-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,426 jobs, +4.5% YoY",4.426,4.5
+2025-06-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,386 jobs, +0.1% YoY",4.386,0.1
+2025-09-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,387 jobs, -0.3% YoY",4.387,-0.3
+2025-12-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,477 jobs, -0.0% YoY",4.477,-0.0
+2026-03-31,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,408 jobs, -0.4% YoY",4.408,-0.4
+2026-06-30,Ohio,40.4386,-82.7969,Semiconductors and solar cells,"Ohio chip and solar cell plants: 4,421 jobs, +0.8% YoY",4.421,0.8
+2019-03-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 26,751 jobs",26.751,
+2019-06-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 26,872 jobs",26.872,
+2019-09-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 26,928 jobs",26.928,
+2019-12-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 27,050 jobs",27.050,
+2020-03-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 27,132 jobs, +1.4% YoY",27.132,1.4
+2020-06-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 26,966 jobs, +0.3% YoY",26.966,0.3
+2020-09-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 26,658 jobs, -1.0% YoY",26.658,-1.0
+2020-12-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 26,665 jobs, -1.4% YoY",26.665,-1.4
+2021-03-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 26,939 jobs, -0.7% YoY",26.939,-0.7
+2021-06-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 26,936 jobs, -0.1% YoY",26.936,-0.1
+2021-09-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 27,398 jobs, +2.8% YoY",27.398,2.8
+2021-12-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 28,436 jobs, +6.6% YoY",28.436,6.6
+2022-03-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 29,467 jobs, +9.4% YoY",29.467,9.4
+2022-06-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 30,626 jobs, +13.7% YoY",30.626,13.7
+2022-09-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 31,110 jobs, +13.5% YoY",31.110,13.5
+2022-12-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 31,666 jobs, +11.4% YoY",31.666,11.4
+2023-03-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 31,037 jobs, +5.3% YoY",31.037,5.3
+2023-06-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 30,168 jobs, -1.5% YoY",30.168,-1.5
+2023-09-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 29,865 jobs, -4.0% YoY",29.865,-4.0
+2023-12-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 29,648 jobs, -6.4% YoY",29.648,-6.4
+2024-03-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 29,830 jobs, -3.9% YoY",29.830,-3.9
+2024-06-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 30,282 jobs, +0.4% YoY",30.282,0.4
+2024-09-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 29,992 jobs, +0.4% YoY",29.992,0.4
+2024-12-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 28,301 jobs, -4.5% YoY",28.301,-4.5
+2025-03-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 26,239 jobs, -12.0% YoY",26.239,-12.0
+2025-06-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 26,043 jobs, -14.0% YoY",26.043,-14.0
+2025-09-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 23,881 jobs, -20.4% YoY",23.881,-20.4
+2025-12-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 23,471 jobs, -17.1% YoY",23.471,-17.1
+2026-03-31,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 22,543 jobs, -14.1% YoY",22.543,-14.1
+2026-06-30,Oregon,44.7535,-122.5883,Semiconductors and solar cells,"Oregon chip and solar cell plants: 22,426 jobs, -13.9% YoY",22.426,-13.9
+2019-03-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 2,270 jobs",2.270,
+2019-06-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 2,251 jobs",2.251,
+2019-09-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 2,177 jobs",2.177,
+2019-12-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 2,123 jobs",2.123,
+2020-03-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,744 jobs, -23.2% YoY",1.744,-23.2
+2020-06-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,742 jobs, -22.6% YoY",1.742,-22.6
+2020-09-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,697 jobs, -22.0% YoY",1.697,-22.0
+2020-12-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,709 jobs, -19.5% YoY",1.709,-19.5
+2021-03-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,733 jobs, -0.6% YoY",1.733,-0.6
+2021-06-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,766 jobs, +1.4% YoY",1.766,1.4
+2021-09-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,746 jobs, +2.9% YoY",1.746,2.9
+2021-12-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,778 jobs, +4.0% YoY",1.778,4.0
+2022-03-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,762 jobs, +1.7% YoY",1.762,1.7
+2022-06-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,824 jobs, +3.3% YoY",1.824,3.3
+2022-09-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,851 jobs, +6.0% YoY",1.851,6.0
+2022-12-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,881 jobs, +5.8% YoY",1.881,5.8
+2023-03-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,860 jobs, +5.6% YoY",1.860,5.6
+2023-06-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,911 jobs, +4.8% YoY",1.911,4.8
+2023-09-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,870 jobs, +1.0% YoY",1.870,1.0
+2023-12-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,835 jobs, -2.4% YoY",1.835,-2.4
+2024-03-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,765 jobs, -5.1% YoY",1.765,-5.1
+2024-06-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,814 jobs, -5.1% YoY",1.814,-5.1
+2024-09-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,761 jobs, -5.8% YoY",1.761,-5.8
+2024-12-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,763 jobs, -3.9% YoY",1.763,-3.9
+2025-03-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,697 jobs, -3.9% YoY",1.697,-3.9
+2025-06-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,756 jobs, -3.2% YoY",1.756,-3.2
+2025-09-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,735 jobs, -1.5% YoY",1.735,-1.5
+2025-12-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 1,799 jobs, +2.0% YoY",1.799,2.0
+2026-03-31,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 2,443 jobs, +44.0% YoY",2.443,44.0
+2026-06-30,Pennsylvania,40.4435,-76.9652,Semiconductors and solar cells,"Pennsylvania chip and solar cell plants: 2,360 jobs, +34.4% YoY",2.360,34.4
+2019-03-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 29,029 jobs",29.029,
+2019-06-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 29,609 jobs",29.609,
+2019-09-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 29,433 jobs",29.433,
+2019-12-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 29,237 jobs",29.237,
+2020-03-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 28,771 jobs, -0.9% YoY",28.771,-0.9
+2020-06-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 29,412 jobs, -0.7% YoY",29.412,-0.7
+2020-09-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 28,981 jobs, -1.5% YoY",28.981,-1.5
+2020-12-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 29,335 jobs, +0.3% YoY",29.335,0.3
+2021-03-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 29,270 jobs, +1.7% YoY",29.270,1.7
+2021-06-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 29,770 jobs, +1.2% YoY",29.770,1.2
+2021-09-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 29,526 jobs, +1.9% YoY",29.526,1.9
+2021-12-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 30,595 jobs, +4.3% YoY",30.595,4.3
+2022-03-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 30,857 jobs, +5.4% YoY",30.857,5.4
+2022-06-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 32,321 jobs, +8.6% YoY",32.321,8.6
+2022-09-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 32,953 jobs, +11.6% YoY",32.953,11.6
+2022-12-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 33,726 jobs, +10.2% YoY",33.726,10.2
+2023-03-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 33,508 jobs, +8.6% YoY",33.508,8.6
+2023-06-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 35,045 jobs, +8.4% YoY",35.045,8.4
+2023-09-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 34,570 jobs, +4.9% YoY",34.570,4.9
+2023-12-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 34,897 jobs, +3.5% YoY",34.897,3.5
+2024-03-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 34,766 jobs, +3.8% YoY",34.766,3.8
+2024-06-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 35,583 jobs, +1.5% YoY",35.583,1.5
+2024-09-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 35,025 jobs, +1.3% YoY",35.025,1.3
+2024-12-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 35,174 jobs, +0.8% YoY",35.174,0.8
+2025-03-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 34,525 jobs, -0.7% YoY",34.525,-0.7
+2025-06-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 35,170 jobs, -1.2% YoY",35.170,-1.2
+2025-09-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 34,440 jobs, -1.7% YoY",34.440,-1.7
+2025-12-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 34,851 jobs, -0.9% YoY",34.851,-0.9
+2026-03-31,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 30,949 jobs, -10.4% YoY",30.949,-10.4
+2026-06-30,Texas,30.9096,-97.3287,Semiconductors and solar cells,"Texas chip and solar cell plants: 31,305 jobs, -11.0% YoY",31.305,-11.0
+2019-03-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 2,433 jobs",2.433,
+2019-06-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 2,474 jobs",2.474,
+2019-09-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 2,458 jobs",2.458,
+2019-12-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 2,417 jobs",2.417,
+2020-03-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 2,195 jobs, -9.8% YoY",2.195,-9.8
+2020-06-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 2,104 jobs, -15.0% YoY",2.104,-15.0
+2020-09-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 2,073 jobs, -15.7% YoY",2.073,-15.7
+2020-12-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 2,056 jobs, -14.9% YoY",2.056,-14.9
+2021-03-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 2,033 jobs, -7.4% YoY",2.033,-7.4
+2021-06-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,961 jobs, -6.8% YoY",1.961,-6.8
+2021-09-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,857 jobs, -10.4% YoY",1.857,-10.4
+2021-12-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,782 jobs, -13.3% YoY",1.782,-13.3
+2022-03-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,645 jobs, -19.1% YoY",1.645,-19.1
+2022-06-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,600 jobs, -18.4% YoY",1.600,-18.4
+2022-09-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,551 jobs, -16.5% YoY",1.551,-16.5
+2022-12-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,562 jobs, -12.3% YoY",1.562,-12.3
+2023-03-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,353 jobs, -17.8% YoY",1.353,-17.8
+2023-06-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,378 jobs, -13.9% YoY",1.378,-13.9
+2023-09-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,389 jobs, -10.4% YoY",1.389,-10.4
+2023-12-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,382 jobs, -11.5% YoY",1.382,-11.5
+2024-03-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,390 jobs, +2.7% YoY",1.390,2.7
+2024-06-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,421 jobs, +3.1% YoY",1.421,3.1
+2024-09-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,384 jobs, -0.4% YoY",1.384,-0.4
+2024-12-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,374 jobs, -0.6% YoY",1.374,-0.6
+2025-03-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,306 jobs, -6.0% YoY",1.306,-6.0
+2025-06-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,293 jobs, -9.0% YoY",1.293,-9.0
+2025-09-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,169 jobs, -15.5% YoY",1.169,-15.5
+2025-12-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,132 jobs, -17.6% YoY",1.132,-17.6
+2026-03-31,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,045 jobs, -20.0% YoY",1.045,-20.0
+2026-06-30,Utah,40.3858,-111.9480,Semiconductors and solar cells,"Utah chip and solar cell plants: 1,045 jobs, -19.2% YoY",1.045,-19.2
+2025-12-31,Virginia,37.8502,-77.7656,Semiconductors and solar cells,"Virginia chip and solar cell plants: 1,666 jobs",1.666,
+2019-03-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,319 jobs",3.319,
+2019-06-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,346 jobs",3.346,
+2019-09-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,304 jobs",3.304,
+2019-12-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,306 jobs",3.306,
+2020-03-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,289 jobs, -0.9% YoY",3.289,-0.9
+2020-06-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,338 jobs, -0.2% YoY",3.338,-0.2
+2020-09-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,319 jobs, +0.5% YoY",3.319,0.5
+2020-12-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,465 jobs, +4.8% YoY",3.465,4.8
+2021-03-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,436 jobs, +4.5% YoY",3.436,4.5
+2021-06-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,602 jobs, +7.9% YoY",3.602,7.9
+2021-09-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,753 jobs, +13.1% YoY",3.753,13.1
+2021-12-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,932 jobs, +13.5% YoY",3.932,13.5
+2022-03-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 3,954 jobs, +15.1% YoY",3.954,15.1
+2022-06-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,046 jobs, +12.3% YoY",4.046,12.3
+2022-09-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,076 jobs, +8.6% YoY",4.076,8.6
+2022-12-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,090 jobs, +4.0% YoY",4.090,4.0
+2023-03-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,229 jobs, +7.0% YoY",4.229,7.0
+2023-06-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,180 jobs, +3.3% YoY",4.180,3.3
+2023-09-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,126 jobs, +1.2% YoY",4.126,1.2
+2023-12-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,018 jobs, -1.8% YoY",4.018,-1.8
+2024-03-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,182 jobs, -1.1% YoY",4.182,-1.1
+2024-06-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,181 jobs, +0.0% YoY",4.181,0.0
+2024-09-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,207 jobs, +2.0% YoY",4.207,2.0
+2024-12-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,174 jobs, +3.9% YoY",4.174,3.9
+2025-03-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,200 jobs, +0.4% YoY",4.200,0.4
+2025-06-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,126 jobs, -1.3% YoY",4.126,-1.3
+2025-09-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,125 jobs, -1.9% YoY",4.125,-1.9
+2025-12-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,152 jobs, -0.5% YoY",4.152,-0.5
+2026-03-31,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,337 jobs, +3.3% YoY",4.337,3.3
+2026-06-30,Washington,47.3295,-121.6326,Semiconductors and solar cells,"Washington chip and solar cell plants: 4,388 jobs, +6.3% YoY",4.388,6.3

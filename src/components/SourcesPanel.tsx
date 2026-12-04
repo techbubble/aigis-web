@@ -231,13 +231,13 @@ export function SourcesPanel({
           className={`cursor-pointer rounded-xl border border-dashed bg-white px-4 py-6 text-center transition ${drag ? "border-glow" : "border-line hover:border-ink-3"}`}
         >
           <input ref={inputRef} type="file" multiple hidden accept={ACCEPT} onChange={(e) => e.target.files && addFiles(e.target.files)} />
-          <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full border border-ink-3/40 text-ink">
+          <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full border border-line text-mist">
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
               <path d="M10 14V4M5 9l5-5 5 5M3 16h14" />
             </svg>
           </div>
-          <div className="mt-2 text-sm font-medium text-ink">{isNew ? "Drop files or click to choose" : "Drop files to add, or click"}</div>
-          <div className="mt-0.5 text-[11px] text-ink-3">Photos, PDF, CSV, XLSX, text, Markdown, JSON</div>
+          <div className="mt-2 text-sm font-medium text-fog">{isNew ? "Drop files or click to choose" : "Drop files to add, or click"}</div>
+          <div className="mt-0.5 text-[11px] text-dim">Photos, PDF, CSV, XLSX, text, Markdown, JSON</div>
         </div>
       )}
 
@@ -286,7 +286,7 @@ export function SourcesPanel({
                 {l}
               </li>
             ))}
-            {job.error && <li className="py-0.5 text-red-400">{job.error}</li>}
+            {job.error && <li className="py-0.5 text-red-600">{job.error}</li>}
           </ul>
         </div>
       )}
@@ -424,7 +424,7 @@ export function SourcesPanel({
                       <button
                         onClick={() => setConfirmDelete(asking ? null : d.id)}
                         disabled={deleting === d.id}
-                        className="rounded-md p-1.5 text-mist hover:bg-ink-3 hover:text-red-400 disabled:opacity-50"
+                        className="rounded-md p-1.5 text-mist hover:bg-ink-3 hover:text-red-600 disabled:opacity-50"
                         aria-label={`Delete ${d.name}`}
                         title="Delete"
                       >

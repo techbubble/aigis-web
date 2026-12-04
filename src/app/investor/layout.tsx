@@ -1,32 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { LandingNav } from "@/components/LandingNav";
+import { InvestorTabs } from "@/components/investor/InvestorTabs";
+import { currentUser } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "AIGIS for investors",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 
-// Linked from the nav, kept out of search indexes.
-export default function InvestorsLayout({ children }: { children: React.ReactNode }) {
+// Linked from the nav, kept out of search indexes. Same header and footer as
+// the rest of the site, plus the folder's section tabs.
+export default async function InvestorsLayout({ children }: { children: React.ReactNode }) {
+  const user = await currentUser();
   return (
-    <main className="flex-1">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-3" aria-label="AIGIS home">
-            <Logo size={44} />
-            <span className="text-xl font-semibold tracking-[0.2em]">AIGIS</span>
-          </Link>
-          <Link href="/investor" className="ml-2 rounded-full border border-line px-3 py-1 text-xs uppercase tracking-[0.2em] text-mist hover:text-fog">
-            Investors
-          </Link>
-        </div>
-        <Link href="/" className="text-sm text-mist hover:text-fog">
-          Home
+    <main className="flex-1 overflow-x-hidden">
+      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
+        <Link href="/" className="flex items-center gap-3" aria-label="AIGIS home">
+          <Logo size={56} />
+          <span className="text-2xl font-semibold tracking-[0.2em] md:text-3xl">AIGIS</span>
         </Link>
+        <LandingNav user={user && { email: user.email, name: user.name }} />
       </header>
+      <InvestorTabs />
       {children}
-      <footer className="mx-auto max-w-6xl px-6 py-10 text-xs text-dim">For investors. Not indexed by search engines.</footer>
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-dim">
+          <div className="flex items-center gap-2">
+            <Logo size={18} /> AIGIS · geographic intelligence
+          </div>
+          <div>For investors. Not indexed by search engines.</div>
+        </div>
+      </footer>
     </main>
   );
 }

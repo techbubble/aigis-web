@@ -1,0 +1,265 @@
+date,place,state,lat,lng,headline,network,dc_ports
+2022-07-25,San Diego,CA,32.5451,-117.0401,"NEVI-funded fast charger opens in San Diego, CA: 20 DC ports (Tesla)",Tesla,20
+2023-06-22,Richmondville,NY,42.6419,-74.5390,"NEVI-funded fast charger opens in Richmondville, NY: 4 DC ports (Electrify America)",Electrify America,4
+2023-09-22,Emlenton,PA,41.1751,-79.7393,"NEVI-funded fast charger opens in Emlenton, PA: 1 DC port (ChargePoint)",ChargePoint,1
+2023-09-22,Emlenton,PA,41.1751,-79.7394,"NEVI-funded fast charger opens in Emlenton, PA: 1 DC port (ChargePoint)",ChargePoint,1
+2023-10-28,North Hudson,NY,43.9512,-73.7332,"NEVI-funded fast charger opens in North Hudson, NY: 8 DC ports (Electrify America)",Electrify America,8
+2023-11-22,Kingston,NY,41.9369,-74.0262,"NEVI-funded fast charger opens in Kingston, NY: 4 DC ports (Electrify America)",Electrify America,4
+2023-12-08,London,OH,39.9595,-83.3692,"NEVI-funded fast charger opens in London, OH: 4 DC ports (EVgo)",EVgo,4
+2023-12-22,Pittston,PA,41.3141,-75.7556,"NEVI-funded fast charger opens in Pittston, PA: 6 DC ports (EVgo)",EVgo,6
+2024-03-06,Kahului,HI,20.8753,-156.4619,"NEVI-funded fast charger opens in Kahului, HI: 4 DC ports (Ev Connect)",Other networks,4
+2024-03-20,Rockland,ME,44.1169,-69.1055,"NEVI-funded fast charger opens in Rockland, ME: 8 DC ports (Tesla)",Tesla,8
+2024-04-23,Bradford,VT,43.9955,-72.1274,"NEVI-funded fast charger opens in Bradford, VT: 4 DC ports (Red E)",Other networks,4
+2024-05-31,Warwick,RI,41.6974,-71.4746,"NEVI-funded fast charger opens in Warwick, RI: 2 DC ports (ChargePoint)",ChargePoint,2
+2024-05-31,Warwick,RI,41.6974,-71.4744,"NEVI-funded fast charger opens in Warwick, RI: 2 DC ports (ChargePoint)",ChargePoint,2
+2024-06-05,Emlenton,PA,41.1750,-79.7397,"NEVI-funded fast charger opens in Emlenton, PA: 2 DC ports (ChargePoint)",ChargePoint,2
+2024-06-13,Marengo,OH,40.3712,-82.8310,"NEVI-funded fast charger opens in Marengo, OH: 6 DC ports (EVgo)",EVgo,6
+2024-06-19,Moab,UT,38.6024,-109.5759,"NEVI-funded fast charger opens in Moab, UT: 8 DC ports (Electrify America)",Electrify America,8
+2024-06-21,Hopkinton,RI,41.4504,-71.7858,"NEVI-funded fast charger opens in Hopkinton, RI: 2 DC ports (ChargePoint)",ChargePoint,2
+2024-06-21,Hopkinton,RI,41.4505,-71.7858,"NEVI-funded fast charger opens in Hopkinton, RI: 2 DC ports (ChargePoint)",ChargePoint,2
+2024-06-25,Cridersville,OH,40.6543,-84.1342,"NEVI-funded fast charger opens in Cridersville, OH: 4 DC ports (Francis Energy)",Other networks,4
+2024-07-04,Byesville,OH,39.9699,-81.5341,"NEVI-funded fast charger opens in Byesville, OH: 4 DC ports (Francis Energy)",Other networks,4
+2024-07-15,Hastings on Hudson,NY,40.9850,-73.8530,"NEVI-funded fast charger opens in Hastings on Hudson, NY: 4 DC ports (Applegreen)",Other networks,4
+2024-08-29,Beaverdam,OH,40.8327,-83.9660,"NEVI-funded fast charger opens in Beaverdam, OH: 4 DC ports (EVgo)",EVgo,4
+2024-08-29,Toledo,OH,41.7245,-83.5084,"NEVI-funded fast charger opens in Toledo, OH: 4 DC ports (EVgo)",EVgo,4
+2024-09-17,Aston,PA,39.8433,-75.4260,"NEVI-funded fast charger opens in Aston, PA: 8 DC ports (Tesla)",Tesla,8
+2024-09-17,Richmond,KY,37.7357,-84.3277,"NEVI-funded fast charger opens in Richmond, KY: 4 DC ports (Circle K)",Other networks,4
+2024-10-04,Augusta,ME,44.3487,-69.7955,"NEVI-funded fast charger opens in Augusta, ME: 16 DC ports (Tesla)",Tesla,16
+2024-10-23,Churchville,NY,43.1035,-77.8836,"NEVI-funded fast charger opens in Churchville, NY: 4 DC ports (Electrify America)",Electrify America,4
+2024-11-01,Honolulu,HI,21.3055,-157.8641,"NEVI-funded fast charger opens in Honolulu, HI: 4 DC ports (Ev Connect)",Other networks,4
+2024-11-08,Eaton,OH,39.8316,-84.6301,"NEVI-funded fast charger opens in Eaton, OH: 4 DC ports (EVgo)",EVgo,4
+2024-11-09,Canton,OH,40.7500,-81.4038,"NEVI-funded fast charger opens in Canton, OH: 4 DC ports (EVgo)",EVgo,4
+2024-11-10,Austinburg,OH,41.7889,-80.8556,"NEVI-funded fast charger opens in Austinburg, OH: 4 DC ports (EVgo)",EVgo,4
+2024-11-16,Burbank,OH,40.9992,-81.9977,"NEVI-funded fast charger opens in Burbank, OH: 4 DC ports (EVgo)",EVgo,4
+2024-11-16,Findlay,OH,41.1372,-83.6606,"NEVI-funded fast charger opens in Findlay, OH: 4 DC ports (EVgo)",EVgo,4
+2024-11-21,Jonestown,PA,40.4500,-76.5151,"NEVI-funded fast charger opens in Jonestown, PA: 2 DC ports (ChargePoint)",ChargePoint,2
+2024-11-21,Jonestown,PA,40.4500,-76.5151,"NEVI-funded fast charger opens in Jonestown, PA: 2 DC ports (ChargePoint)",ChargePoint,2
+2024-11-22,Belmont,OH,40.0584,-81.0516,"NEVI-funded fast charger opens in Belmont, OH: 4 DC ports (EVgo)",EVgo,4
+2024-11-26,Happy,TX,34.7469,-101.8487,"NEVI-funded fast charger opens in Happy, TX: 4 DC ports (SWTCH)",Other networks,4
+2024-11-27,Lewis,NY,44.2816,-73.5381,"NEVI-funded fast charger opens in Lewis, NY: 4 DC ports (Electrify America)",Electrify America,4
+2024-11-27,New Philadelphia,OH,40.4927,-81.4719,"NEVI-funded fast charger opens in New Philadelphia, OH: 4 DC ports (Francis Energy)",Other networks,4
+2024-11-27,Zanesville,OH,39.9659,-81.8992,"NEVI-funded fast charger opens in Zanesville, OH: 4 DC ports (Francis Energy)",Other networks,4
+2024-11-29,Caldwell,OH,39.7378,-81.5281,"NEVI-funded fast charger opens in Caldwell, OH: 4 DC ports (EVgo)",EVgo,4
+2024-11-29,Franklin,OH,39.5420,-84.2918,"NEVI-funded fast charger opens in Franklin, OH: 6 DC ports (EVgo)",EVgo,6
+2024-12-11,Gainesville,TX,33.6348,-97.1548,"NEVI-funded fast charger opens in Gainesville, TX: 12 DC ports (Tesla)",Tesla,12
+2024-12-11,Lansing,MI,42.6670,-84.5407,"NEVI-funded fast charger opens in Lansing, MI: 6 DC ports (Rivian Adventure Network)",Other networks,6
+2024-12-11,Menomonie,WI,44.9036,-91.9339,"NEVI-funded fast charger opens in Menomonie, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2024-12-11,Ronks,PA,40.0199,-76.1814,"NEVI-funded fast charger opens in Ronks, PA: 4 DC ports (Red E)",Other networks,4
+2024-12-12,Ashland,WI,46.5820,-90.9049,"NEVI-funded fast charger opens in Ashland, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2024-12-12,Chippewa Falls,WI,44.9221,-91.3691,"NEVI-funded fast charger opens in Chippewa Falls, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2024-12-12,Slippery Rock,PA,41.0363,-80.1284,"NEVI-funded fast charger opens in Slippery Rock, PA: 2 DC ports (ChargePoint)",ChargePoint,2
+2024-12-12,Slippery Rock,PA,41.0363,-80.1283,"NEVI-funded fast charger opens in Slippery Rock, PA: 2 DC ports (ChargePoint)",ChargePoint,2
+2024-12-20,Horseheads,NY,42.1582,-76.8266,"NEVI-funded fast charger opens in Horseheads, NY: 4 DC ports (Electrify America)",Electrify America,4
+2024-12-21,Jeffersonville,OH,39.6461,-83.5377,"NEVI-funded fast charger opens in Jeffersonville, OH: 4 DC ports (EVgo)",EVgo,4
+2024-12-23,Cotulla,TX,28.4460,-99.2435,"NEVI-funded fast charger opens in Cotulla, TX: 8 DC ports (Tesla)",Tesla,8
+2024-12-25,Snowville,UT,41.9631,-112.7107,"NEVI-funded fast charger opens in Snowville, UT: 4 DC ports (EVgo)",EVgo,4
+2025-01-01,Jamestown,NY,42.1137,-79.2109,"NEVI-funded fast charger opens in Jamestown, NY: 6 DC ports (Electrify America)",Electrify America,6
+2025-01-01,Westfield,NY,42.3408,-79.5960,"NEVI-funded fast charger opens in Westfield, NY: 4 DC ports (Electrify America)",Electrify America,4
+2025-01-13,Frisco,CO,39.5911,-106.0969,"NEVI-funded fast charger opens in Frisco, CO: 12 DC ports (Tesla)",Tesla,12
+2025-01-14,North Canton,OH,40.8622,-81.4336,"NEVI-funded fast charger opens in North Canton, OH: 6 DC ports (EVgo)",EVgo,6
+2025-01-17,Pulaski,NY,43.5664,-76.1147,"NEVI-funded fast charger opens in Pulaski, NY: 6 DC ports (Electrify America)",Electrify America,6
+2025-01-23,Deming,NM,32.2387,-107.4091,"NEVI-funded fast charger opens in Deming, NM: 4 DC ports (Electric Era)",Other networks,4
+2025-01-29,Longmont,CO,40.1532,-105.1069,"NEVI-funded fast charger opens in Longmont, CO: 12 DC ports (Tesla)",Tesla,12
+2025-01-29,Saugerties,NY,42.0841,-73.9689,"NEVI-funded fast charger opens in Saugerties, NY: 6 DC ports (Electrify America)",Electrify America,6
+2025-01-31,Katonah,NY,41.2558,-73.6833,"NEVI-funded fast charger opens in Katonah, NY: 6 DC ports (Electrify America)",Electrify America,6
+2025-02-01,Chambersburg,PA,39.9396,-77.6291,"NEVI-funded fast charger opens in Chambersburg, PA: 4 DC ports (Francis Energy)",Other networks,4
+2025-02-07,Skippers,VA,36.6066,-77.5603,"NEVI-funded fast charger opens in Skippers, VA: 8 DC ports (EVgo)",EVgo,8
+2025-02-19,Kit Carson,CO,38.7640,-102.7909,"NEVI-funded fast charger opens in Kit Carson, CO: 8 DC ports (Tesla)",Tesla,8
+2025-02-20,Carlisle,PA,40.1907,-77.2413,"NEVI-funded fast charger opens in Carlisle, PA: 4 DC ports (Francis Energy)",Other networks,4
+2025-02-23,New Milford,PA,41.8248,-75.6829,"NEVI-funded fast charger opens in New Milford, PA: 4 DC ports (EVgo)",EVgo,4
+2025-03-01,Salina,UT,38.7547,-111.4185,"NEVI-funded fast charger opens in Salina, UT: 4 DC ports (Electrify America)",Electrify America,4
+2025-03-11,Layton,UT,41.0850,-111.9794,"NEVI-funded fast charger opens in Layton, UT: 6 DC ports (Electrify America)",Electrify America,6
+2025-03-14,Mill Hall,PA,41.0279,-77.5231,"NEVI-funded fast charger opens in Mill Hall, PA: 4 DC ports (EVgo)",EVgo,4
+2025-03-21,Kylertown,PA,40.9909,-78.1685,"NEVI-funded fast charger opens in Kylertown, PA: 4 DC ports (Francis Energy)",Other networks,4
+2025-03-24,Lordsburg,NM,32.3407,-108.7139,"NEVI-funded fast charger opens in Lordsburg, NM: 12 DC ports (Tesla)",Tesla,12
+2025-03-28,Plainview,TX,34.1877,-101.7520,"NEVI-funded fast charger opens in Plainview, TX: 4 DC ports (Francis Energy)",Other networks,4
+2025-04-01,Emporia,KS,38.4116,-96.2367,"NEVI-funded fast charger opens in Emporia, KS: 5 DC ports (EVgo)",EVgo,5
+2025-04-01,Jamestown,NM,35.4810,-108.4336,"NEVI-funded fast charger opens in Jamestown, NM: 4 DC ports (EVgo)",EVgo,4
+2025-04-01,Monument,CO,39.0557,-104.8535,"NEVI-funded fast charger opens in Monument, CO: 4 DC ports (EVgo)",EVgo,4
+2025-04-03,Berea,KY,37.5680,-84.3066,"NEVI-funded fast charger opens in Berea, KY: 4 DC ports (Circle K)",Other networks,4
+2025-04-12,Mifflinville,PA,41.0270,-76.3182,"NEVI-funded fast charger opens in Mifflinville, PA: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-04-12,Mifflinville,PA,41.0270,-76.3182,"NEVI-funded fast charger opens in Mifflinville, PA: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-04-23,New Castle,PA,41.0144,-80.3976,"NEVI-funded fast charger opens in New Castle, PA: 8 DC ports (Tesla)",Tesla,8
+2025-04-24,Brookville,PA,41.1712,-79.0458,"NEVI-funded fast charger opens in Brookville, PA: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-04-24,Brookville,PA,41.1711,-79.0458,"NEVI-funded fast charger opens in Brookville, PA: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-04-24,Colorado City,TX,32.4142,-100.8595,"NEVI-funded fast charger opens in Colorado City, TX: 4 DC ports (Francis Energy)",Other networks,4
+2025-04-26,Seibert,CO,39.2923,-102.8754,"NEVI-funded fast charger opens in Seibert, CO: 4 DC ports (Francis Energy)",Other networks,4
+2025-04-30,Hazard,KY,37.2829,-83.2237,"NEVI-funded fast charger opens in Hazard, KY: 4 DC ports (Electric Era)",Other networks,4
+2025-05-03,Socorro,NM,34.0456,-106.8917,"NEVI-funded fast charger opens in Socorro, NM: 4 DC ports (Francis Energy)",Other networks,4
+2025-05-07,Owego,NY,42.1022,-76.2635,"NEVI-funded fast charger opens in Owego, NY: 4 DC ports (Electrify America)",Electrify America,4
+2025-05-09,Mt. Horeb,WI,43.0064,-89.7027,"NEVI-funded fast charger opens in Mt. Horeb, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2025-05-13,Angelica,NY,42.3038,-78.0121,"NEVI-funded fast charger opens in Angelica, NY: 4 DC ports (Electrify America)",Electrify America,4
+2025-05-29,Big Spring,TX,32.2658,-101.4742,"NEVI-funded fast charger opens in Big Spring, TX: 4 DC ports (EVgo)",EVgo,4
+2025-05-29,Fort Littleton,PA,40.0520,-77.9610,"NEVI-funded fast charger opens in Fort Littleton, PA: 8 DC ports (Tesla)",Tesla,8
+2025-05-30,Cortez,CO,37.3497,-108.5663,"NEVI-funded fast charger opens in Cortez, CO: 8 DC ports (Tesla)",Tesla,8
+2025-06-06,Summerdale,PA,40.3100,-76.9249,"NEVI-funded fast charger opens in Summerdale, PA: 8 DC ports (Tesla)",Tesla,8
+2025-06-12,Meadville,PA,41.6196,-80.1665,"NEVI-funded fast charger opens in Meadville, PA: 12 DC ports (Tesla)",Tesla,12
+2025-06-13,Camden,DE,39.1101,-75.5453,"NEVI-funded fast charger opens in Camden, DE: 4 DC ports (Electric Era)",Other networks,4
+2025-06-21,Moriarty,NM,35.0110,-106.0440,"NEVI-funded fast charger opens in Moriarty, NM: 4 DC ports (EVgo)",EVgo,4
+2025-06-27,Grayson,KY,38.3408,-82.9422,"NEVI-funded fast charger opens in Grayson, KY: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-06-27,Grayson,KY,38.3408,-82.9423,"NEVI-funded fast charger opens in Grayson, KY: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-06-28,Grand Junction,CO,39.1125,-108.6482,"NEVI-funded fast charger opens in Grand Junction, CO: 4 DC ports (EVgo)",EVgo,4
+2025-06-30,Balmorhea,TX,30.9680,-103.6698,"NEVI-funded fast charger opens in Balmorhea, TX: 4 DC ports (SWTCH)",Other networks,4
+2025-07-01,Clyde,TX,32.4126,-99.4964,"NEVI-funded fast charger opens in Clyde, TX: 4 DC ports (Francis Energy)",Other networks,4
+2025-07-03,Limon,CO,39.2755,-103.7085,"NEVI-funded fast charger opens in Limon, CO: 4 DC ports (EVgo)",EVgo,4
+2025-07-03,Searsport,ME,44.4814,-68.8710,"NEVI-funded fast charger opens in Searsport, ME: 4 DC ports (non-networked)",Other networks,4
+2025-07-15,York,PA,39.9832,-76.7271,"NEVI-funded fast charger opens in York, PA: 4 DC ports (Electrify America)",Electrify America,4
+2025-07-16,Montrose,CO,38.4887,-107.8623,"NEVI-funded fast charger opens in Montrose, CO: 4 DC ports (Francis Energy)",Other networks,4
+2025-07-16,Truth or Consequences,NM,33.1564,-107.2490,"NEVI-funded fast charger opens in Truth or Consequences, NM: 4 DC ports (Francis Energy)",Other networks,4
+2025-07-18,Walker,MI,43.0066,-85.6882,"NEVI-funded fast charger opens in Walker, MI: 4 DC ports (Red E)",Other networks,4
+2025-07-24,Monroeville,PA,40.4394,-79.7664,"NEVI-funded fast charger opens in Monroeville, PA: 6 DC ports (EVgo)",EVgo,6
+2025-07-25,Coalville,UT,40.9167,-111.3983,"NEVI-funded fast charger opens in Coalville, UT: 4 DC ports (Electrify America)",Electrify America,4
+2025-07-29,Maybell,CO,40.5176,-108.0879,"NEVI-funded fast charger opens in Maybell, CO: 4 DC ports (Jule)",Other networks,4
+2025-08-06,Henrietta,NY,43.0483,-77.6581,"NEVI-funded fast charger opens in Henrietta, NY: 4 DC ports (Electrify America)",Electrify America,4
+2025-08-07,Brunswick,ME,43.8992,-69.9274,"NEVI-funded fast charger opens in Brunswick, ME: 4 DC ports (non-networked)",Other networks,4
+2025-08-08,Ladysmith,WI,45.4554,-91.1078,"NEVI-funded fast charger opens in Ladysmith, WI: 4 DC ports (Francis Energy)",Other networks,4
+2025-08-08,Sheboygan,WI,43.6742,-87.7589,"NEVI-funded fast charger opens in Sheboygan, WI: 4 DC ports (Francis Energy)",Other networks,4
+2025-08-08,Sparta,KY,38.6938,-84.9387,"NEVI-funded fast charger opens in Sparta, KY: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-08-08,Sparta,KY,38.6938,-84.9387,"NEVI-funded fast charger opens in Sparta, KY: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-08-08,Wausaukee,WI,45.3677,-87.9521,"NEVI-funded fast charger opens in Wausaukee, WI: 4 DC ports (Francis Energy)",Other networks,4
+2025-08-15,La Crosse,WI,43.8589,-91.2407,"NEVI-funded fast charger opens in La Crosse, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2025-08-26,Altoona,PA,40.4765,-78.3907,"NEVI-funded fast charger opens in Altoona, PA: 4 DC ports (Electrify America)",Electrify America,4
+2025-08-28,Los Lunas,NM,34.8149,-106.7531,"NEVI-funded fast charger opens in Los Lunas, NM: 4 DC ports (Francis Energy)",Other networks,4
+2025-09-11,Findley Lake,NY,42.1285,-79.7414,"NEVI-funded fast charger opens in Findley Lake, NY: 6 DC ports (Electrify America)",Electrify America,6
+2025-09-12,Phelps,NY,42.9496,-76.9777,"NEVI-funded fast charger opens in Phelps, NY: 6 DC ports (Electrify America)",Electrify America,6
+2025-09-25,Rhinelander,WI,45.6329,-89.4313,"NEVI-funded fast charger opens in Rhinelander, WI: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-09-25,Rhinelander,WI,45.6330,-89.4313,"NEVI-funded fast charger opens in Rhinelander, WI: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-09-25,Santo,TX,32.6107,-98.1114,"NEVI-funded fast charger opens in Santo, TX: 8 DC ports (Francis Energy)",Other networks,8
+2025-09-25,Sterling,CO,40.6177,-103.1810,"NEVI-funded fast charger opens in Sterling, CO: 8 DC ports (Tesla)",Tesla,8
+2025-09-26,Jackson,MI,42.2679,-84.4535,"NEVI-funded fast charger opens in Jackson, MI: 4 DC ports (Red E)",Other networks,4
+2025-09-30,Pittsburgh,PA,40.5393,-79.8312,"NEVI-funded fast charger opens in Pittsburgh, PA: 8 DC ports (EVgo)",EVgo,8
+2025-10-08,Harrington,DE,38.9219,-75.5677,"NEVI-funded fast charger opens in Harrington, DE: 4 DC ports (Electric Era)",Other networks,4
+2025-10-21,Brule,WI,46.5503,-91.5755,"NEVI-funded fast charger opens in Brule, WI: 4 DC ports (Francis Energy)",Other networks,4
+2025-10-24,Grantsville,MD,39.6919,-79.1007,"NEVI-funded fast charger opens in Grantsville, MD: 4 DC ports (EVgo)",EVgo,4
+2025-10-31,Rumford,ME,44.5444,-70.5466,"NEVI-funded fast charger opens in Rumford, ME: 8 DC ports (Ev Connect)",Other networks,8
+2025-11-04,Durango,CO,37.2720,-107.8834,"NEVI-funded fast charger opens in Durango, CO: 8 DC ports (Tesla)",Tesla,8
+2025-11-07,Pleasant Prairie,WI,42.5255,-87.9467,"NEVI-funded fast charger opens in Pleasant Prairie, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2025-11-14,Breezewood,PA,39.9990,-78.2371,"NEVI-funded fast charger opens in Breezewood, PA: 4 DC ports (Francis Energy)",Other networks,4
+2025-11-14,Shrewsbury,PA,39.7688,-76.6698,"NEVI-funded fast charger opens in Shrewsbury, PA: 12 DC ports (Tesla)",Tesla,12
+2025-11-16,Elkton,MD,39.6379,-75.8067,"NEVI-funded fast charger opens in Elkton, MD: 8 DC ports (EVgo)",EVgo,8
+2025-11-16,Mercer,PA,41.1967,-80.2414,"NEVI-funded fast charger opens in Mercer, PA: 4 DC ports (Francis Energy)",Other networks,4
+2025-11-26,Afton,NY,42.2274,-75.5259,"NEVI-funded fast charger opens in Afton, NY: 4 DC ports (Electrify America)",Electrify America,4
+2025-11-27,Baraboo,WI,43.5753,-89.7776,"NEVI-funded fast charger opens in Baraboo, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2025-11-27,Newburg,PA,40.1522,-77.6126,"NEVI-funded fast charger opens in Newburg, PA: 4 DC ports (Francis Energy)",Other networks,4
+2025-12-01,Jessup,MD,39.1426,-76.7614,"NEVI-funded fast charger opens in Jessup, MD: 12 DC ports (Tesla)",Tesla,12
+2025-12-11,Alma,MI,43.4083,-84.6659,"NEVI-funded fast charger opens in Alma, MI: 4 DC ports (Red E)",Other networks,4
+2025-12-11,Flint,MI,43.0027,-83.7382,"NEVI-funded fast charger opens in Flint, MI: 4 DC ports (Red E)",Other networks,4
+2025-12-13,Natalia,TX,29.1846,-98.8457,"NEVI-funded fast charger opens in Natalia, TX: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-12-13,Natalia,TX,29.1847,-98.8457,"NEVI-funded fast charger opens in Natalia, TX: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-12-16,Camp Springs,MD,38.8072,-76.9040,"NEVI-funded fast charger opens in Camp Springs, MD: 8 DC ports (Tesla)",Tesla,8
+2025-12-19,Encinal,TX,28.0459,-99.3489,"NEVI-funded fast charger opens in Encinal, TX: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-12-19,Encinal,TX,28.0459,-99.3490,"NEVI-funded fast charger opens in Encinal, TX: 2 DC ports (ChargePoint)",ChargePoint,2
+2025-12-19,Sewickley,PA,40.5538,-80.1146,"NEVI-funded fast charger opens in Sewickley, PA: 4 DC ports (Electrify America)",Electrify America,4
+2025-12-23,Randolph,VT,43.9235,-72.6664,"NEVI-funded fast charger opens in Randolph, VT: 4 DC ports (Red E)",Other networks,4
+2025-12-24,Alexandria Bay,NY,44.2986,-75.9648,"NEVI-funded fast charger opens in Alexandria Bay, NY: 4 DC ports (Electrify America)",Electrify America,4
+2025-12-24,Burnsville,MN,44.7427,-93.2813,"NEVI-funded fast charger opens in Burnsville, MN: 4 DC ports (Francis Energy)",Other networks,4
+2025-12-30,Fort Worth,TX,32.7390,-97.4514,"NEVI-funded fast charger opens in Fort Worth, TX: 4 DC ports (SWTCH)",Other networks,4
+2025-12-31,Fond Du Lac,WI,43.7830,-88.4812,"NEVI-funded fast charger opens in Fond Du Lac, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2025-12-31,Pewaukee,WI,43.0487,-88.2586,"NEVI-funded fast charger opens in Pewaukee, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2026-01-03,Hagerstown,MD,39.6300,-77.7824,"NEVI-funded fast charger opens in Hagerstown, MD: 6 DC ports (EVgo)",EVgo,6
+2026-01-06,Hunker,PA,40.2061,-79.5655,"NEVI-funded fast charger opens in Hunker, PA: 4 DC ports (Applegreen)",Other networks,4
+2026-01-09,Mackinaw City,MI,45.7792,-84.7327,"NEVI-funded fast charger opens in Mackinaw City, MI: 4 DC ports (Red E)",Other networks,4
+2026-01-14,Portland,ME,43.6635,-70.2632,"NEVI-funded fast charger opens in Portland, ME: 4 DC ports (Jule)",Other networks,4
+2026-01-16,Lyons,CO,40.2236,-105.2683,"NEVI-funded fast charger opens in Lyons, CO: 6 DC ports (Jule)",Other networks,6
+2026-01-20,Drums,PA,41.0554,-75.9603,"NEVI-funded fast charger opens in Drums, PA: 4 DC ports (SWTCH)",Other networks,4
+2026-01-23,Kent,OH,41.1016,-81.3838,"NEVI-funded fast charger opens in Kent, OH: 4 DC ports (EVgo)",EVgo,4
+2026-01-23,Three Rivers,TX,28.5213,-98.1857,"NEVI-funded fast charger opens in Three Rivers, TX: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-01-23,Three Rivers,TX,28.5209,-98.1856,"NEVI-funded fast charger opens in Three Rivers, TX: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-01-23,Troy,OH,40.0547,-84.2432,"NEVI-funded fast charger opens in Troy, OH: 4 DC ports (EVgo)",EVgo,4
+2026-01-23,West Chester,OH,39.3564,-84.3752,"NEVI-funded fast charger opens in West Chester, OH: 4 DC ports (EVgo)",EVgo,4
+2026-01-31,Edgerton,WI,42.8696,-89.0555,"NEVI-funded fast charger opens in Edgerton, WI: 4 DC ports (non-networked)",Other networks,4
+2026-02-10,Crandon,WI,45.5690,-88.8503,"NEVI-funded fast charger opens in Crandon, WI: 4 DC ports (Red E)",Other networks,4
+2026-02-17,New Stanton,PA,40.2190,-79.6104,"NEVI-funded fast charger opens in New Stanton, PA: 6 DC ports (Electrify America)",Electrify America,6
+2026-02-20,North Branch,MN,45.5093,-92.9988,"NEVI-funded fast charger opens in North Branch, MN: 4 DC ports (Kwik Charge)",Other networks,4
+2026-03-03,Gaylord,MI,45.0252,-84.6834,"NEVI-funded fast charger opens in Gaylord, MI: 4 DC ports (Francis Energy)",Other networks,4
+2026-03-10,Taneytown,MD,39.6480,-77.1565,"NEVI-funded fast charger opens in Taneytown, MD: 4 DC ports (Francis Energy)",Other networks,4
+2026-03-12,Oxford,PA,39.8034,-75.9678,"NEVI-funded fast charger opens in Oxford, PA: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-03-12,Oxford,PA,39.8035,-75.9676,"NEVI-funded fast charger opens in Oxford, PA: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-03-13,Junction,TX,30.5057,-99.7764,"NEVI-funded fast charger opens in Junction, TX: 4 DC ports (EVgo)",EVgo,4
+2026-03-14,Glasgow,KY,36.9863,-85.9311,"NEVI-funded fast charger opens in Glasgow, KY: 4 DC ports (Francis Energy)",Other networks,4
+2026-03-17,Edinboro,PA,41.8809,-80.1713,"NEVI-funded fast charger opens in Edinboro, PA: 4 DC ports (Francis Energy)",Other networks,4
+2026-03-20,Woodlyn,PA,39.8699,-75.3530,"NEVI-funded fast charger opens in Woodlyn, PA: 12 DC ports (Tesla)",Tesla,12
+2026-03-25,Bangor,ME,44.8197,-68.8111,"NEVI-funded fast charger opens in Bangor, ME: 4 DC ports (Jule)",Other networks,4
+2026-03-25,Windham,ME,43.8367,-70.4408,"NEVI-funded fast charger opens in Windham, ME: 4 DC ports (Jule)",Other networks,4
+2026-04-03,Cameron,WI,45.4071,-91.7350,"NEVI-funded fast charger opens in Cameron, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2026-04-03,Hixton,WI,44.3851,-91.0071,"NEVI-funded fast charger opens in Hixton, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2026-04-03,Marinette,WI,45.0984,-87.6356,"NEVI-funded fast charger opens in Marinette, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2026-04-03,Plover,WI,44.4279,-89.5152,"NEVI-funded fast charger opens in Plover, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2026-04-03,Richfield,WI,43.2515,-88.1852,"NEVI-funded fast charger opens in Richfield, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2026-04-07,Bear Lake,MI,44.4307,-86.1277,"NEVI-funded fast charger opens in Bear Lake, MI: 4 DC ports (Francis Energy)",Other networks,4
+2026-04-10,Bowmansville,PA,40.2026,-76.0161,"NEVI-funded fast charger opens in Bowmansville, PA: 4 DC ports (Applegreen)",Other networks,4
+2026-04-11,Campton,KY,37.7422,-83.5757,"NEVI-funded fast charger opens in Campton, KY: 4 DC ports (Francis Energy)",Other networks,4
+2026-04-11,Morehead,KY,38.1870,-83.5573,"NEVI-funded fast charger opens in Morehead, KY: 4 DC ports (Francis Energy)",Other networks,4
+2026-04-14,Paducah,KY,37.0975,-88.6912,"NEVI-funded fast charger opens in Paducah, KY: 4 DC ports (EVgo)",EVgo,4
+2026-04-16,Columbia,PA,40.0356,-76.4564,"NEVI-funded fast charger opens in Columbia, PA: 4 DC ports (Francis Energy)",Other networks,4
+2026-04-21,Pittsburgh,PA,40.4223,-79.9295,"NEVI-funded fast charger opens in Pittsburgh, PA: 4 DC ports (Electric Era)",Other networks,4
+2026-04-24,Elizabethtown,KY,37.6540,-85.8864,"NEVI-funded fast charger opens in Elizabethtown, KY: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-04-24,Elizabethtown,KY,37.6540,-85.8865,"NEVI-funded fast charger opens in Elizabethtown, KY: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-04-30,Eads,CO,38.4887,-102.7848,"NEVI-funded fast charger opens in Eads, CO: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-05-01,Stewartsville,MN,43.8769,-92.4903,"NEVI-funded fast charger opens in Stewartsville, MN: 4 DC ports (Kwik Charge)",Other networks,4
+2026-05-02,Albuquerque,NM,35.1149,-106.7026,"NEVI-funded fast charger opens in Albuquerque, NM: 4 DC ports (Red E)",Other networks,4
+2026-05-12,Bowling Green,KY,36.9540,-86.5023,"NEVI-funded fast charger opens in Bowling Green, KY: 4 DC ports (Francis Energy)",Other networks,4
+2026-05-16,Lahaina,HI,20.9622,-156.6754,"NEVI-funded fast charger opens in Lahaina, HI: 4 DC ports (Ev Connect)",Other networks,4
+2026-05-19,Muncy,PA,41.2125,-76.7630,"NEVI-funded fast charger opens in Muncy, PA: 4 DC ports (Electrify America)",Electrify America,4
+2026-05-22,Central City,KY,37.2846,-87.1142,"NEVI-funded fast charger opens in Central City, KY: 4 DC ports (Francis Energy)",Other networks,4
+2026-05-22,Mountain Top,PA,41.0829,-75.9608,"NEVI-funded fast charger opens in Mountain Top, PA: 1 DC port (ChargePoint)",ChargePoint,1
+2026-05-22,Mountain Top,PA,41.0829,-75.9607,"NEVI-funded fast charger opens in Mountain Top, PA: 1 DC port (ChargePoint)",ChargePoint,1
+2026-05-22,Salyersville,KY,37.7402,-83.0444,"NEVI-funded fast charger opens in Salyersville, KY: 4 DC ports (Francis Energy)",Other networks,4
+2026-05-22,Timonium,MD,39.4559,-76.6363,"NEVI-funded fast charger opens in Timonium, MD: 12 DC ports (Tesla)",Tesla,12
+2026-05-23,West Friendship,MD,39.3041,-76.9550,"NEVI-funded fast charger opens in West Friendship, MD: 4 DC ports (Francis Energy)",Other networks,4
+2026-05-28,Shepherdsville,KY,37.9793,-85.6938,"NEVI-funded fast charger opens in Shepherdsville, KY: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-05-28,Shepherdsville,KY,37.9793,-85.6938,"NEVI-funded fast charger opens in Shepherdsville, KY: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-05-29,Pagosa Springs,CO,37.2559,-107.0773,"NEVI-funded fast charger opens in Pagosa Springs, CO: 8 DC ports (Tesla)",Tesla,8
+2026-05-30,Van,TX,32.5084,-95.6421,"NEVI-funded fast charger opens in Van, TX: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-05-30,Van,TX,32.5087,-95.6429,"NEVI-funded fast charger opens in Van, TX: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-06-01,Lovingston,VA,37.7527,-78.8756,"NEVI-funded fast charger opens in Lovingston, VA: 4 DC ports (Red E)",Other networks,4
+2026-06-02,Monaca,PA,40.6702,-80.3149,"NEVI-funded fast charger opens in Monaca, PA: 4 DC ports (Electric Era)",Other networks,4
+2026-06-05,Tucson,AZ,32.1763,-110.9403,"NEVI-funded fast charger opens in Tucson, AZ: 12 DC ports (Tesla)",Tesla,12
+2026-06-06,Mountain Top,PA,41.0829,-75.9602,"NEVI-funded fast charger opens in Mountain Top, PA: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-06-11,Belleville,KS,39.8350,-97.6380,"NEVI-funded fast charger opens in Belleville, KS: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-06-12,Belleville,KS,39.8352,-97.6376,"NEVI-funded fast charger opens in Belleville, KS: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-06-16,Sunnyside,NY,40.7435,-73.9210,"NEVI-funded fast charger opens in Sunnyside, NY: 6 DC ports (Electrify America)",Electrify America,6
+2026-06-24,Dansville,NY,42.5637,-77.7110,"NEVI-funded fast charger opens in Dansville, NY: 4 DC ports (Electrify America)",Electrify America,4
+2026-06-24,Nortonville,KY,37.1931,-87.4487,"NEVI-funded fast charger opens in Nortonville, KY: 4 DC ports (Francis Energy)",Other networks,4
+2026-06-24,Thompson Springs,UT,38.9712,-109.7163,"NEVI-funded fast charger opens in Thompson Springs, UT: 8 DC ports (Red E)",Other networks,8
+2026-06-26,Horse Cave,KY,37.2008,-85.9354,"NEVI-funded fast charger opens in Horse Cave, KY: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-06-27,Bristol,PA,40.1176,-74.8447,"NEVI-funded fast charger opens in Bristol, PA: 4 DC ports (Electrify America)",Electrify America,4
+2026-06-27,Wayland,MI,42.6303,-85.6587,"NEVI-funded fast charger opens in Wayland, MI: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-06-27,Wayland,MI,42.6303,-85.6588,"NEVI-funded fast charger opens in Wayland, MI: 2 DC ports (ChargePoint)",ChargePoint,2
+2026-06-29,Walsenburg,CO,37.6341,-104.7902,"NEVI-funded fast charger opens in Walsenburg, CO: 6 DC ports (Rivian Adventure Network)",Other networks,6
+2026-07-01,Upper Darby,PA,39.9657,-75.2809,"NEVI-funded fast charger opens in Upper Darby, PA: 4 DC ports (Electrify America)",Electrify America,4
+2026-07-02,White River Junction,VT,43.6462,-72.3192,"NEVI-funded fast charger opens in White River Junction, VT: 8 DC ports (Red E)",Other networks,8
+2026-07-03,Byron,GA,32.6617,-83.7396,"NEVI-funded fast charger opens in Byron, GA: 4 DC ports (Francis Energy)",Other networks,4
+2026-07-03,Milwaukee,WI,43.1443,-87.9146,"NEVI-funded fast charger opens in Milwaukee, WI: 4 DC ports (Francis Energy)",Other networks,4
+2026-07-03,West Greenwich,RI,41.6569,-71.6048,"NEVI-funded fast charger opens in West Greenwich, RI: 12 DC ports (Tesla)",Tesla,12
+2026-07-10,Forest Lake,MN,45.2520,-93.0078,"NEVI-funded fast charger opens in Forest Lake, MN: 4 DC ports (Kwik Charge)",Other networks,4
+2026-07-10,Lake Elmo,MN,44.9585,-92.9328,"NEVI-funded fast charger opens in Lake Elmo, MN: 4 DC ports (Kwik Charge)",Other networks,4
+2026-07-10,Moose Lake,MN,46.4333,-92.7555,"NEVI-funded fast charger opens in Moose Lake, MN: 4 DC ports (Kwik Charge)",Other networks,4
+2026-07-17,Casey,IL,39.3163,-87.9851,"NEVI-funded fast charger opens in Casey, IL: 4 DC ports (Electrify America)",Electrify America,4
+2026-07-17,Crivitz,WI,45.2224,-87.9961,"NEVI-funded fast charger opens in Crivitz, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2026-07-17,St. Croix Falls,WI,45.3970,-92.5845,"NEVI-funded fast charger opens in St. Croix Falls, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2026-07-17,Wausau,WI,44.9878,-89.6527,"NEVI-funded fast charger opens in Wausau, WI: 4 DC ports (Kwik Charge)",Other networks,4
+2026-07-18,Mayfield,KY,36.7394,-88.6691,"NEVI-funded fast charger opens in Mayfield, KY: 4 DC ports (Francis Energy)",Other networks,4
+2026-07-23,Latham,NY,42.7509,-73.7641,"NEVI-funded fast charger opens in Latham, NY: 8 DC ports (Rivian Adventure Network)",Other networks,8
+2026-07-24,Wellton,AZ,32.6592,-114.1442,"NEVI-funded fast charger opens in Wellton, AZ: 8 DC ports (Tesla)",Tesla,8
+2026-07-31,Alexandria,MN,45.8612,-95.4223,"NEVI-funded fast charger opens in Alexandria, MN: 4 DC ports (EVgo)",EVgo,4
+2026-07-31,Quakertown,PA,40.4369,-75.4144,"NEVI-funded fast charger opens in Quakertown, PA: 4 DC ports (Electrify America)",Electrify America,4
+2026-08-03,Lawn,PA,40.2081,-76.5751,"NEVI-funded fast charger opens in Lawn, PA: 4 DC ports (Applegreen)",Other networks,4
+2026-08-03,Waterfall,PA,40.0590,-78.0824,"NEVI-funded fast charger opens in Waterfall, PA: 4 DC ports (Applegreen)",Other networks,4
+2026-08-03,Waterfall,PA,40.0584,-78.0813,"NEVI-funded fast charger opens in Waterfall, PA: 4 DC ports (Applegreen)",Other networks,4
+2026-08-13,Sierra Blanca,TX,31.1753,-105.3605,"NEVI-funded fast charger opens in Sierra Blanca, TX: 8 DC ports (Flipturn)",Other networks,8
+2026-08-14,Sugar Land,TX,29.5855,-95.6473,"NEVI-funded fast charger opens in Sugar Land, TX: 8 DC ports (Shell Recharge)",Other networks,8
+2026-08-21,San Antonio,TX,29.5792,-98.3419,"NEVI-funded fast charger opens in San Antonio, TX: 8 DC ports (Shell Recharge)",Other networks,8
+2026-08-26,Reed City,MI,43.8860,-85.5232,"NEVI-funded fast charger opens in Reed City, MI: 2 DC ports (Red E)",Other networks,2
+2026-08-27,Phoenixville,PA,40.1344,-75.4514,"NEVI-funded fast charger opens in Phoenixville, PA: 4 DC ports (Electrify America)",Electrify America,4
+2026-08-29,Tyrone,PA,40.6762,-78.2366,"NEVI-funded fast charger opens in Tyrone, PA: 6 DC ports (Electrify America)",Electrify America,6
+2026-08-31,Mount Vernon,IL,38.3086,-88.9612,"NEVI-funded fast charger opens in Mount Vernon, IL: 6 DC ports (EVgo)",EVgo,6
+2026-09-02,Green Valley,AZ,31.9054,-110.9904,"NEVI-funded fast charger opens in Green Valley, AZ: 4 DC ports (Francis Energy)",Other networks,4
+2026-09-02,Williamsport,PA,41.2349,-77.0192,"NEVI-funded fast charger opens in Williamsport, PA: 4 DC ports (Electrify America)",Electrify America,4
+2026-09-03,Tremonton,UT,41.7116,-112.2009,"NEVI-funded fast charger opens in Tremonton, UT: 12 DC ports (Rivian Adventure Network)",Other networks,12
+2026-09-05,Harrisburg,PA,40.3525,-76.7147,"NEVI-funded fast charger opens in Harrisburg, PA: 4 DC ports (Electrify America)",Electrify America,4
+2026-09-09,Versailles,KY,38.0451,-84.6653,"NEVI-funded fast charger opens in Versailles, KY: 2 DC ports (Red E)",Other networks,2
+2026-09-11,Janesville,WI,42.7147,-88.9784,"NEVI-funded fast charger opens in Janesville, WI: 12 DC ports (Tesla)",Tesla,12
+2026-09-18,Glen Burnie,MD,39.1421,-76.6488,"NEVI-funded fast charger opens in Glen Burnie, MD: 8 DC ports (Tesla)",Tesla,8
+2026-09-19,Media,PA,39.9106,-75.4424,"NEVI-funded fast charger opens in Media, PA: 4 DC ports (Electrify America)",Electrify America,4
+2026-09-25,Wichita Falls,TX,33.9272,-98.5123,"NEVI-funded fast charger opens in Wichita Falls, TX: 8 DC ports (Tesla)",Tesla,8

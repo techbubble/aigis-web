@@ -15,7 +15,7 @@ export function ProblemFigure() {
     <svg viewBox="0 0 560 360" className="w-full" role="img" aria-label="Documents with places and dates highlighted; an empty map beside them">
       <defs>
         <pattern id="pgrid" width="24" height="24" patternUnits="userSpaceOnUse">
-          <path d="M24 0H0V24" fill="none" stroke="rgba(255,255,255,0.07)" />
+          <path d="M24 0H0V24" fill="none" stroke="rgba(15,23,42,0.05)" />
         </pattern>
       </defs>
       {DOCS.map((d, i) => (
@@ -29,7 +29,7 @@ export function ProblemFigure() {
             const idx = l.hit ? k++ : -1;
             return (
               <g key={j}>
-                <rect x="14" y={y} width={(172 * l.w) / 100} height="10" rx="5" fill="rgba(255,255,255,0.12)" />
+                <rect x="14" y={y} width={(172 * l.w) / 100} height="10" rx="5" fill="rgba(15,23,42,0.1)" />
                 {l.hit && (
                   <g className="pf-hit" style={{ animationDelay: `${0.8 + idx * 0.55}s` }}>
                     <rect x={14 + (172 * l.w) / 100 - 58} y={y - 3} width="58" height="16" rx="8" fill={l.hit === "place" ? "var(--glow)" : "var(--glow-2)"} />

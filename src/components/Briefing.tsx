@@ -5,6 +5,7 @@ import type { ContextTopic, Dataset } from "@/lib/types";
 import type { Brief, BriefFinding, BriefSource } from "@/lib/ai/brief";
 import { windowStats } from "@/lib/analysis/window";
 import { inBounds, type Filter } from "./explorer-state";
+import { ThinkingIcon } from "./ThinkingIcon";
 
 const day = (t: number) => new Date(t).toISOString().slice(0, 10);
 
@@ -192,7 +193,7 @@ export function Briefing({
       <div className="flex flex-wrap gap-1.5 text-[11px]">
         {delta != null && delta !== 0 && (
           <Chip>
-            <span className={delta > 0 ? "text-emerald-300" : "text-rose-300"}>
+            <span className={delta > 0 ? "text-emerald-600" : "text-rose-600"}>
               {delta > 0 ? "+" : ""}
               {delta}% events
             </span>{" "}
@@ -226,11 +227,14 @@ export function Briefing({
       ) : empty ? (
         <div className="tile rounded-xl px-4 py-3 text-xs text-mist">No events in this window inside the region on the map. Widen the window or move the map.</div>
       ) : (
-        <div className="tile rounded-xl px-4 py-3 text-xs text-mist">
-          <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-glow align-middle" />
-          {enabled.length ? "Researching the web and reading " : "Reading "}
-          {stats.count.toLocaleString()} events
-
+        <div className="tile flex items-center gap-3 rounded-xl px-4 py-3 text-xs text-mist">
+          <ThinkingIcon size={24} />
+          <span>
+            <span className="font-medium text-fog">Thinking</span>
+            <span className="mx-1.5 text-dim">·</span>
+            {enabled.length ? "researching the web and reading " : "reading "}
+            {stats.count.toLocaleString()} events
+          </span>
         </div>
       )}
 
@@ -239,7 +243,7 @@ export function Briefing({
         const pr = PRIORITY[f.priority ?? "low"];
         const m = f.metric;
         const dir = m?.direction;
-        const dirColor = dir === "up" ? "text-emerald-300" : dir === "down" ? "text-rose-300" : "text-fog";
+        const dirColor = dir === "up" ? "text-emerald-600" : dir === "down" ? "text-rose-600" : "text-fog";
         return (
           <div key={i} className="tile relative overflow-hidden rounded-xl p-4 pl-5" style={{ "--tint": pr.color } as React.CSSProperties}>
             <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: pr.color }} />
@@ -318,9 +322,12 @@ export function Briefing({
         </div>
       )}
 
-      {error && <div className="text-xs text-red-300">{error}</div>}
+      {error && <div className="text-xs text-red-600">{error}</div>}
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[10px] text-dim">{busy ? "Writing" : stale ? "Updating for the new view" : ""}</span>
+        <span className="flex items-center gap-1.5 text-[10px] text-dim">
+          {busy && <ThinkingIcon size={14} />}
+          {busy ? "Writing" : stale ? "Updating for the new view" : ""}
+        </span>
         <button onClick={analyze} disabled={busy || empty} className="rounded-md border border-line px-3 py-1 text-xs text-mist hover:text-fog disabled:opacity-40">
           {busy ? "Analyzing" : "Analyze again"}
         </button>

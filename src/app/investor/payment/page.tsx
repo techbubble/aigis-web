@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { sectionColor } from "@/app/investor/sections";
 import { SAFE } from "@/lib/safe/terms";
 import { paymentRails } from "../config";
 
@@ -9,8 +10,8 @@ export const dynamic = "force-dynamic";
 export default function PaymentPage() {
   const rails = paymentRails();
   return (
-    <section className="mx-auto max-w-6xl px-6 pb-20 pt-4">
-      <div className="text-xs font-medium uppercase tracking-[0.2em]" style={{ color: "#fbbf24" }}>
+    <section className="mx-auto max-w-7xl px-6 pb-20 pt-10">
+      <div className="text-xs font-medium uppercase tracking-[0.2em]" style={{ color: sectionColor("Payment") }}>
         Payment
       </div>
       <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">Fund your commitment</h1>
@@ -22,7 +23,7 @@ export default function PaymentPage() {
         <div className="rounded-2xl border border-line bg-ink-2 p-6">
           <div className="text-xl font-semibold">ACH or wire</div>
           <p className="mt-2 text-base text-mist">Bank details for {SAFE.mailCompany} are in the PDF. Put your legal name in the reference.</p>
-          <a href={SAFE.wirePdf} download={SAFE.wirePdfName} className="mt-5 inline-flex rounded-full px-6 py-3 text-sm font-semibold text-ink hover:opacity-90" style={{ background: "#fbbf24" }}>
+          <a href={SAFE.wirePdf} download={SAFE.wirePdfName} className="mt-5 inline-flex rounded-full px-6 py-3 text-sm font-semibold text-white hover:opacity-90" style={{ background: "#ff8a00" }}>
             Download bank details (PDF)
           </a>
         </div>

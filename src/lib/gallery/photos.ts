@@ -1,0 +1,25 @@
+// Gallery tile and story hero photos from Pexels (free license), served from
+// public/samples/<id>/photo.jpg. Values are Pexels photo ids for credit.
+export const PHOTOS: Record<string, number> = {
+  "housing-markets": 1546168,
+  "rents-vs-prices": 9980210,
+  "new-supply": 8830259,
+  "mortgage-stress": 7578855,
+  "insurance-retreat": 4170448,
+  "migration": 7464737,
+  "data-centers-grid": 5480781,
+  "interconnection-queue": 18468536,
+  "electricity-prices": 29886913,
+  "solar-battery": 9893727,
+  "ev-charging": 9800000,
+  "business-formation": 36729522,
+  "factory-boom": 257700,
+  "border-freight": 28264496,
+  "tariffs-imports": 1427541,
+  "port-volumes": 20581301,
+  "ai-adoption": 16094057,
+  "state-ai-laws": 3788690,
+  "federal-ai-money": 8181766,
+  "ai-talent": 7777715,
+  "chip-export-controls": 785418,
+};

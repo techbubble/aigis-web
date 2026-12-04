@@ -1,0 +1,838 @@
+date,port,state,lat,lng,category,headline,loaded_imports_teu,loaded_imports_yoy_pct,loaded_exports_teu,empty_exports_teu
+2019-01-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 429,923 TEU in Jan 2019",429923,,144993,261726
+2019-02-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 348,316 TEU in Feb 2019",348316,,142554,198201
+2019-03-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 297,187 TEU in Mar 2019",297187,,158923,180999
+2019-04-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 360,745 TEU in Apr 2019",360745,,155532,202589
+2019-05-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 427,789 TEU in May 2019",427789,,167357,220991
+2019-06-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 396,306 TEU in Jun 2019",396306,,139318,219635
+2019-07-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 476,438 TEU in Jul 2019",476438,,161340,263209
+2019-08-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 437,613 TEU in Aug 2019",437613,,146284,265711
+2019-09-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 402,320 TEU in Sep 2019",402320,,130768,234453
+2019-10-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 392,769 TEU in Oct 2019",392769,,140331,227431
+2019-11-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 371,350 TEU in Nov 2019",371350,,138544,209935
+2019-12-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 373,511 TEU in Dec 2019",373511,,130228,232727
+2020-01-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 414,731 TEU in Jan 2020, -3.5% YoY",414731,-3.5,148206,232176
+2020-02-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 270,025 TEU in Feb 2020, -22.5% YoY",270025,-22.5,134468,130833
+2020-03-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 220,255 TEU in Mar 2020, -25.9% YoY",220255,-25.9,121146,96815
+2020-04-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 370,111 TEU in Apr 2020, +2.6% YoY",370111,2.6,130321,184491
+2020-05-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 306,323 TEU in May 2020, -28.4% YoY",306323,-28.4,104382,170916
+2020-06-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 369,189 TEU in Jun 2020, -6.8% YoY",369189,-6.8,109585,212632
+2020-07-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 456,029 TEU in Jul 2020, -4.3% YoY",456029,-4.3,126353,212838
+2020-08-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 516,286 TEU in Aug 2020, +18.0% YoY",516286,18.0,131428,272838
+2020-09-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 471,794 TEU in Sep 2020, +17.3% YoY",471794,17.3,130396,313379
+2020-10-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 506,613 TEU in Oct 2020, +29.0% YoY",506613,29.0,143935,276546
+2020-11-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 464,819 TEU in Nov 2020, +25.2% YoY",464819,25.2,130916,325980
+2020-12-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 460,865 TEU in Dec 2020, +23.4% YoY",460865,23.4,120265,292762
+2021-01-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 437,609 TEU in Jan 2021, +5.5% YoY",437609,5.5,119326,278326
+2021-02-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 412,884 TEU in Feb 2021, +52.9% YoY",412884,52.9,101208,283952
+2021-03-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 490,115 TEU in Mar 2021, +122.5% YoY",490115,122.5,122899,341235
+2021-04-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 490,127 TEU in Apr 2021, +32.4% YoY",490127,32.4,114448,337836
+2021-05-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 535,714 TEU in May 2021, +74.9% YoY",535714,74.9,109886,361359
+2021-06-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 467,763 TEU in Jun 2021, +26.7% YoY",467763,26.7,96067,310810
+2021-07-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 469,361 TEU in Jul 2021, +2.9% YoY",469361,2.9,91440,329879
+2021-08-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 485,672 TEU in Aug 2021, -5.9% YoY",485672,-5.9,101292,364212
+2021-09-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 468,059 TEU in Sep 2021, -0.8% YoY",468059,-0.8,75714,358581
+2021-10-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 467,287 TEU in Oct 2021, -7.8% YoY",467287,-7.8,98251,335679
+2021-11-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 403,444 TEU in Nov 2021, -13.2% YoY",403444,-13.2,82741,323409
+2021-12-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 385,251 TEU in Dec 2021, -16.4% YoY",385251,-16.4,70872,328194
+2022-01-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 427,208 TEU in Jan 2022, -2.4% YoY",427208,-2.4,100185,336936
+2022-02-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 424,073 TEU in Feb 2022, +2.7% YoY",424073,2.7,95441,335511
+2022-03-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 495,196 TEU in Mar 2022, +1.0% YoY",495196,1.0,111781,349117
+2022-04-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 456,670 TEU in Apr 2022, -6.8% YoY",456670,-6.8,99878,329215
+2022-05-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 499,960 TEU in May 2022, -6.7% YoY",499960,-6.7,125656,340565
+2022-06-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 444,680 TEU in Jun 2022, -4.9% YoY",444680,-4.9,93890,334454
+2022-07-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 485,452 TEU in Jul 2022, +3.4% YoY",485452,3.4,103899,340816
+2022-08-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 403,602 TEU in Aug 2022, -16.9% YoY",403602,-16.9,102319,297329
+2022-09-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 343,462 TEU in Sep 2022, -26.6% YoY",343462,-26.6,77680,286618
+2022-10-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 336,307 TEU in Oct 2022, -28.0% YoY",336307,-28.0,89722,248044
+2022-11-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 307,080 TEU in Nov 2022, -23.9% YoY",307080,-23.9,90116,237672
+2022-12-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 352,046 TEU in Dec 2022, -8.6% YoY",352046,-8.6,96518,272481
+2023-01-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 372,040 TEU in Jan 2023, -12.9% YoY",372040,-12.9,102723,244770
+2023-02-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 249,407 TEU in Feb 2023, -41.2% YoY",249407,-41.2,82404,153860
+2023-03-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 319,962 TEU in Mar 2023, -35.4% YoY",319962,-35.4,98276,199004
+2023-04-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 343,688 TEU in Apr 2023, -24.7% YoY",343688,-24.7,88202,252024
+2023-05-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 409,150 TEU in May 2023, -18.2% YoY",409150,-18.2,101741,265713
+2023-06-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 435,307 TEU in Jun 2023, -2.1% YoY",435307,-2.1,108050,287610
+2023-07-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 364,208 TEU in Jul 2023, -25.0% YoY",364208,-25.0,110372,209068
+2023-08-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 433,224 TEU in Aug 2023, +7.3% YoY",433224,7.3,124988,267045
+2023-09-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 392,608 TEU in Sep 2023, +14.3% YoY",392608,14.3,120635,233753
+2023-10-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 372,455 TEU in Oct 2023, +10.7% YoY",372455,10.7,121277,231934
+2023-11-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 384,619 TEU in Nov 2023, +25.3% YoY",384619,25.3,111755,266747
+2023-12-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 364,661 TEU in Dec 2023, +3.6% YoY",364661,3.6,121575,256092
+2024-01-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 441,763 TEU in Jan 2024, +18.7% YoY",441763,18.7,126554,287157
+2024-02-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 408,764 TEU in Feb 2024, +63.9% YoY",408764,63.9,132755,239777
+2024-03-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 379,542 TEU in Mar 2024, +18.6% YoY",379542,18.6,144718,218139
+2024-04-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 416,929 TEU in Apr 2024, +21.3% YoY",416929,21.3,133046,220109
+2024-05-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 390,663 TEU in May 2024, -4.5% YoY",390663,-4.5,125963,235800
+2024-06-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 428,753 TEU in Jun 2024, -1.5% YoY",428753,-1.5,122515,275944
+2024-07-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 501,281 TEU in Jul 2024, +37.6% YoY",501281,37.6,114889,323072
+2024-08-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 509,363 TEU in Aug 2024, +17.6% YoY",509363,17.6,121744,328154
+2024-09-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 497,803 TEU in Sep 2024, +26.8% YoY",497803,26.8,114702,340117
+2024-10-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 462,740 TEU in Oct 2024, +24.2% YoY",462740,24.2,122716,319058
+2024-11-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 458,165 TEU in Nov 2024, +19.1% YoY",458165,19.1,124117,301794
+2024-12-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 460,916 TEU in Dec 2024, +26.4% YoY",460916,26.4,110484,349820
+2025-01-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 483,831 TEU in Jan 2025, +9.5% YoY",483831,9.5,113271,326999
+2025-02-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 413,236 TEU in Feb 2025, +1.1% YoY",413236,1.1,109156,278972
+2025-03-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 385,530 TEU in Mar 2025, +1.6% YoY",385530,1.6,122975,268838
+2025-04-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 439,230 TEU in Apr 2025, +5.3% YoY",439230,5.3,128394,275183
+2025-05-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 355,950 TEU in May 2025, -8.9% YoY",355950,-8.9,120196,240059
+2025-06-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 470,450 TEU in Jun 2025, +9.7% YoY",470450,9.7,126144,295598
+2025-07-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 543,728 TEU in Jul 2025, +8.5% YoY",543728,8.5,121507,354100
+2025-08-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 504,514 TEU in Aug 2025, -1.0% YoY",504514,-1.0,127379,326006
+2025-09-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 460,044 TEU in Sep 2025, -7.6% YoY",460044,-7.6,114693,308040
+2025-10-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 429,280 TEU in Oct 2025, -7.2% YoY",429280,-7.2,123764,295359
+2025-11-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 406,421 TEU in Nov 2025, -11.3% YoY",406421,-11.3,113706,262052
+2025-12-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 424,499 TEU in Dec 2025, -7.9% YoY",424499,-7.9,108075,259002
+2026-01-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 421,594 TEU in Jan 2026, -12.9% YoY",421594,-12.9,104297,285994
+2026-02-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 433,812 TEU in Feb 2026, +5.0% YoY",433812,5.0,116633,273860
+2026-03-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 380,732 TEU in Mar 2026, -1.2% YoY",380732,-1.2,132129,239598
+2026-04-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 459,825 TEU in Apr 2026, +4.7% YoY",459825,4.7,127726,303202
+2026-05-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 449,370 TEU in May 2026, +26.2% YoY",449370,26.2,107657,283006
+2026-06-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 530,558 TEU in Jun 2026, +12.8% YoY",530558,12.8,126365,345610
+2026-07-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 499,552 TEU in Jul 2026, -8.1% YoY",499552,-8.1,111776,348691
+2026-08-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 500,302 TEU in Aug 2026, -0.8% YoY",500302,-0.8,115561,339686
+2026-09-01,Port of Los Angeles,CA,33.7407,-118.2814,West Coast,"Port of Los Angeles loaded imports 545,696 TEU in Sep 2026, +18.6% YoY",545696,18.6,125751,369718
+2019-01-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 323,838 TEU in Jan 2019",323838,,131436,209870
+2019-02-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 302,865 TEU in Feb 2019",302865,,105287,182731
+2019-03-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 247,039 TEU in Mar 2019",247039,,117288,165313
+2019-04-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 317,883 TEU in Apr 2019",317883,,123804,179721
+2019-05-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 290,568 TEU in May 2019",290568,,120577,157592
+2019-06-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 331,617 TEU in Jun 2019",331617,,133833,205497
+2019-07-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 313,350 TEU in Jul 2019",313350,,111654,191914
+2019-08-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 322,780 TEU in Aug 2019",322780,,124975,209078
+2019-09-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 354,919 TEU in Sep 2019",354919,,123215,224215
+2019-10-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 337,062 TEU in Oct 2019",337062,,131635,214574
+2019-11-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 293,287 TEU in Nov 2019",293287,,123705,176730
+2019-12-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 323,231 TEU in Dec 2019",323231,,125395,208852
+2020-01-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 309,961 TEU in Jan 2020, -4.3% YoY",309961,-4.3,108625,200807
+2020-02-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 248,592 TEU in Feb 2020, -17.9% YoY",248592,-17.9,125559,154986
+2020-03-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 234,570 TEU in Mar 2020, -5.0% YoY",234570,-5.0,145442,125300
+2020-04-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 253,540 TEU in Apr 2020, -20.2% YoY",253540,-20.2,102502,145931
+2020-05-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 312,590 TEU in May 2020, +7.6% YoY",312590,7.6,134556,171841
+2020-06-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 300,714 TEU in Jun 2020, -9.3% YoY",300714,-9.3,117538,172628
+2020-07-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 300,714 TEU in Jul 2020, -4.0% YoY",300714,-4.0,138602,224918
+2020-08-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 364,792 TEU in Aug 2020, +13.0% YoY",364792,13.0,126177,220951
+2020-09-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 405,618 TEU in Sep 2020, +14.3% YoY",405618,14.3,112556,266071
+2020-10-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 402,408 TEU in Oct 2020, +19.4% YoY",402408,19.4,114679,274988
+2020-11-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 382,677 TEU in Nov 2020, +30.5% YoY",382677,30.5,117283,240447
+2020-12-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 406,072 TEU in Dec 2020, +25.6% YoY",406072,25.6,132374,263852
+2021-01-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 364,255 TEU in Jan 2021, +17.5% YoY",364255,17.5,116254,270221
+2021-02-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 373,756 TEU in Feb 2021, +50.3% YoY",373756,50.3,119416,265431
+2021-03-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 408,172 TEU in Mar 2021, +74.0% YoY",408172,74.0,139710,279016
+2021-04-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 367,151 TEU in Apr 2021, +44.8% YoY",367151,44.8,124069,243392
+2021-05-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 444,736 TEU in May 2021, +42.3% YoY",444736,42.3,135345,314070
+2021-06-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 357,101 TEU in Jun 2021, +18.8% YoY",357101,18.8,116947,237615
+2021-07-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 382,940 TEU in Jul 2021, +27.3% YoY",382940,27.3,109951,276363
+2021-08-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 407,426 TEU in Aug 2021, +11.7% YoY",407426,11.7,119485,268505
+2021-09-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 370,230 TEU in Sep 2021, -8.7% YoY",370230,-8.7,110787,253964
+2021-10-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 385,000 TEU in Oct 2021, -4.3% YoY",385000,-4.3,122214,270373
+2021-11-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 362,394 TEU in Nov 2021, -5.3% YoY",362394,-5.3,109821,262184
+2021-12-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 358,687 TEU in Dec 2021, -11.7% YoY",358687,-11.7,113918,269184
+2022-01-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 389,334 TEU in Jan 2022, +6.9% YoY",389334,6.9,123060,276058
+2022-02-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 390,335 TEU in Feb 2022, +4.4% YoY",390335,4.4,117935,276673
+2022-03-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 427,280 TEU in Mar 2022, +4.7% YoY",427280,4.7,114185,310094
+2022-04-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 400,803 TEU in Apr 2022, +9.2% YoY",400803,9.2,121876,285145
+2022-05-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 436,977 TEU in May 2022, -1.7% YoY",436977,-1.7,118234,325105
+2022-06-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 415,677 TEU in Jun 2022, +16.4% YoY",415677,16.4,115303,289788
+2022-07-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 376,175 TEU in Jul 2022, -1.8% YoY",376175,-1.8,109411,285370
+2022-08-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 384,530 TEU in Aug 2022, -5.6% YoY",384530,-5.6,121408,288558
+2022-09-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 342,671 TEU in Sep 2022, -7.4% YoY",342671,-7.4,112940,269519
+2022-10-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 293,924 TEU in Oct 2022, -23.7% YoY",293924,-23.7,119761,228225
+2022-11-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 259,442 TEU in Nov 2022, -28.4% YoY",259442,-28.4,124988,186546
+2022-12-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 241,643 TEU in Dec 2022, -32.6% YoY",241643,-32.6,115782,170698
+2023-01-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 263,394 TEU in Jan 2023, -32.3% YoY",263394,-32.3,105623,191458
+2023-02-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 254,970 TEU in Feb 2023, -34.7% YoY",254970,-34.7,110919,164529
+2023-03-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 279,148 TEU in Mar 2023, -34.7% YoY",279148,-34.7,133512,176907
+2023-04-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 313,444 TEU in Apr 2023, -21.8% YoY",313444,-21.8,122663,203127
+2023-05-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 361,661 TEU in May 2023, -17.2% YoY",361661,-17.2,127870,255725
+2023-06-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 274,325 TEU in Jun 2023, -34.0% YoY",274325,-34.0,94508,214128
+2023-07-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 271,086 TEU in Jul 2023, -27.9% YoY",271086,-27.9,90134,200096
+2023-08-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 325,436 TEU in Aug 2023, -15.4% YoY",325436,-15.4,93402,248198
+2023-09-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 408,926 TEU in Sep 2023, +19.3% YoY",408926,19.3,101248,300807
+2023-10-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 363,300 TEU in Oct 2023, +23.6% YoY",363300,23.6,90073,286960
+2023-11-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 355,339 TEU in Nov 2023, +37.0% YoY",355339,37.0,108798,251833
+2023-12-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 333,329 TEU in Dec 2023, +37.9% YoY",333329,37.9,103688,257166
+2024-01-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 325,339 TEU in Jan 2024, +23.5% YoY",325339,23.5,86525,249169
+2024-02-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 329,850 TEU in Feb 2024, +29.4% YoY",329850,29.4,87474,244470
+2024-03-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 302,521 TEU in Mar 2024, +8.4% YoY",302521,8.4,105099,230750
+2024-04-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 364,665 TEU in Apr 2024, +16.3% YoY",364665,16.3,98266,274223
+2024-05-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 345,271 TEU in May 2024, -4.5% YoY",345271,-4.5,100885,235892
+2024-06-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 419,698 TEU in Jun 2024, +53.0% YoY",419698,53.0,98300,310542
+2024-07-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 435,081 TEU in Jul 2024, +60.5% YoY",435081,60.5,104834,325503
+2024-08-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 456,868 TEU in Aug 2024, +40.4% YoY",456868,40.4,104646,338750
+2024-09-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 416,999 TEU in Sep 2024, +2.0% YoY",416999,2.0,88289,310829
+2024-10-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 487,563 TEU in Oct 2024, +34.2% YoY",487563,34.2,112845,372136
+2024-11-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 432,823 TEU in Nov 2024, +21.8% YoY",432823,21.8,119083,316944
+2024-12-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 412,876 TEU in Dec 2024, +23.9% YoY",412876,23.9,100792,332855
+2025-01-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 471,649 TEU in Jan 2025, +45.0% YoY",471649,45.0,98655,369205
+2025-02-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 368,669 TEU in Feb 2025, +11.8% YoY",368669,11.8,90026,292293
+2025-03-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 380,562 TEU in Mar 2025, +25.8% YoY",380562,25.8,104063,315619
+2025-04-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 419,828 TEU in Apr 2025, +15.1% YoY",419828,15.1,93842,336456
+2025-05-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 299,116 TEU in May 2025, -13.4% YoY",299116,-13.4,82149,242471
+2025-06-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 348,681 TEU in Jun 2025, -16.9% YoY",348681,-16.9,87627,254997
+2025-07-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 468,081 TEU in Jul 2025, +7.6% YoY",468081,7.6,91328,371350
+2025-08-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 440,318 TEU in Aug 2025, -3.6% YoY",440318,-3.6,95960,350560
+2025-09-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 388,084 TEU in Sep 2025, -6.9% YoY",388084,-6.9,85081,308982
+2025-10-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 401,915 TEU in Oct 2025, -17.6% YoY",401915,-17.6,99817,322615
+2025-11-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 400,505 TEU in Nov 2025, -7.5% YoY",400505,-7.5,110122,289812
+2025-12-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 392,153 TEU in Dec 2025, -5.0% YoY",392153,-5.0,102443,325506
+2026-01-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 409,818 TEU in Jan 2026, -13.1% YoY",409818,-13.1,99478,322197
+2026-02-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 368,060 TEU in Feb 2026, -0.2% YoY",368060,-0.2,97422,286426
+2026-03-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 374,412 TEU in Mar 2026, -1.6% YoY",374412,-1.6,104554,281176
+2026-04-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 389,835 TEU in Apr 2026, -7.1% YoY",389835,-7.1,118901,291704
+2026-05-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 418,851 TEU in May 2026, +40.0% YoY",418851,40.0,109168,297918
+2026-06-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 387,025 TEU in Jun 2026, +11.0% YoY",387025,11.0,86446,291384
+2026-07-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 467,461 TEU in Jul 2026, -0.1% YoY",467461,-0.1,104843,341806
+2026-08-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 456,100 TEU in Aug 2026, +3.6% YoY",456100,3.6,99754,346763
+2026-09-01,Port of Long Beach,CA,33.7673,-118.1958,West Coast,"Port of Long Beach loaded imports 509,390 TEU in Sep 2026, +31.3% YoY",509390,31.3,91747,380299
+2019-01-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 81,893 TEU in Jan 2019",81893,,75350,39769
+2019-02-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 69,977 TEU in Feb 2019",69977,,67837,33662
+2019-03-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 74,714 TEU in Mar 2019",74714,,88202,30533
+2019-04-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 80,702 TEU in Apr 2019",80702,,79291,36357
+2019-05-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 85,970 TEU in May 2019",85970,,78070,42363
+2019-06-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 80,895 TEU in Jun 2019",80895,,74901,35113
+2019-07-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 90,598 TEU in Jul 2019",90598,,76414,36266
+2019-08-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 88,325 TEU in Aug 2019",88325,,75080,44938
+2019-09-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 84,906 TEU in Sep 2019",84906,,72058,37332
+2019-10-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 78,582 TEU in Oct 2019",78582,,87393,23234
+2019-11-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 77,367 TEU in Nov 2019",77367,,81780,19743
+2019-12-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 81,281 TEU in Dec 2019",81281,,74643,23668
+2020-01-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 87,869 TEU in Jan 2020, +7.3% YoY",87869,7.3,77932,29334
+2020-02-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 63,568 TEU in Feb 2020, -9.2% YoY",63568,-9.2,78280,20520
+2020-03-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 67,035 TEU in Mar 2020, -10.3% YoY",67035,-10.3,83782,17282
+2020-04-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 80,002 TEU in Apr 2020, -0.9% YoY",80002,-0.9,82164,19981
+2020-05-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 73,422 TEU in May 2020, -14.6% YoY",73422,-14.6,69720,25444
+2020-06-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 82,464 TEU in Jun 2020, +1.9% YoY",82464,1.9,70638,30007
+2020-07-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 96,420 TEU in Jul 2020, +6.4% YoY",96420,6.4,71525,39651
+2020-08-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 96,264 TEU in Aug 2020, +9.0% YoY",96264,9.0,76144,41215
+2020-09-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 93,914 TEU in Sep 2020, +10.6% YoY",93914,10.6,75674,41440
+2020-10-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 86,753 TEU in Oct 2020, +10.4% YoY",86753,10.4,86942,29000
+2020-11-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 78,048 TEU in Nov 2020, +0.9% YoY",78048,0.9,79667,23647
+2020-12-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 90,218 TEU in Dec 2020, +11.0% YoY",90218,11.0,75330,27718
+2021-01-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 77,403 TEU in Jan 2021, -11.9% YoY",77403,-11.9,69147,36428
+2021-02-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 80,199 TEU in Feb 2021, +26.2% YoY",80199,26.2,69525,28301
+2021-03-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 97,536 TEU in Mar 2021, +45.5% YoY",97536,45.5,94169,28624
+2021-04-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 101,886 TEU in Apr 2021, +27.4% YoY",101886,27.4,80290,25659
+2021-05-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 92,558 TEU in May 2021, +26.1% YoY",92558,26.1,74726,40113
+2021-06-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 95,060 TEU in Jun 2021, +15.3% YoY",95060,15.3,71192,40229
+2021-07-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 94,745 TEU in Jul 2021, -1.7% YoY",94745,-1.7,68153,34594
+2021-08-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 97,850 TEU in Aug 2021, +1.6% YoY",97850,1.6,71753,40670
+2021-09-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 81,789 TEU in Sep 2021, -12.9% YoY",81789,-12.9,62203,27234
+2021-10-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 74,438 TEU in Oct 2021, -14.2% YoY",74438,-14.2,63338,26412
+2021-11-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 83,097 TEU in Nov 2021, +6.5% YoY",83097,6.5,72155,21911
+2021-12-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 79,055 TEU in Dec 2021, -12.4% YoY",79055,-12.4,55724,23229
+2022-01-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 83,860 TEU in Jan 2022, +8.3% YoY",83860,8.3,61704,35775
+2022-02-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 85,286 TEU in Feb 2022, +6.3% YoY",85286,6.3,62399,32135
+2022-03-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 94,271 TEU in Mar 2022, -3.3% YoY",94271,-3.3,69878,36832
+2022-04-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 84,303 TEU in Apr 2022, -17.3% YoY",84303,-17.3,65834,20365
+2022-05-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 98,789 TEU in May 2022, +6.7% YoY",98789,6.7,75067,35188
+2022-06-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 95,530 TEU in Jun 2022, +0.5% YoY",95530,0.5,68227,40408
+2022-07-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 69,463 TEU in Jul 2022, -26.7% YoY",69463,-26.7,47166,31542
+2022-08-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 87,844 TEU in Aug 2022, -10.2% YoY",87844,-10.2,67838,43443
+2022-09-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 77,803 TEU in Sep 2022, -4.9% YoY",77803,-4.9,54756,37660
+2022-10-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 79,459 TEU in Oct 2022, +6.7% YoY",79459,6.7,66408,40744
+2022-11-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 68,646 TEU in Nov 2022, -17.4% YoY",68646,-17.4,63283,38481
+2022-12-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 65,566 TEU in Dec 2022, -17.1% YoY",65566,-17.1,58302,25741
+2023-01-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 66,636 TEU in Jan 2023, -20.5% YoY",66636,-20.5,57279,38014
+2023-02-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 58,073 TEU in Feb 2023, -31.9% YoY",58073,-31.9,55740,25460
+2023-03-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 60,311 TEU in Mar 2023, -36.0% YoY",60311,-36.0,65635,26225
+2023-04-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 70,140 TEU in Apr 2023, -16.8% YoY",70140,-16.8,63193,24754
+2023-05-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 70,887 TEU in May 2023, -28.2% YoY",70887,-28.2,63475,28315
+2023-06-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 66,295 TEU in Jun 2023, -30.6% YoY",66295,-30.6,54138,23879
+2023-07-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 78,122 TEU in Jul 2023, +12.5% YoY",78122,12.5,58059,31179
+2023-08-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 72,481 TEU in Aug 2023, -17.5% YoY",72481,-17.5,62772,30579
+2023-09-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 74,428 TEU in Sep 2023, -4.3% YoY",74428,-4.3,59757,26429
+2023-10-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 73,281 TEU in Oct 2023, -7.8% YoY",73281,-7.8,68974,22775
+2023-11-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 71,258 TEU in Nov 2023, +3.8% YoY",71258,3.8,61390,19613
+2023-12-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 76,347 TEU in Dec 2023, +16.4% YoY",76347,16.4,65801,21655
+2024-01-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 72,081 TEU in Jan 2024, +8.2% YoY",72081,8.2,62596,28694
+2024-02-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 76,734 TEU in Feb 2024, +32.1% YoY",76734,32.1,69242,13142
+2024-03-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 83,483 TEU in Mar 2024, +38.4% YoY",83483,38.4,75352,20254
+2024-04-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 75,335 TEU in Apr 2024, +7.4% YoY",75335,7.4,67566,29375
+2024-05-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 80,039 TEU in May 2024, +12.9% YoY",80039,12.9,61931,33390
+2024-06-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 84,040 TEU in Jun 2024, +26.8% YoY",84040,26.8,66540,32244
+2024-07-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 80,135 TEU in Jul 2024, +2.6% YoY",80135,2.6,59362,34343
+2024-08-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 83,272 TEU in Aug 2024, +14.9% YoY",83272,14.9,59362,38507
+2024-09-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 82,180 TEU in Sep 2024, +10.4% YoY",82180,10.4,61466,35337
+2024-10-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 81,498 TEU in Oct 2024, +11.2% YoY",81498,11.2,66649,29750
+2024-11-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 80,580 TEU in Nov 2024, +13.1% YoY",80580,13.1,66619,22495
+2024-12-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 84,870 TEU in Dec 2024, +11.2% YoY",84870,11.2,59535,27501
+2025-01-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 81,453 TEU in Jan 2025, +13.0% YoY",81453,13.0,64735,34363
+2025-02-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 80,582 TEU in Feb 2025, +5.0% YoY",80582,5.0,65522,30343
+2025-03-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 87,896 TEU in Mar 2025, +5.3% YoY",87896,5.3,76157,34823
+2025-04-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 78,965 TEU in Apr 2025, +4.8% YoY",78965,4.8,64723,27374
+2025-05-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 79,323 TEU in May 2025, -0.9% YoY",79323,-0.9,67327,26779
+2025-06-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 70,334 TEU in Jun 2025, -16.3% YoY",70334,-16.3,59593,28133
+2025-07-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 92,392 TEU in Jul 2025, +15.3% YoY",92392,15.3,65595,33367
+2025-08-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 82,245 TEU in Aug 2025, -1.2% YoY",82245,-1.2,62477,36423
+2025-09-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 75,716 TEU in Sep 2025, -7.9% YoY",75716,-7.9,60123,31873
+2025-10-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 82,195 TEU in Oct 2025, +0.9% YoY",82195,0.9,66195,20454
+2025-11-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 73,092 TEU in Nov 2025, -9.3% YoY",73092,-9.3,68824,19927
+2025-12-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 74,031 TEU in Dec 2025, -12.8% YoY",74031,-12.8,66019,24863
+2026-01-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 85,498 TEU in Jan 2026, +5.0% YoY",85498,5.0,64510,30905
+2026-02-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 65,611 TEU in Feb 2026, -18.6% YoY",65611,-18.6,64582,22214
+2026-03-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 81,950 TEU in Mar 2026, -6.8% YoY",81950,-6.8,77950,21626
+2026-04-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 78,882 TEU in Apr 2026, -0.1% YoY",78882,-0.1,63910,28777
+2026-05-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 83,809 TEU in May 2026, +5.7% YoY",83809,5.7,69284,26699
+2026-06-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 78,114 TEU in Jun 2026, +11.1% YoY",78114,11.1,65140,26969
+2026-07-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 79,426 TEU in Jul 2026, -14.0% YoY",79426,-14.0,60005,28321
+2026-08-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 69,912 TEU in Aug 2026, -15.0% YoY",69912,-15.0,61754,27413
+2026-09-01,Port of Oakland,CA,37.7954,-122.2788,West Coast,"Port of Oakland loaded imports 82,975 TEU in Sep 2026, +9.6% YoY",82975,9.6,63299,26999
+2019-01-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 128,615 TEU in Jan 2019",128615,,72858,60043
+2019-02-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 99,668 TEU in Feb 2019",99668,,65610,44157
+2019-03-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 117,007 TEU in Mar 2019",117007,,86856,52437
+2019-04-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 112,652 TEU in Apr 2019",112652,,81305,56604
+2019-05-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 111,730 TEU in May 2019",111730,,70541,51252
+2019-06-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 122,645 TEU in Jun 2019",122645,,76559,59432
+2019-07-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 122,946 TEU in Jul 2019",122946,,73828,52580
+2019-08-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 112,267 TEU in Aug 2019",112267,,74852,58749
+2019-09-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 131,451 TEU in Sep 2019",131451,,82148,56313
+2019-10-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 109,469 TEU in Oct 2019",109469,,79321,49468
+2019-11-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 94,978 TEU in Nov 2019",94978,,73589,33655
+2019-12-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 105,823 TEU in Dec 2019",105823,,75868,43299
+2020-01-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 102,878 TEU in Jan 2020, -20.0% YoY",102878,-20.0,66410,39248
+2020-02-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 91,660 TEU in Feb 2020, -8.0% YoY",91660,-8.0,68553,39591
+2020-03-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 84,035 TEU in Mar 2020, -28.2% YoY",84035,-28.2,79395,22167
+2020-04-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 96,992 TEU in Apr 2020, -13.9% YoY",96992,-13.9,66955,23847
+2020-05-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 86,128 TEU in May 2020, -22.9% YoY",86128,-22.9,59595,29583
+2020-06-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 104,115 TEU in Jun 2020, -15.1% YoY",104115,-15.1,70431,40903
+2020-07-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 103,389 TEU in Jul 2020, -15.9% YoY",103389,-15.9,56547,40352
+2020-08-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 107,890 TEU in Aug 2020, -3.9% YoY",107890,-3.9,54918,46533
+2020-09-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 122,542 TEU in Sep 2020, -6.8% YoY",122542,-6.8,66939,50494
+2020-10-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 114,569 TEU in Oct 2020, +4.7% YoY",114569,4.7,64282,51634
+2020-11-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 117,151 TEU in Nov 2020, +23.3% YoY",117151,23.3,63849,48668
+2020-12-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 122,468 TEU in Dec 2020, +15.7% YoY",122468,15.7,63849,52842
+2021-01-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 114,083 TEU in Jan 2021, +10.9% YoY",114083,10.9,57517,60024
+2021-02-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 101,090 TEU in Feb 2021, +10.3% YoY",101090,10.3,59218,46240
+2021-03-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 139,914 TEU in Mar 2021, +66.5% YoY",139914,66.5,70154,47867
+2021-04-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 120,144 TEU in Apr 2021, +23.9% YoY",120144,23.9,58932,54639
+2021-05-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 132,714 TEU in May 2021, +54.1% YoY",132714,54.1,62527,62616
+2021-06-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 133,904 TEU in Jun 2021, +28.6% YoY",133904,28.6,56930,71828
+2021-07-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 125,632 TEU in Jul 2021, +21.5% YoY",125632,21.5,48833,64833
+2021-08-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 111,447 TEU in Aug 2021, +3.3% YoY",111447,3.3,51487,66941
+2021-09-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 122,798 TEU in Sep 2021, +0.2% YoY",122798,0.2,57169,64137
+2021-10-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 122,803 TEU in Oct 2021, +7.2% YoY",122803,7.2,57971,66018
+2021-11-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 125,892 TEU in Nov 2021, +7.5% YoY",125892,7.5,59341,70693
+2021-12-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 97,285 TEU in Dec 2021, -20.6% YoY",97285,-20.6,40703,58153
+2022-01-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 113,026 TEU in Jan 2022, -0.9% YoY",113026,-0.9,37219,66679
+2022-02-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 125,851 TEU in Feb 2022, +24.5% YoY",125851,24.5,45855,69202
+2022-03-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 126,211 TEU in Mar 2022, -9.8% YoY",126211,-9.8,54740,77788
+2022-04-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 99,291 TEU in Apr 2022, -17.4% YoY",99291,-17.4,46600,56462
+2022-05-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 120,624 TEU in May 2022, -9.1% YoY",120624,-9.1,45543,80774
+2022-06-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 113,295 TEU in Jun 2022, -15.4% YoY",113295,-15.4,51964,69987
+2022-07-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 88,502 TEU in Jul 2022, -29.6% YoY",88502,-29.6,40697,58837
+2022-08-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 102,157 TEU in Aug 2022, -8.3% YoY",102157,-8.3,48563,62039
+2022-09-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 102,148 TEU in Sep 2022, -16.8% YoY",102148,-16.8,46315,63348
+2022-10-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 95,637 TEU in Oct 2022, -22.1% YoY",95637,-22.1,41693,64888
+2022-11-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 86,708 TEU in Nov 2022, -31.1% YoY",86708,-31.1,48931,47675
+2022-12-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 85,183 TEU in Dec 2022, -12.4% YoY",85183,-12.4,46781,47082
+2023-01-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 79,067 TEU in Jan 2023, -30.0% YoY",79067,-30.0,38637,42356
+2023-02-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 83,104 TEU in Feb 2023, -34.0% YoY",83104,-34.0,45716,42947
+2023-03-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 79,264 TEU in Mar 2023, -37.2% YoY",79264,-37.2,51759,39022
+2023-04-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 85,339 TEU in Apr 2023, -14.1% YoY",85339,-14.1,47120,36368
+2023-05-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 78,151 TEU in May 2023, -35.2% YoY",78151,-35.2,42713,38038
+2023-06-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 90,768 TEU in Jun 2023, -19.9% YoY",90768,-19.9,44788,44788
+2023-07-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 88,684 TEU in Jul 2023, +0.2% YoY",88684,0.2,37598,32454
+2023-08-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 82,767 TEU in Aug 2023, -19.0% YoY",82767,-19.0,43399,36974
+2023-09-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 134,642 TEU in Sep 2023, +31.8% YoY",134642,31.8,61867,60746
+2023-10-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 100,502 TEU in Oct 2023, +5.1% YoY",100502,5.1,54886,48984
+2023-11-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 87,295 TEU in Nov 2023, +0.7% YoY",87295,0.7,51537,32597
+2023-12-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 88,101 TEU in Dec 2023, +3.4% YoY",88101,3.4,67622,41370
+2024-01-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 80,410 TEU in Jan 2024, +1.7% YoY",80410,1.7,46215,34547
+2024-02-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 81,823 TEU in Feb 2024, -1.5% YoY",81823,-1.5,50150,38933
+2024-03-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 92,787 TEU in Mar 2024, +17.1% YoY",92787,17.1,59842,30647
+2024-04-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 96,852 TEU in Apr 2024, +13.5% YoY",96852,13.5,54489,37860
+2024-05-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 103,556 TEU in May 2024, +32.5% YoY",103556,32.5,51607,48778
+2024-06-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 129,789 TEU in Jun 2024, +43.0% YoY",129789,43.0,51656,57649
+2024-07-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 110,304 TEU in Jul 2024, +24.4% YoY",110304,24.4,36940,53779
+2024-08-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 123,652 TEU in Aug 2024, +49.4% YoY",123652,49.4,51427,68265
+2024-09-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 135,841 TEU in Sep 2024, +0.9% YoY",135841,0.9,57275,69330
+2024-10-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 107,395 TEU in Oct 2024, +6.9% YoY",107395,6.9,47547,58035
+2024-11-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 108,434 TEU in Nov 2024, +24.2% YoY",108434,24.2,63964,59965
+2024-12-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 118,356 TEU in Dec 2024, +34.3% YoY",118356,34.3,65396,54573
+2025-01-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 108,343 TEU in Jan 2025, +34.7% YoY",108343,34.7,48312,51080
+2025-02-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 104,652 TEU in Feb 2025, +27.9% YoY",104652,27.9,46267,51521
+2025-03-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 109,900 TEU in Mar 2025, +18.4% YoY",109900,18.4,61575,65417
+2025-04-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 105,370 TEU in Apr 2025, +8.8% YoY",105370,8.8,53558,50345
+2025-05-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 81,642 TEU in May 2025, -21.2% YoY",81642,-21.2,46086,46086
+2025-06-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 94,364 TEU in Jun 2025, -27.3% YoY",94364,-27.3,47293,51847
+2025-07-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 97,683 TEU in Jul 2025, -11.4% YoY",97683,-11.4,44303,33913
+2025-08-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 93,003 TEU in Aug 2025, -24.8% YoY",93003,-24.8,42098,50707
+2025-09-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 105,932 TEU in Sep 2025, -22.0% YoY",105932,-22.0,56605,52152
+2025-10-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 80,323 TEU in Oct 2025, -25.2% YoY",80323,-25.2,50133,39511
+2025-11-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 87,393 TEU in Nov 2025, -19.4% YoY",87393,-19.4,53186,44972
+2025-12-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 88,398 TEU in Dec 2025, -25.3% YoY",88398,-25.3,55711,36952
+2026-01-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 91,017 TEU in Jan 2026, -16.0% YoY",91017,-16.0,48160,34066
+2026-02-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 73,762 TEU in Feb 2026, -29.5% YoY",73762,-29.5,48514,28263
+2026-03-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 99,904 TEU in Mar 2026, -9.1% YoY",99904,-9.1,62338,41133
+2026-04-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 73,867 TEU in Apr 2026, -29.9% YoY",73867,-29.9,46971,32484
+2026-05-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 87,186 TEU in May 2026, +6.8% YoY",87186,6.8,47608,34400
+2026-06-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 94,359 TEU in Jun 2026, -0.0% YoY",94359,-0.0,45780,39788
+2026-07-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 86,371 TEU in Jul 2026, -11.6% YoY",86371,-11.6,44226,37954
+2026-08-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 83,378 TEU in Aug 2026, -10.3% YoY",83378,-10.3,41195,39650
+2026-09-01,Seattle-Tacoma (Northwest Seaport Alliance),WA,47.2650,-122.4123,West Coast,"Seattle-Tacoma (Northwest Seaport Alliance) loaded imports 101,324 TEU in Sep 2026, -4.3% YoY",101324,-4.3,51155,41276
+2019-01-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 327,345 TEU in Jan 2019",327345,,111833,182337
+2019-02-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 295,523 TEU in Feb 2019",295523,,113358,175358
+2019-03-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 282,981 TEU in Mar 2019",282981,,130038,170777
+2019-04-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 297,825 TEU in Apr 2019",297825,,131311,174577
+2019-05-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 340,680 TEU in May 2019",340680,,132315,169448
+2019-06-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 301,708 TEU in Jun 2019",301708,,122663,185055
+2019-07-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 336,972 TEU in Jul 2019",336972,,118015,206251
+2019-08-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 342,541 TEU in Aug 2019",342541,,127237,207875
+2019-09-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 315,866 TEU in Sep 2019",315866,,116231,191143
+2019-10-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 339,443 TEU in Oct 2019",339443,,127256,198173
+2019-11-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 301,123 TEU in Nov 2019",301123,,119422,177744
+2019-12-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 288,964 TEU in Dec 2019",288964,,110768,183467
+2020-01-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 322,643 TEU in Jan 2020, -1.4% YoY",322643,-1.4,118488,173892
+2020-02-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 300,445 TEU in Feb 2020, +1.7% YoY",300445,1.7,113801,163564
+2020-03-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 271,511 TEU in Mar 2020, -4.1% YoY",271511,-4.1,136780,150702
+2020-04-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 284,074 TEU in Apr 2020, -4.6% YoY",284074,-4.6,97312,177254
+2020-05-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 266,004 TEU in May 2020, -21.9% YoY",266004,-21.9,95462,174942
+2020-06-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 264,054 TEU in Jun 2020, -12.5% YoY",264054,-12.5,97769,146701
+2020-07-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 326,079 TEU in Jul 2020, -3.2% YoY",326079,-3.2,102740,175859
+2020-08-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 366,887 TEU in Aug 2020, +7.1% YoY",366887,7.1,103067,216430
+2020-09-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 374,649 TEU in Sep 2020, +18.6% YoY",374649,18.6,114690,229523
+2020-10-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 403,103 TEU in Oct 2020, +18.8% YoY",403103,18.8,118281,231741
+2020-11-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 382,912 TEU in Nov 2020, +27.2% YoY",382912,27.2,118762,233904
+2020-12-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 358,325 TEU in Dec 2020, +24.0% YoY",358325,24.0,103891,243938
+2021-01-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 371,392 TEU in Jan 2021, +15.1% YoY",371392,15.1,108738,239509
+2021-02-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 334,176 TEU in Feb 2021, +11.2% YoY",334176,11.2,94698,193956
+2021-03-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 393,159 TEU in Mar 2021, +44.8% YoY",393159,44.8,126699,267542
+2021-04-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 359,265 TEU in Apr 2021, +26.5% YoY",359265,26.5,121671,229225
+2021-05-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 396,417 TEU in May 2021, +49.0% YoY",396417,49.0,134458,263257
+2021-06-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 386,771 TEU in Jun 2021, +46.5% YoY",386771,46.5,112987,247964
+2021-07-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 393,945 TEU in Jul 2021, +20.8% YoY",393945,20.8,111159,250952
+2021-08-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 399,716 TEU in Aug 2021, +8.9% YoY",399716,8.9,103886,275492
+2021-09-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 379,190 TEU in Sep 2021, +1.2% YoY",379190,1.2,99893,243367
+2021-10-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 398,535 TEU in Oct 2021, -1.1% YoY",398535,-1.1,120250,275389
+2021-11-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 382,074 TEU in Nov 2021, -0.2% YoY",382074,-0.2,118155,257190
+2021-12-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 392,348 TEU in Dec 2021, +9.5% YoY",392348,9.5,106136,269244
+2022-01-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 398,215 TEU in Jan 2022, +7.2% YoY",398215,7.2,100663,264475
+2022-02-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 385,539 TEU in Feb 2022, +15.4% YoY",385539,15.4,103782,269253
+2022-03-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 442,976 TEU in Mar 2022, +12.7% YoY",442976,12.7,119248,298515
+2022-04-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 415,216 TEU in Apr 2022, +15.6% YoY",415216,15.6,112235,273234
+2022-05-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 426,423 TEU in May 2022, +7.6% YoY",426423,7.6,118552,298977
+2022-06-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 440,804 TEU in Jun 2022, +14.0% YoY",440804,14.0,109843,307646
+2022-07-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 402,969 TEU in Jul 2022, +2.3% YoY",402969,2.3,95823,275554
+2022-08-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 428,721 TEU in Aug 2022, +7.3% YoY",428721,7.3,109058,303662
+2022-09-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 423,424 TEU in Sep 2022, +11.7% YoY",423424,11.7,103263,313762
+2022-10-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 382,453 TEU in Oct 2022, -4.0% YoY",382453,-4.0,112325,295922
+2022-11-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 349,658 TEU in Nov 2022, -8.5% YoY",349658,-8.5,110111,261325
+2022-12-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 303,596 TEU in Dec 2022, -22.6% YoY",303596,-22.6,102866,204115
+2023-01-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 323,981 TEU in Jan 2023, -18.6% YoY",323981,-18.6,112269,207643
+2023-02-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 288,314 TEU in Feb 2023, -25.2% YoY",288314,-25.2,98692,182936
+2023-03-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 286,142 TEU in Mar 2023, -35.4% YoY",286142,-35.4,117924,168936
+2023-04-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 320,948 TEU in Apr 2023, -22.7% YoY",320948,-22.7,110243,214866
+2023-05-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 351,430 TEU in May 2023, -17.6% YoY",351430,-17.6,110695,212995
+2023-06-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 326,681 TEU in Jun 2023, -25.9% YoY",326681,-25.9,101509,194082
+2023-07-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 372,139 TEU in Jul 2023, -7.7% YoY",372139,-7.7,100195,251140
+2023-08-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 348,921 TEU in Aug 2023, -18.6% YoY",348921,-18.6,106025,206064
+2023-09-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 339,033 TEU in Sep 2023, -19.9% YoY",339033,-19.9,100379,219407
+2023-10-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 381,756 TEU in Oct 2023, -0.2% YoY",381756,-0.2,111024,247419
+2023-11-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 324,559 TEU in Nov 2023, -7.2% YoY",324559,-7.2,111743,205633
+2023-12-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 326,412 TEU in Dec 2023, +7.5% YoY",326412,7.5,104278,200746
+2024-01-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 342,790 TEU in Jan 2024, +5.8% YoY",342790,5.8,104724,217878
+2024-02-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 332,241 TEU in Feb 2024, +15.2% YoY",332241,15.2,101636,196213
+2024-03-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 353,300 TEU in Mar 2024, +23.5% YoY",353300,23.5,117893,228312
+2024-04-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 349,792 TEU in Apr 2024, +9.0% YoY",349792,9.0,121847,235500
+2024-05-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 366,099 TEU in May 2024, +4.2% YoY",366099,4.2,112663,228575
+2024-06-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 413,833 TEU in Jun 2024, +26.7% YoY",413833,26.7,124801,250070
+2024-07-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 422,212 TEU in Jul 2024, +13.5% YoY",422212,13.5,112175,269026
+2024-08-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 395,687 TEU in Aug 2024, +13.4% YoY",395687,13.4,116628,276222
+2024-09-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 381,383 TEU in Sep 2024, +12.5% YoY",381383,12.5,118632,277247
+2024-10-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 380,193 TEU in Oct 2024, -0.4% YoY",380193,-0.4,87407,235521
+2024-11-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 353,206 TEU in Nov 2024, +8.8% YoY",353206,8.8,123530,240447
+2024-12-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 348,536 TEU in Dec 2024, +6.8% YoY",348536,6.8,112485,225928
+2025-01-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 378,632 TEU in Jan 2025, +10.5% YoY",378632,10.5,98706,241751
+2025-02-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 356,918 TEU in Feb 2025, +7.4% YoY",356918,7.4,107335,233839
+2025-03-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 381,791 TEU in Mar 2025, +8.1% YoY",381791,8.1,134966,265493
+2025-04-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 386,727 TEU in Apr 2025, +10.6% YoY",386727,10.6,121770,241289
+2025-05-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 382,217 TEU in May 2025, +4.4% YoY",382217,4.4,129565,261200
+2025-06-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 347,112 TEU in Jun 2025, -16.1% YoY",347112,-16.1,120223,218791
+2025-07-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 420,131 TEU in Jul 2025, -0.5% YoY",420131,-0.5,121999,250910
+2025-08-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 416,009 TEU in Aug 2025, +5.1% YoY",416009,5.1,127552,290356
+2025-09-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 363,790 TEU in Sep 2025, -4.6% YoY",363790,-4.6,120796,254235
+2025-10-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 368,439 TEU in Oct 2025, -3.1% YoY",368439,-3.1,126644,229638
+2025-11-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 382,286 TEU in Nov 2025, +8.2% YoY",382286,8.2,126838,219493
+2025-12-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 329,914 TEU in Dec 2025, -5.3% YoY",329914,-5.3,105438,215360
+2026-01-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 372,973 TEU in Jan 2026, -1.5% YoY",372973,-1.5,112426,262114
+2026-02-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 300,819 TEU in Feb 2026, -15.7% YoY",300819,-15.7,103283,184440
+2026-03-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 425,453 TEU in Mar 2026, +11.4% YoY",425453,11.4,138471,273014
+2026-04-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 340,365 TEU in Apr 2026, -12.0% YoY",340365,-12.0,121258,225182
+2026-05-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 400,995 TEU in May 2026, +4.9% YoY",400995,4.9,121915,266614
+2026-06-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 388,842 TEU in Jun 2026, +12.0% YoY",388842,12.0,114174,263537
+2026-07-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 392,074 TEU in Jul 2026, -6.7% YoY",392074,-6.7,112084,259496
+2026-08-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 404,080 TEU in Aug 2026, -2.9% YoY",404080,-2.9,118417,265653
+2026-09-01,Port of New York and New Jersey,NY,40.7034,-74.0352,East Coast,"Port of New York and New Jersey loaded imports 393,828 TEU in Sep 2026, +8.3% YoY",393828,8.3,109661,269101
+2019-01-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 209,583 TEU in Jan 2019",209583,,124373,93907
+2019-02-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 149,685 TEU in Feb 2019",149685,,105260,52633
+2019-03-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 186,369 TEU in Mar 2019",186369,,155083,59089
+2019-04-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 175,661 TEU in Apr 2019",175661,,129726,51707
+2019-05-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 185,265 TEU in May 2019",185265,,126895,58461
+2019-06-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 168,799 TEU in Jun 2019",168799,,119295,69056
+2019-07-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 197,341 TEU in Jul 2019",197341,,117790,66491
+2019-08-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 217,017 TEU in Aug 2019",217017,,125558,89076
+2019-09-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 183,466 TEU in Sep 2019",183466,,107972,69683
+2019-10-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 199,483 TEU in Oct 2019",199483,,127971,93250
+2019-11-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 173,863 TEU in Nov 2019",173863,,119126,62592
+2019-12-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 172,124 TEU in Dec 2019",172124,,111324,68002
+2020-01-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 188,762 TEU in Jan 2020, -9.9% YoY",188762,-9.9,121960,60000
+2020-02-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 170,007 TEU in Feb 2020, +13.6% YoY",170007,13.6,125953,57404
+2020-03-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 147,034 TEU in Mar 2020, -21.1% YoY",147034,-21.1,136774,36685
+2020-04-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 166,679 TEU in Apr 2020, -5.1% YoY",166679,-5.1,120852,42486
+2020-05-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 154,730 TEU in May 2020, -16.5% YoY",154730,-16.5,122271,52664
+2020-06-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 161,363 TEU in Jun 2020, -4.4% YoY",161363,-4.4,117424,52357
+2020-07-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 185,548 TEU in Jul 2020, -6.0% YoY",185548,-6.0,112464,55175
+2020-08-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 227,537 TEU in Aug 2020, +4.8% YoY",227537,4.8,115665,92615
+2020-09-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 212,517 TEU in Sep 2020, +15.8% YoY",212517,15.8,105229,89992
+2020-10-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 233,215 TEU in Oct 2020, +16.9% YoY",233215,16.9,117148,107878
+2020-11-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 234,583 TEU in Nov 2020, +34.9% YoY",234583,34.9,113357,111707
+2020-12-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 224,656 TEU in Dec 2020, +30.5% YoY",224656,30.5,105796,111791
+2021-01-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 232,645 TEU in Jan 2021, +23.2% YoY",232645,23.2,113365,110099
+2021-02-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 189,677 TEU in Feb 2021, +11.6% YoY",189677,11.6,111045,86410
+2021-03-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 249,395 TEU in Mar 2021, +69.6% YoY",249395,69.6,135283,107260
+2021-04-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 236,479 TEU in Apr 2021, +41.9% YoY",236479,41.9,128206,96966
+2021-05-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 235,687 TEU in May 2021, +52.3% YoY",235687,52.3,137812,102111
+2021-06-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 219,840 TEU in Jun 2021, +36.2% YoY",219840,36.2,114266,109146
+2021-07-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 227,876 TEU in Jul 2021, +22.8% YoY",227876,22.8,119072,99370
+2021-08-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 241,713 TEU in Aug 2021, +6.2% YoY",241713,6.2,114070,126362
+2021-09-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 233,275 TEU in Sep 2021, +9.8% YoY",233275,9.8,108900,127131
+2021-10-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 259,314 TEU in Oct 2021, +11.2% YoY",259314,11.2,112907,129724
+2021-11-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 236,991 TEU in Nov 2021, +1.0% YoY",236991,1.0,102508,152883
+2021-12-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 238,309 TEU in Dec 2021, +6.1% YoY",238309,6.1,84800,139563
+2022-01-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 250,654 TEU in Jan 2022, +7.7% YoY",250654,7.7,90886,132604
+2022-02-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 220,398 TEU in Feb 2022, +16.2% YoY",220398,16.2,103690,132268
+2022-03-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 211,297 TEU in Mar 2022, -15.3% YoY",211297,-15.3,109372,118971
+2022-04-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 247,177 TEU in Apr 2022, +4.5% YoY",247177,4.5,125330,116946
+2022-05-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 253,508 TEU in May 2022, +7.6% YoY",253508,7.6,122287,137907
+2022-06-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 236,481 TEU in Jun 2022, +7.6% YoY",236481,7.6,122332,131096
+2022-07-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 251,761 TEU in Jul 2022, +10.5% YoY",251761,10.5,122928,151537
+2022-08-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 290,915 TEU in Aug 2022, +20.4% YoY",290915,20.4,119192,160438
+2022-09-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 210,367 TEU in Sep 2022, -9.8% YoY",210367,-9.8,100236,121737
+2022-10-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 263,828 TEU in Oct 2022, +1.7% YoY",263828,1.7,116297,168147
+2022-11-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 219,089 TEU in Nov 2022, -7.6% YoY",219089,-7.6,108577,132793
+2022-12-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 217,628 TEU in Dec 2022, -8.7% YoY",217628,-8.7,107724,111448
+2023-01-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 210,804 TEU in Jan 2023, -15.9% YoY",210804,-15.9,110305,97956
+2023-02-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 184,189 TEU in Feb 2023, -16.4% YoY",184189,-16.4,110772,96732
+2023-03-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 170,295 TEU in Mar 2023, -19.4% YoY",170295,-19.4,118101,75239
+2023-04-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 195,679 TEU in Apr 2023, -20.8% YoY",195679,-20.8,118277,88159
+2023-05-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 188,728 TEU in May 2023, -25.6% YoY",188728,-25.6,116247,90616
+2023-06-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 180,369 TEU in Jun 2023, -23.7% YoY",180369,-23.7,111104,85290
+2023-07-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 230,225 TEU in Jul 2023, -8.6% YoY",230225,-8.6,105640,107618
+2023-08-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 202,423 TEU in Aug 2023, -30.4% YoY",202423,-30.4,101539,106586
+2023-09-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 199,893 TEU in Sep 2023, -5.0% YoY",199893,-5.0,111530,87387
+2023-10-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 220,298 TEU in Oct 2023, -16.5% YoY",220298,-16.5,111774,113435
+2023-11-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 211,056 TEU in Nov 2023, -3.7% YoY",211056,-3.7,107623,94125
+2023-12-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 208,382 TEU in Dec 2023, -4.2% YoY",208382,-4.2,113197,98382
+2024-01-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 219,079 TEU in Jan 2024, +3.9% YoY",219079,3.9,104685,103229
+2024-02-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 218,997 TEU in Feb 2024, +18.9% YoY",218997,18.9,121933,107904
+2024-03-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 211,033 TEU in Mar 2024, +23.9% YoY",211033,23.9,127997,92167
+2024-04-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 211,881 TEU in Apr 2024, +8.3% YoY",211881,8.3,122514,99091
+2024-05-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 233,675 TEU in May 2024, +23.8% YoY",233675,23.8,120664,129032
+2024-06-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 226,987 TEU in Jun 2024, +25.8% YoY",226987,25.8,120366,101232
+2024-07-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 245,289 TEU in Jul 2024, +6.5% YoY",245289,6.5,113878,126311
+2024-08-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 244,306 TEU in Aug 2024, +20.7% YoY",244306,20.7,117828,122919
+2024-09-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 234,629 TEU in Sep 2024, +17.4% YoY",234629,17.4,101728,109634
+2024-10-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 240,768 TEU in Oct 2024, +9.3% YoY",240768,9.3,99361,151092
+2024-11-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 229,488 TEU in Nov 2024, +8.7% YoY",229488,8.7,116004,129657
+2024-12-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 223,497 TEU in Dec 2024, +7.3% YoY",223497,7.3,109931,105273
+2025-01-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 206,405 TEU in Jan 2025, -5.8% YoY",206405,-5.8,96853,112345
+2025-02-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 235,971 TEU in Feb 2025, +7.8% YoY",235971,7.8,126924,113762
+2025-03-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 265,937 TEU in Mar 2025, +26.0% YoY",265937,26.0,142612,118901
+2025-04-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 252,631 TEU in Apr 2025, +19.2% YoY",252631,19.2,126880,132981
+2025-05-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 238,090 TEU in May 2025, +1.9% YoY",238090,1.9,119873,138142
+2025-06-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 191,898 TEU in Jun 2025, -15.5% YoY",191898,-15.5,115496,98135
+2025-07-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 239,584 TEU in Jul 2025, -2.3% YoY",239584,-2.3,106741,126691
+2025-08-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 262,050 TEU in Aug 2025, +7.3% YoY",262050,7.3,112548,154276
+2025-09-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 239,596 TEU in Sep 2025, +2.1% YoY",239596,2.1,115719,127427
+2025-10-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 219,528 TEU in Oct 2025, -8.8% YoY",219528,-8.8,116769,113500
+2025-11-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 222,775 TEU in Nov 2025, -2.9% YoY",222775,-2.9,112132,105317
+2025-12-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 221,755 TEU in Dec 2025, -0.8% YoY",221755,-0.8,110419,104340
+2026-01-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 231,586 TEU in Jan 2026, +12.2% YoY",231586,12.2,109985,111965
+2026-02-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 221,768 TEU in Feb 2026, -6.0% YoY",221768,-6.0,113076,108340
+2026-03-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 248,104 TEU in Mar 2026, -6.7% YoY",248104,-6.7,133994,110566
+2026-04-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 219,387 TEU in Apr 2026, -13.2% YoY",219387,-13.2,117342,104952
+2026-05-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 258,832 TEU in May 2026, +8.7% YoY",258832,8.7,127805,122816
+2026-06-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 240,445 TEU in Jun 2026, +25.3% YoY",240445,25.3,114275,126034
+2026-07-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 251,888 TEU in Jul 2026, +5.1% YoY",251888,5.1,114959,130445
+2026-08-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 265,859 TEU in Aug 2026, +1.5% YoY",265859,1.5,117242,138839
+2026-09-01,Port of Savannah,GA,32.1210,-81.1498,East Coast,"Port of Savannah loaded imports 252,797 TEU in Sep 2026, +5.5% YoY",252797,5.5,102599,144309
+2019-01-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 109,756 TEU in Jan 2019",109756,,77948,50538
+2019-02-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 105,357 TEU in Feb 2019",105357,,76642,44038
+2019-03-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 107,040 TEU in Mar 2019",107040,,89282,41712
+2019-04-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 119,266 TEU in Apr 2019",119266,,85378,38580
+2019-05-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 119,592 TEU in May 2019",119592,,88065,51173
+2019-06-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 112,664 TEU in Jun 2019",112664,,76535,48622
+2019-07-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 125,260 TEU in Jul 2019",125260,,80955,56696
+2019-08-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 121,542 TEU in Aug 2019",121542,,80655,54405
+2019-09-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 114,643 TEU in Sep 2019",114643,,71561,52766
+2019-10-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 124,142 TEU in Oct 2019",124142,,83557,57427
+2019-11-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 103,410 TEU in Nov 2019",103410,,77241,44992
+2019-12-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 103,711 TEU in Dec 2019",103711,,78285,41854
+2020-01-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 108,884 TEU in Jan 2020, -0.8% YoY",108884,-0.8,79328,36656
+2020-02-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 97,559 TEU in Feb 2020, -7.4% YoY",97559,-7.4,80834,27918
+2020-03-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 99,129 TEU in Mar 2020, -7.4% YoY",99129,-7.4,90761,26347
+2020-04-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 100,310 TEU in Apr 2020, -15.9% YoY",100310,-15.9,71158,32605
+2020-05-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 100,310 TEU in May 2020, -16.1% YoY",100310,-16.1,72160,39940
+2020-06-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 95,502 TEU in Jun 2020, -15.2% YoY",95502,-15.2,71591,41841
+2020-07-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 105,692 TEU in Jul 2020, -15.6% YoY",105692,-15.6,68594,45384
+2020-08-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 120,914 TEU in Aug 2020, -0.5% YoY",120914,-0.5,75325,50160
+2020-09-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 121,115 TEU in Sep 2020, +5.6% YoY",121115,5.6,75526,57704
+2020-10-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 131,770 TEU in Oct 2020, +6.1% YoY",131770,6.1,83705,57644
+2020-11-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 125,214 TEU in Nov 2020, +21.1% YoY",125214,21.1,89032,64844
+2020-12-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 123,218 TEU in Dec 2020, +18.8% YoY",123218,18.8,82670,53175
+2021-01-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 130,777 TEU in Jan 2021, +20.1% YoY",130777,20.1,84688,54730
+2021-02-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 110,274 TEU in Feb 2021, +13.0% YoY",110274,13.0,87466,48494
+2021-03-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 130,066 TEU in Mar 2021, +31.2% YoY",130066,31.2,94846,51092
+2021-04-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 137,954 TEU in Apr 2021, +37.5% YoY",137954,37.5,95618,50909
+2021-05-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 144,916 TEU in May 2021, +44.5% YoY",144916,44.5,99717,67970
+2021-06-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 138,737 TEU in Jun 2021, +45.3% YoY",138737,45.3,78853,61369
+2021-07-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 142,963 TEU in Jul 2021, +35.3% YoY",142963,35.3,81068,66842
+2021-08-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 144,226 TEU in Aug 2021, +19.3% YoY",144226,19.3,85256,75925
+2021-09-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 152,196 TEU in Sep 2021, +25.7% YoY",152196,25.7,80696,70928
+2021-10-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 148,212 TEU in Oct 2021, +12.5% YoY",148212,12.5,88710,79085
+2021-11-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 141,617 TEU in Nov 2021, +13.1% YoY",141617,13.1,84002,60746
+2021-12-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 157,590 TEU in Dec 2021, +27.9% YoY",157590,27.9,88667,74265
+2022-01-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 127,597 TEU in Jan 2022, -2.4% YoY",127597,-2.4,69589,61715
+2022-02-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 143,476 TEU in Feb 2022, +30.1% YoY",143476,30.1,88582,58881
+2022-03-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 148,932 TEU in Mar 2022, +14.5% YoY",148932,14.5,95803,66771
+2022-04-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 142,639 TEU in Apr 2022, +3.4% YoY",142639,3.4,99589,78724
+2022-05-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 166,907 TEU in May 2022, +15.2% YoY",166907,15.2,97665,70747
+2022-06-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 152,496 TEU in Jun 2022, +9.9% YoY",152496,9.9,86138,73962
+2022-07-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 149,828 TEU in Jul 2022, +4.8% YoY",149828,4.8,85169,78364
+2022-08-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 160,673 TEU in Aug 2022, +11.4% YoY",160673,11.4,95745,80410
+2022-09-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 143,416 TEU in Sep 2022, -5.8% YoY",143416,-5.8,84466,80598
+2022-10-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 144,043 TEU in Oct 2022, -2.8% YoY",144043,-2.8,89574,81108
+2022-11-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 123,179 TEU in Nov 2022, -13.0% YoY",123179,-13.0,92988,66017
+2022-12-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 125,725 TEU in Dec 2022, -20.2% YoY",125725,-20.2,90838,53603
+2023-01-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 134,589 TEU in Jan 2023, +5.5% YoY",134589,5.5,96430,54223
+2023-02-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 108,808 TEU in Feb 2023, -24.2% YoY",108808,-24.2,96399,47129
+2023-03-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 105,315 TEU in Mar 2023, -29.3% YoY",105315,-29.3,100472,38912
+2023-04-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 91,471 TEU in Apr 2023, -35.9% YoY",91471,-35.9,91471,41250
+2023-05-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 129,203 TEU in May 2023, -22.6% YoY",129203,-22.6,88044,45368
+2023-06-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 124,338 TEU in Jun 2023, -18.5% YoY",124338,-18.5,82414,53234
+2023-07-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 141,575 TEU in Jul 2023, -5.5% YoY",141575,-5.5,88942,64531
+2023-08-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 136,788 TEU in Aug 2023, -14.9% YoY",136788,-14.9,89958,58051
+2023-09-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 130,073 TEU in Sep 2023, -9.3% YoY",130073,-9.3,81515,57092
+2023-10-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 146,199 TEU in Oct 2023, +1.5% YoY",146199,1.5,92589,64675
+2023-11-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 128,419 TEU in Nov 2023, +4.3% YoY",128419,4.3,101628,44485
+2023-12-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 121,630 TEU in Dec 2023, -3.3% YoY",121630,-3.3,91758,49891
+2024-01-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 129,204 TEU in Jan 2024, -4.0% YoY",129204,-4.0,94376,50524
+2024-02-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 130,965 TEU in Feb 2024, +20.4% YoY",130965,20.4,99969,46877
+2024-03-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 134,944 TEU in Mar 2024, +28.1% YoY",134944,28.1,101170,51383
+2024-04-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 146,779 TEU in Apr 2024, +60.5% YoY",146779,60.5,104073,61355
+2024-05-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 153,701 TEU in May 2024, +19.0% YoY",153701,19.0,98687,71788
+2024-06-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 124,991 TEU in Jun 2024, +0.5% YoY",124991,0.5,95262,68770
+2024-07-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 146,926 TEU in Jul 2024, +3.8% YoY",146926,3.8,92564,63295
+2024-08-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 139,127 TEU in Aug 2024, +1.7% YoY",139127,1.7,93663,62271
+2024-09-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 145,548 TEU in Sep 2024, +11.9% YoY",145548,11.9,95478,63987
+2024-10-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 125,941 TEU in Oct 2024, -13.9% YoY",125941,-13.9,66115,56341
+2024-11-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 119,731 TEU in Nov 2024, -6.8% YoY",119731,-6.8,100531,53773
+2024-12-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 129,308 TEU in Dec 2024, +6.3% YoY",129308,6.3,97072,51241
+2025-01-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 121,770 TEU in Jan 2025, -5.8% YoY",121770,-5.8,83950,56732
+2025-02-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 112,357 TEU in Feb 2025, -14.2% YoY",112357,-14.2,82660,43524
+2025-03-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 138,648 TEU in Mar 2025, +2.7% YoY",138648,2.7,102448,54752
+2025-04-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 135,596 TEU in Apr 2025, -7.6% YoY",135596,-7.6,94396,61406
+2025-05-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 134,724 TEU in May 2025, -12.3% YoY",134724,-12.3,93406,57751
+2025-06-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 112,308 TEU in Jun 2025, -10.1% YoY",112308,-10.1,83619,46191
+2025-07-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 128,652 TEU in Jul 2025, -12.4% YoY",128652,-12.4,81132,47612
+2025-08-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 140,055 TEU in Aug 2025, +0.7% YoY",140055,0.7,85360,63242
+2025-09-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 128,630 TEU in Sep 2025, -11.6% YoY",128630,-11.6,82709,49840
+2025-10-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 123,727 TEU in Oct 2025, -1.8% YoY",123727,-1.8,90564,52907
+2025-11-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 121,736 TEU in Nov 2025, +1.7% YoY",121736,1.7,94307,32098
+2025-12-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 127,602 TEU in Dec 2025, -1.3% YoY",127602,-1.3,85160,50635
+2026-01-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 128,252 TEU in Jan 2026, +5.3% YoY",128252,5.3,82231,49235
+2026-02-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 110,823 TEU in Feb 2026, -1.4% YoY",110823,-1.4,83783,36881
+2026-03-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 152,484 TEU in Mar 2026, +10.0% YoY",152484,10.0,108159,41692
+2026-04-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 123,257 TEU in Apr 2026, -9.1% YoY",123257,-9.1,94324,42916
+2026-05-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 147,936 TEU in May 2026, +9.8% YoY",147936,9.8,95983,48209
+2026-06-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 134,859 TEU in Jun 2026, +20.1% YoY",134859,20.1,91053,52975
+2026-07-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 137,628 TEU in Jul 2026, +7.0% YoY",137628,7.0,84358,49818
+2026-08-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 143,400 TEU in Aug 2026, +2.4% YoY",143400,2.4,86883,51063
+2026-09-01,Port of Virginia,VA,36.8911,-76.3287,East Coast,"Port of Virginia loaded imports 119,353 TEU in Sep 2026, -7.2% YoY",119353,-7.2,72115,50870
+2019-01-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 88,107 TEU in Jan 2019",88107,,63750,45712
+2019-02-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 77,667 TEU in Feb 2019",77667,,62086,31869
+2019-03-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 92,875 TEU in Mar 2019",92875,,77704,37439
+2019-04-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 87,675 TEU in Apr 2019",87675,,73295,35969
+2019-05-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 88,099 TEU in May 2019",88099,,71399,38875
+2019-06-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 86,076 TEU in Jun 2019",86076,,66496,39463
+2019-07-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 92,707 TEU in Jul 2019",92707,,72126,38174
+2019-08-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 103,221 TEU in Aug 2019",103221,,73927,48363
+2019-09-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 90,111 TEU in Sep 2019",90111,,61494,39408
+2019-10-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 95,302 TEU in Oct 2019",95302,,69952,45191
+2019-11-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 82,785 TEU in Nov 2019",82785,,62831,34357
+2019-12-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 81,779 TEU in Dec 2019",81779,,61903,37829
+2020-01-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 90,665 TEU in Jan 2020, +2.9% YoY",90665,2.9,68505,44752
+2020-02-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 88,178 TEU in Feb 2020, +13.5% YoY",88178,13.5,74235,29117
+2020-03-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 76,019 TEU in Mar 2020, -18.1% YoY",76019,-18.1,73077,28911
+2020-04-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 82,899 TEU in Apr 2020, -5.4% YoY",82899,-5.4,56611,31463
+2020-05-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 73,072 TEU in May 2020, -17.1% YoY",73072,-17.1,58972,32400
+2020-06-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 69,775 TEU in Jun 2020, -18.9% YoY",69775,-18.9,57935,25021
+2020-07-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 81,530 TEU in Jul 2020, -12.1% YoY",81530,-12.1,57628,35140
+2020-08-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 96,965 TEU in Aug 2020, -6.1% YoY",96965,-6.1,66825,42817
+2020-09-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 90,399 TEU in Sep 2020, +0.3% YoY",90399,0.3,60245,38804
+2020-10-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 96,563 TEU in Oct 2020, +1.3% YoY",96563,1.3,69093,44717
+2020-11-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 93,369 TEU in Nov 2020, +12.8% YoY",93369,12.8,64447,45090
+2020-12-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 93,568 TEU in Dec 2020, +14.4% YoY",93568,14.4,67239,43990
+2021-01-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 95,478 TEU in Jan 2021, +5.3% YoY",95478,5.3,67937,48224
+2021-02-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 81,899 TEU in Feb 2021, -7.1% YoY",81899,-7.1,67411,29293
+2021-03-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 113,867 TEU in Mar 2021, +49.8% YoY",113867,49.8,79077,46872
+2021-04-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 105,054 TEU in Apr 2021, +26.7% YoY",105054,26.7,73333,42252
+2021-05-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 107,050 TEU in May 2021, +46.5% YoY",107050,46.5,73281,44445
+2021-06-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 105,668 TEU in Jun 2021, +51.4% YoY",105668,51.4,68990,48037
+2021-07-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 119,445 TEU in Jul 2021, +46.5% YoY",119445,46.5,65655,54188
+2021-08-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 114,671 TEU in Aug 2021, +18.3% YoY",114671,18.3,65207,51084
+2021-09-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 98,208 TEU in Sep 2021, +8.6% YoY",98208,8.6,61705,42152
+2021-10-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 107,773 TEU in Oct 2021, +11.6% YoY",107773,11.6,67595,53612
+2021-11-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 127,081 TEU in Nov 2021, +36.1% YoY",127081,36.1,67639,48819
+2021-12-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 118,710 TEU in Dec 2021, +26.9% YoY",118710,26.9,57136,64055
+2022-01-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 117,181 TEU in Jan 2022, +22.7% YoY",117181,22.7,54256,52103
+2022-02-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 119,582 TEU in Feb 2022, +46.0% YoY",119582,46.0,54755,54141
+2022-03-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 132,203 TEU in Mar 2022, +16.1% YoY",132203,16.1,69017,61093
+2022-04-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 140,730 TEU in Apr 2022, +34.0% YoY",140730,34.0,55571,66405
+2022-05-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 126,320 TEU in May 2022, +18.0% YoY",126320,18.0,53312,73638
+2022-06-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 90,090 TEU in Jun 2022, -14.7% YoY",90090,-14.7,44694,59788
+2022-07-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 104,846 TEU in Jul 2022, -12.2% YoY",104846,-12.2,49309,60020
+2022-08-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 113,864 TEU in Aug 2022, -0.7% YoY",113864,-0.7,51884,51884
+2022-09-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 113,654 TEU in Sep 2022, +15.7% YoY",113654,15.7,50093,60490
+2022-10-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 121,305 TEU in Oct 2022, +12.6% YoY",121305,12.6,62965,69675
+2022-11-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 99,380 TEU in Nov 2022, -21.8% YoY",99380,-21.8,56283,55312
+2022-12-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 104,336 TEU in Dec 2022, -12.1% YoY",104336,-12.1,63320,50389
+2023-01-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 108,786 TEU in Jan 2023, -7.2% YoY",108786,-7.2,59965,44946
+2023-02-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 93,780 TEU in Feb 2023, -21.6% YoY",93780,-21.6,61448,42536
+2023-03-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 91,694 TEU in Mar 2023, -30.6% YoY",91694,-30.6,59771,39248
+2023-04-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 101,024 TEU in Apr 2023, -28.2% YoY",101024,-28.2,62062,48172
+2023-05-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 99,130 TEU in May 2023, -21.5% YoY",99130,-21.5,55201,41185
+2023-06-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 95,831 TEU in Jun 2023, +6.4% YoY",95831,6.4,59485,44794
+2023-07-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 107,777 TEU in Jul 2023, +2.8% YoY",107777,2.8,53827,45272
+2023-08-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 102,207 TEU in Aug 2023, -10.2% YoY",102207,-10.2,56459,43116
+2023-09-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 97,331 TEU in Sep 2023, -14.4% YoY",97331,-14.4,56296,43804
+2023-10-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 121,155 TEU in Oct 2023, -0.1% YoY",121155,-0.1,60519,50843
+2023-11-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 98,115 TEU in Nov 2023, -1.3% YoY",98115,-1.3,59397,41323
+2023-12-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 103,556 TEU in Dec 2023, -0.7% YoY",103556,-0.7,58544,45752
+2024-01-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 99,765 TEU in Jan 2024, -8.3% YoY",99765,-8.3,60962,44556
+2024-02-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 104,118 TEU in Feb 2024, +11.0% YoY",104118,11.0,59639,37198
+2024-03-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 107,237 TEU in Mar 2024, +17.0% YoY",107237,17.0,60319,47511
+2024-04-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 106,877 TEU in Apr 2024, +5.8% YoY",106877,5.8,59220,47424
+2024-05-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 91,204 TEU in May 2024, -8.0% YoY",91204,-8.0,48965,37362
+2024-06-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 105,883 TEU in Jun 2024, +10.5% YoY",105883,10.5,62377,48017
+2024-07-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 114,434 TEU in Jul 2024, +6.2% YoY",114434,6.2,51729,56512
+2024-08-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 99,078 TEU in Aug 2024, -3.1% YoY",99078,-3.1,52025,46916
+2024-09-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 111,317 TEU in Sep 2024, +14.4% YoY",111317,14.4,53368,46735
+2024-10-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 103,558 TEU in Oct 2024, -14.5% YoY",103558,-14.5,45488,59268
+2024-11-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 104,682 TEU in Nov 2024, +6.7% YoY",104682,6.7,52663,50698
+2024-12-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 97,570 TEU in Dec 2024, -5.8% YoY",97570,-5.8,48743,49678
+2025-01-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 98,774 TEU in Jan 2025, -1.0% YoY",98774,-1.0,46381,52214
+2025-02-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 112,487 TEU in Feb 2025, +8.0% YoY",112487,8.0,53205,56883
+2025-03-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 113,524 TEU in Mar 2025, +5.9% YoY",113524,5.9,59978,64613
+2025-04-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 103,265 TEU in Apr 2025, -3.4% YoY",103265,-3.4,46527,63857
+2025-05-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 108,428 TEU in May 2025, +18.9% YoY",108428,18.9,53796,55208
+2025-06-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 97,054 TEU in Jun 2025, -8.3% YoY",97054,-8.3,56849,52054
+2025-07-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 105,870 TEU in Jul 2025, -7.5% YoY",105870,-7.5,49390,56422
+2025-08-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 110,697 TEU in Aug 2025, +11.7% YoY",110697,11.7,52564,63676
+2025-09-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 102,366 TEU in Sep 2025, -8.0% YoY",102366,-8.0,48513,60772
+2025-10-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 101,324 TEU in Oct 2025, -2.2% YoY",101324,-2.2,53884,50764
+2025-11-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 95,214 TEU in Nov 2025, -9.0% YoY",95214,-9.0,51124,50611
+2025-12-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 96,686 TEU in Dec 2025, -0.9% YoY",96686,-0.9,51303,43213
+2026-01-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 90,755 TEU in Jan 2026, -8.1% YoY",90755,-8.1,49153,48858
+2026-02-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 87,817 TEU in Feb 2026, -21.9% YoY",87817,-21.9,51015,36376
+2026-03-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 109,400 TEU in Mar 2026, -3.6% YoY",109400,-3.6,58706,48422
+2026-04-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 89,914 TEU in Apr 2026, -12.9% YoY",89914,-12.9,50547,40643
+2026-05-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 103,166 TEU in May 2026, -4.9% YoY",103166,-4.9,51049,58911
+2026-06-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 96,849 TEU in Jun 2026, -0.2% YoY",96849,-0.2,53205,48322
+2026-07-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 98,807 TEU in Jul 2026, -6.7% YoY",98807,-6.7,51040,49892
+2026-08-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 100,502 TEU in Aug 2026, -9.2% YoY",100502,-9.2,51125,49417
+2026-09-01,Port of Charleston,SC,32.7800,-79.9256,East Coast,"Port of Charleston loaded imports 97,384 TEU in Sep 2026, -4.9% YoY",97384,-4.9,49559,53050
+2019-01-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 95,318 TEU in Jan 2019",95318,,87961,20698
+2019-02-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 86,953 TEU in Feb 2019",86953,,86460,15322
+2019-03-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 109,604 TEU in Mar 2019",109604,,118295,17489
+2019-04-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 100,627 TEU in Apr 2019",100627,,106654,18230
+2019-05-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 107,126 TEU in May 2019",107126,,116693,17953
+2019-06-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 105,159 TEU in Jun 2019",105159,,106429,19897
+2019-07-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 111,062 TEU in Jul 2019",111062,,104470,24035
+2019-08-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 110,318 TEU in Aug 2019",110318,,109388,22418
+2019-09-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 106,270 TEU in Sep 2019",106270,,102309,20777
+2019-10-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 110,585 TEU in Oct 2019",110585,,109362,20904
+2019-11-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 101,494 TEU in Nov 2019",101494,,107927,14129
+2019-12-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 100,574 TEU in Dec 2019",100574,,109721,15322
+2020-01-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 105,047 TEU in Jan 2020, +10.2% YoY",105047,10.2,118782,14692
+2020-02-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 89,923 TEU in Feb 2020, +3.4% YoY",89923,3.4,110854,10137
+2020-03-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 88,302 TEU in Mar 2020, -19.4% YoY",88302,-19.4,114972,8118
+2020-04-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 100,034 TEU in Apr 2020, -0.6% YoY",100034,-0.6,91808,11276
+2020-05-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 99,509 TEU in May 2020, -7.1% YoY",99509,-7.1,100538,13244
+2020-06-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 86,903 TEU in Jun 2020, -17.4% YoY",86903,-17.4,97635,9392
+2020-07-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 102,339 TEU in Jul 2020, -7.9% YoY",102339,-7.9,98509,12212
+2020-08-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 116,714 TEU in Aug 2020, +5.8% YoY",116714,5.8,98552,21394
+2020-09-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 121,508 TEU in Sep 2020, +14.3% YoY",121508,14.3,92415,29781
+2020-10-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 135,175 TEU in Oct 2020, +22.2% YoY",135175,22.2,97185,50979
+2020-11-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 122,475 TEU in Nov 2020, +20.7% YoY",122475,20.7,102755,29682
+2020-12-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 126,771 TEU in Dec 2020, +26.0% YoY",126771,26.0,100227,26311
+2021-01-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 121,578 TEU in Jan 2021, +15.7% YoY",121578,15.7,99694,23503
+2021-02-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 92,434 TEU in Feb 2021, +2.8% YoY",92434,2.8,79840,17227
+2021-03-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 134,259 TEU in Mar 2021, +52.0% YoY",134259,52.0,106745,37869
+2021-04-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 128,834 TEU in Apr 2021, +28.8% YoY",128834,28.8,91766,40809
+2021-05-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 132,853 TEU in May 2021, +33.5% YoY",132853,33.5,95439,56337
+2021-06-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 139,448 TEU in Jun 2021, +60.5% YoY",139448,60.5,84614,51202
+2021-07-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 137,197 TEU in Jul 2021, +34.1% YoY",137197,34.1,75457,75964
+2021-08-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 159,791 TEU in Aug 2021, +36.9% YoY",159791,36.9,85660,65983
+2021-09-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 135,387 TEU in Sep 2021, +11.4% YoY",135387,11.4,69765,66234
+2021-10-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 151,395 TEU in Oct 2021, +12.0% YoY",151395,12.0,94933,69633
+2021-11-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 152,508 TEU in Nov 2021, +24.5% YoY",152508,24.5,94409,58655
+2021-12-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 148,301 TEU in Dec 2021, +17.0% YoY",148301,17.0,90660,60792
+2022-01-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 158,569 TEU in Jan 2022, +30.4% YoY",158569,30.4,86940,73181
+2022-02-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 125,965 TEU in Feb 2022, +36.3% YoY",125965,36.3,82079,56230
+2022-03-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 152,553 TEU in Mar 2022, +13.6% YoY",152553,13.6,108541,42740
+2022-04-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 162,965 TEU in Apr 2022, +26.5% YoY",162965,26.5,114860,43155
+2022-05-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 158,798 TEU in May 2022, +19.5% YoY",158798,19.5,106358,56741
+2022-06-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 139,488 TEU in Jun 2022, +0.0% YoY",139488,0.0,84614,56337
+2022-07-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 159,881 TEU in Jul 2022, +16.5% YoY",159881,16.5,102644,57663
+2022-08-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 180,132 TEU in Aug 2022, +12.7% YoY",180132,12.7,116841,78094
+2022-09-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 177,979 TEU in Sep 2022, +31.5% YoY",177979,31.5,102744,62837
+2022-10-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 181,292 TEU in Oct 2022, +19.7% YoY",181292,19.7,118781,63823
+2022-11-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 164,619 TEU in Nov 2022, +7.9% YoY",164619,7.9,118187,59436
+2022-12-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 136,055 TEU in Dec 2022, -8.3% YoY",136055,-8.3,107576,41777
+2023-01-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 149,400 TEU in Jan 2023, -5.8% YoY",149400,-5.8,113875,35067
+2023-02-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 141,946 TEU in Feb 2023, +12.7% YoY",141946,12.7,116265,37400
+2023-03-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 133,912 TEU in Mar 2023, -12.2% YoY",133912,-12.2,119824,36905
+2023-04-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 140,720 TEU in Apr 2023, -13.7% YoY",140720,-13.7,110318,42433
+2023-05-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 139,745 TEU in May 2023, -12.0% YoY",139745,-12.0,109220,39430
+2023-06-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 146,636 TEU in Jun 2023, +5.1% YoY",146636,5.1,103726,46961
+2023-07-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 166,151 TEU in Jul 2023, +3.9% YoY",166151,3.9,117652,49482
+2023-08-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 149,660 TEU in Aug 2023, -16.9% YoY",149660,-16.9,110008,40398
+2023-09-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 156,161 TEU in Sep 2023, -12.3% YoY",156161,-12.3,124739,28480
+2023-10-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 174,929 TEU in Oct 2023, -3.5% YoY",174929,-3.5,126011,52947
+2023-11-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 137,631 TEU in Nov 2023, -16.4% YoY",137631,-16.4,116396,35239
+2023-12-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 150,648 TEU in Dec 2023, +10.7% YoY",150648,10.7,119970,39588
+2024-01-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 154,493 TEU in Jan 2024, +3.4% YoY",154493,3.4,124137,38543
+2024-02-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 166,849 TEU in Feb 2024, +17.5% YoY",166849,17.5,145766,45198
+2024-03-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 164,634 TEU in Mar 2024, +22.9% YoY",164634,22.9,134221,47867
+2024-04-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 146,910 TEU in Apr 2024, +4.4% YoY",146910,4.4,119302,44109
+2024-05-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 164,572 TEU in May 2024, +17.8% YoY",164572,17.8,131690,52147
+2024-06-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 153,778 TEU in Jun 2024, +4.9% YoY",153778,4.9,114728,59447
+2024-07-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 157,565 TEU in Jul 2024, -5.2% YoY",157565,-5.2,112607,42378
+2024-08-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 163,211 TEU in Aug 2024, +9.1% YoY",163211,9.1,131241,57029
+2024-09-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 162,338 TEU in Sep 2024, +4.0% YoY",162338,4.0,114299,40983
+2024-10-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 152,879 TEU in Oct 2024, -12.6% YoY",152879,-12.6,99013,49971
+2024-11-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 163,403 TEU in Nov 2024, +18.7% YoY",163403,18.7,135299,56184
+2024-12-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 149,396 TEU in Dec 2024, -0.8% YoY",149396,-0.8,135446,36494
+2025-01-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 170,125 TEU in Jan 2025, +10.1% YoY",170125,10.1,122931,47165
+2025-02-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 142,661 TEU in Feb 2025, -14.5% YoY",142661,-14.5,122740,37955
+2025-03-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 167,859 TEU in Mar 2025, +2.0% YoY",167859,2.0,152857,44346
+2025-04-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 177,733 TEU in Apr 2025, +21.0% YoY",177733,21.0,138810,52446
+2025-05-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 166,005 TEU in May 2025, +0.9% YoY",166005,0.9,132900,64377
+2025-06-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 139,453 TEU in Jun 2025, -9.3% YoY",139453,-9.3,133040,36625
+2025-07-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 187,367 TEU in Jul 2025, +18.9% YoY",187367,18.9,133137,48759
+2025-08-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 169,631 TEU in Aug 2025, +3.9% YoY",169631,3.9,138351,44450
+2025-09-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 150,526 TEU in Sep 2025, -7.3% YoY",150526,-7.3,129067,42782
+2025-10-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 164,448 TEU in Oct 2025, +7.6% YoY",164448,7.6,140469,39284
+2025-11-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 143,426 TEU in Nov 2025, -12.2% YoY",143426,-12.2,132576,29472
+2025-12-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 148,369 TEU in Dec 2025, -0.7% YoY",148369,-0.7,131746,34778
+2026-01-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 177,856 TEU in Jan 2026, +4.5% YoY",177856,4.5,129296,43143
+2026-02-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 143,225 TEU in Feb 2026, +0.4% YoY",143225,0.4,129568,39807
+2026-03-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 180,415 TEU in Mar 2026, +7.5% YoY",180415,7.5,143819,50288
+2026-04-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 162,798 TEU in Apr 2026, -8.4% YoY",162798,-8.4,132339,43163
+2026-05-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 188,276 TEU in May 2026, +13.4% YoY",188276,13.4,134934,55261
+2026-06-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 177,097 TEU in Jun 2026, +27.0% YoY",177097,27.0,131011,64058
+2026-07-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 181,808 TEU in Jul 2026, -3.0% YoY",181808,-3.0,124814,53282
+2026-08-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 176,016 TEU in Aug 2026, +3.8% YoY",176016,3.8,136070,48535
+2026-09-01,Port Houston,TX,29.6734,-95.0161,Gulf Coast,"Port Houston loaded imports 174,189 TEU in Sep 2026, +15.7% YoY",174189,15.7,132009,55963

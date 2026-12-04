@@ -41,7 +41,7 @@ export function AccountMenu({ user, compact = false }: { user: SessionUser; comp
           <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-60 rounded-xl border border-line bg-ink-2 p-1.5 text-sm shadow-2xl">
             <div className="truncate px-2.5 py-2 text-xs text-dim">{user.email}</div>
             <Link href="/studio" onClick={() => setOpen(false)} className="block rounded-lg px-2.5 py-2 text-fog hover:bg-ink-3" role="menuitem">
-              Studio
+              New story
             </Link>
             <button onClick={signOut} disabled={busy} className="block w-full rounded-lg px-2.5 py-2 text-left text-fog hover:bg-ink-3" role="menuitem">
               {busy ? "Signing out" : "Sign out"}

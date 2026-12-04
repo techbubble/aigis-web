@@ -99,19 +99,16 @@ export function About({ user }: { user: SessionUser }) {
         <div className="absolute inset-0 grid-bg" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 hero-fade-b" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-28 md:pl-36 lg:pl-40">
-          <div className="chapter-in mx-auto max-w-4xl text-center">
+          <div className="chapter-in mx-auto max-w-6xl text-center">
             <h1 className="text-balance text-5xl font-semibold leading-[1.02] tracking-tight md:text-7xl">
               Maps that <span className="font-serif-display font-normal italic text-glow">think.</span>
             </h1>
-            <p className="mx-auto mt-7 max-w-3xl text-xl leading-relaxed text-mist md:text-2xl">
+            <p className="mx-auto mt-7 max-w-none text-xl leading-relaxed text-mist md:text-2xl">
               Geographic intelligence from the documents you already have. Drop in research, reports and spreadsheets; AIGIS puts every located, dated fact on a timeline map, analyzes whatever window you select, pulls in the outside context you approve, and tells you what it means.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Link href="/#demos" className="inline-flex h-14 w-56 items-center justify-center rounded-full border-2 border-glow bg-glow text-lg font-semibold text-ink shadow-[0_0_48px_rgba(56,189,248,0.45)] transition hover:opacity-90">
-                View Demo
-              </Link>
-              <Link href="/studio" className="inline-flex h-14 w-56 items-center justify-center rounded-full border-2 border-fog/70 text-lg font-semibold text-fog transition hover:border-fog hover:bg-fog/10">
-                New story
+              <Link href="/#gallery" className="inline-flex h-14 w-56 items-center justify-center rounded-full border-2 border-glow bg-glow text-lg font-semibold text-ink shadow-[0_8px_24px_-10px_rgba(23,105,255,0.45)] transition hover:opacity-90">
+                View Gallery
               </Link>
             </div>
           </div>
@@ -202,8 +199,8 @@ export function About({ user }: { user: SessionUser }) {
           <li>Deterministic where it counts: the window statistics and the pattern engine are computed, not generated. MapLibre, OpenFreeMap tiles, Photon and Nominatim geocoding, Vercel Blob.</li>
         </ul>
         <div className="flex flex-wrap gap-3 pt-2">
-          <Link href="/#demos" className="rounded-full bg-glow px-6 py-2.5 text-sm font-semibold text-ink hover:opacity-90">
-            View Demo
+          <Link href="/#gallery" className="rounded-full bg-glow px-6 py-2.5 text-sm font-semibold text-ink hover:opacity-90">
+            View Gallery
           </Link>
           <Link href="/studio" className="rounded-full border border-fog/60 px-6 py-2.5 text-sm font-semibold text-fog hover:bg-fog/10">
             Make a story

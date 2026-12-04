@@ -1,6 +1,8 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { Dataset } from "./types";
+import { DEFAULT_MARKER } from "./types";
+import { LOOKS } from "./gallery/looks";
 
 // Blob in production (BLOB_READ_WRITE_TOKEN or BLOB_STORE_ID set), local filesystem otherwise.
 // A token (classic store) anywhere, or an OIDC store id when running on Vercel, means Blob is
@@ -32,7 +34,9 @@ async function loadBundledSample(id: string): Promise<Dataset | null> {
   if (!id.startsWith("sample-")) return null;
   try {
     const raw = await fs.readFile(path.join(process.cwd(), "public", "samples", id.slice(7), "dataset.json"), "utf8");
-    return JSON.parse(raw) as Dataset;
+    const ds = JSON.parse(raw) as Dataset;
+    const look = LOOKS[id.slice(7)];
+    return look ? { ...ds, theme: look.theme, marker: { ...DEFAULT_MARKER, ...ds.marker, ...look.marker } } : ds;
   } catch {
     return null;
   }

@@ -24,7 +24,7 @@ export function SolutionFigure() {
           <stop offset="1" stopColor="var(--glow-2)" />
         </linearGradient>
         <pattern id="sgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,0.08)" />
+          <path d="M20 0H0V20" fill="none" stroke="rgba(15,23,42,0.06)" />
         </pattern>
       </defs>
 
@@ -65,7 +65,7 @@ export function SolutionFigure() {
             <rect x="6" y="5" width="28" height="6" rx="3" fill="var(--glow)" />
             <rect x="38" y="5" width="22" height="6" rx="3" fill="var(--glow-2)" />
             <rect x="64" y="5" width="18" height="6" rx="3" fill="#facc15" />
-            <rect x="86" y="5" width="12" height="6" rx="3" fill="rgba(255,255,255,0.35)" />
+            <rect x="86" y="5" width="12" height="6" rx="3" fill="rgba(15,23,42,0.2)" />
           </g>
         ))}
         <text x="0" y="82" fontSize="8" fontFamily="var(--font-geist-mono)" fill="var(--dim)">
@@ -77,7 +77,7 @@ export function SolutionFigure() {
       <g transform="translate(320 28)">
         <rect width="230" height="190" rx="12" fill="var(--ink-2)" stroke="var(--line)" />
         <rect x="1" y="1" width="228" height="188" rx="12" fill="url(#sgrid)" />
-        <path d="M18 120 C 50 80, 70 150, 110 100 S 170 60, 212 90 L 212 176 L 18 176 Z" fill="rgba(255,255,255,0.05)" />
+        <path d="M18 120 C 50 80, 70 150, 110 100 S 170 60, 212 90 L 212 176 L 18 176 Z" fill="rgba(15,23,42,0.04)" />
         <path d="M18 120 C 50 80, 70 150, 110 100 S 170 60, 212 90" fill="none" stroke="var(--line)" strokeWidth="1.5" />
         {EVENTS.map((e, i) => (
           <g key={i} transform={`translate(${e.x} ${e.y})`} className="sf-marker" style={{ animationDelay: `${2 + i * 0.35}s` }}>

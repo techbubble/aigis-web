@@ -1,0 +1,586 @@
+date,place,lat,lng,category,headline,battery_jobs,battery_jobs_change_yoy,battery_establishments
+2019-03-31,United States,37.4157,-92.3465,National,"United States battery plants: 41,405 jobs",41405,,352
+2019-06-30,United States,37.4157,-92.3465,National,"United States battery plants: 40,539 jobs",40539,,347
+2019-09-30,United States,37.4157,-92.3465,National,"United States battery plants: 40,169 jobs",40169,,355
+2019-12-31,United States,37.4157,-92.3465,National,"United States battery plants: 40,484 jobs",40484,,360
+2020-03-31,United States,37.4157,-92.3465,National,"United States battery plants: 40,258 jobs (-1,147 vs a year earlier)",40258,-1147,368
+2020-06-30,United States,37.4157,-92.3465,National,"United States battery plants: 38,856 jobs (-1,683 vs a year earlier)",38856,-1683,381
+2020-09-30,United States,37.4157,-92.3465,National,"United States battery plants: 39,057 jobs (-1,112 vs a year earlier)",39057,-1112,412
+2020-12-31,United States,37.4157,-92.3465,National,"United States battery plants: 40,440 jobs (-44 vs a year earlier)",40440,-44,419
+2021-03-31,United States,37.4157,-92.3465,National,"United States battery plants: 41,492 jobs (+1,234 vs a year earlier)",41492,1234,435
+2021-06-30,United States,37.4157,-92.3465,National,"United States battery plants: 41,906 jobs (+3,050 vs a year earlier)",41906,3050,471
+2021-09-30,United States,37.4157,-92.3465,National,"United States battery plants: 42,119 jobs (+3,062 vs a year earlier)",42119,3062,488
+2021-12-31,United States,37.4157,-92.3465,National,"United States battery plants: 43,135 jobs (+2,695 vs a year earlier)",43135,2695,504
+2022-03-31,United States,37.4157,-92.3465,National,"United States battery plants: 43,881 jobs (+2,389 vs a year earlier)",43881,2389,549
+2022-06-30,United States,37.4157,-92.3465,National,"United States battery plants: 45,033 jobs (+3,127 vs a year earlier)",45033,3127,581
+2022-09-30,United States,37.4157,-92.3465,National,"United States battery plants: 47,502 jobs (+5,383 vs a year earlier)",47502,5383,605
+2022-12-31,United States,37.4157,-92.3465,National,"United States battery plants: 47,692 jobs (+4,557 vs a year earlier)",47692,4557,622
+2023-03-31,United States,37.4157,-92.3465,National,"United States battery plants: 51,512 jobs (+7,631 vs a year earlier)",51512,7631,680
+2023-06-30,United States,37.4157,-92.3465,National,"United States battery plants: 51,578 jobs (+6,545 vs a year earlier)",51578,6545,710
+2023-09-30,United States,37.4157,-92.3465,National,"United States battery plants: 52,892 jobs (+5,390 vs a year earlier)",52892,5390,735
+2023-12-31,United States,37.4157,-92.3465,National,"United States battery plants: 52,858 jobs (+5,166 vs a year earlier)",52858,5166,775
+2024-03-31,United States,37.4157,-92.3465,National,"United States battery plants: 55,041 jobs (+3,529 vs a year earlier)",55041,3529,848
+2024-06-30,United States,37.4157,-92.3465,National,"United States battery plants: 54,769 jobs (+3,191 vs a year earlier)",54769,3191,883
+2024-09-30,United States,37.4157,-92.3465,National,"United States battery plants: 56,042 jobs (+3,150 vs a year earlier)",56042,3150,912
+2024-12-31,United States,37.4157,-92.3465,National,"United States battery plants: 58,227 jobs (+5,369 vs a year earlier)",58227,5369,948
+2025-03-31,United States,37.4157,-92.3465,National,"United States battery plants: 60,543 jobs (+5,502 vs a year earlier)",60543,5502,963
+2025-06-30,United States,37.4157,-92.3465,National,"United States battery plants: 62,381 jobs (+7,612 vs a year earlier)",62381,7612,980
+2025-09-30,United States,37.4157,-92.3465,National,"United States battery plants: 63,291 jobs (+7,249 vs a year earlier)",63291,7249,993
+2025-12-31,United States,37.4157,-92.3465,National,"United States battery plants: 64,909 jobs (+6,682 vs a year earlier)",64909,6682,1011
+2026-03-31,United States,37.4157,-92.3465,National,"United States battery plants: 62,633 jobs (+2,090 vs a year earlier)",62633,2090,1018
+2026-06-30,United States,37.4157,-92.3465,National,"United States battery plants: 63,941 jobs (+1,560 vs a year earlier)",63941,1560,1041
+2022-03-31,Arizona,33.3714,-111.8825,West,Arizona battery plants: 251 jobs,251,,10
+2022-06-30,Arizona,33.3714,-111.8825,West,Arizona battery plants: 256 jobs,256,,10
+2022-09-30,Arizona,33.3714,-111.8825,West,Arizona battery plants: 260 jobs,260,,10
+2022-12-31,Arizona,33.3714,-111.8825,West,Arizona battery plants: 264 jobs,264,,9
+2023-03-31,Arizona,33.3714,-111.8825,West,Arizona battery plants: 287 jobs (+36 vs a year earlier),287,36,9
+2023-06-30,Arizona,33.3714,-111.8825,West,Arizona battery plants: 286 jobs (+30 vs a year earlier),286,30,9
+2023-09-30,Arizona,33.3714,-111.8825,West,Arizona battery plants: 342 jobs (+82 vs a year earlier),342,82,9
+2023-12-31,Arizona,33.3714,-111.8825,West,Arizona battery plants: 380 jobs (+116 vs a year earlier),380,116,10
+2024-03-31,Arizona,33.3714,-111.8825,West,Arizona battery plants: 357 jobs (+70 vs a year earlier),357,70,18
+2024-06-30,Arizona,33.3714,-111.8825,West,Arizona battery plants: 358 jobs (+72 vs a year earlier),358,72,18
+2024-09-30,Arizona,33.3714,-111.8825,West,Arizona battery plants: 370 jobs (+28 vs a year earlier),370,28,19
+2024-12-31,Arizona,33.3714,-111.8825,West,Arizona battery plants: 344 jobs (-36 vs a year earlier),344,-36,22
+2025-03-31,Arizona,33.3714,-111.8825,West,Arizona battery plants: 326 jobs (-31 vs a year earlier),326,-31,23
+2025-06-30,Arizona,33.3714,-111.8825,West,Arizona battery plants: 343 jobs (-15 vs a year earlier),343,-15,23
+2025-09-30,Arizona,33.3714,-111.8825,West,Arizona battery plants: 375 jobs (+5 vs a year earlier),375,5,23
+2025-12-31,Arizona,33.3714,-111.8825,West,Arizona battery plants: 426 jobs (+82 vs a year earlier),426,82,23
+2026-03-31,Arizona,33.3714,-111.8825,West,Arizona battery plants: 451 jobs (+125 vs a year earlier),451,125,24
+2026-06-30,Arizona,33.3714,-111.8825,West,Arizona battery plants: 572 jobs (+229 vs a year earlier),572,229,25
+2019-03-31,California,35.4910,-119.3479,West,"California battery plants: 2,075 jobs",2075,,62
+2019-06-30,California,35.4910,-119.3479,West,"California battery plants: 2,010 jobs",2010,,60
+2019-09-30,California,35.4910,-119.3479,West,"California battery plants: 1,914 jobs",1914,,61
+2019-12-31,California,35.4910,-119.3479,West,"California battery plants: 1,875 jobs",1875,,61
+2020-03-31,California,35.4910,-119.3479,West,"California battery plants: 1,873 jobs (-202 vs a year earlier)",1873,-202,67
+2020-06-30,California,35.4910,-119.3479,West,"California battery plants: 1,720 jobs (-290 vs a year earlier)",1720,-290,68
+2020-09-30,California,35.4910,-119.3479,West,"California battery plants: 1,823 jobs (-91 vs a year earlier)",1823,-91,71
+2020-12-31,California,35.4910,-119.3479,West,"California battery plants: 1,880 jobs (+5 vs a year earlier)",1880,5,75
+2021-03-31,California,35.4910,-119.3479,West,"California battery plants: 2,004 jobs (+131 vs a year earlier)",2004,131,77
+2021-06-30,California,35.4910,-119.3479,West,"California battery plants: 2,084 jobs (+364 vs a year earlier)",2084,364,82
+2021-09-30,California,35.4910,-119.3479,West,"California battery plants: 2,167 jobs (+344 vs a year earlier)",2167,344,85
+2021-12-31,California,35.4910,-119.3479,West,"California battery plants: 2,300 jobs (+420 vs a year earlier)",2300,420,91
+2022-03-31,California,35.4910,-119.3479,West,"California battery plants: 2,385 jobs (+381 vs a year earlier)",2385,381,91
+2022-06-30,California,35.4910,-119.3479,West,"California battery plants: 2,429 jobs (+345 vs a year earlier)",2429,345,94
+2022-09-30,California,35.4910,-119.3479,West,"California battery plants: 2,551 jobs (+384 vs a year earlier)",2551,384,95
+2022-12-31,California,35.4910,-119.3479,West,"California battery plants: 2,622 jobs (+322 vs a year earlier)",2622,322,94
+2023-03-31,California,35.4910,-119.3479,West,"California battery plants: 4,375 jobs (+1,990 vs a year earlier)",4375,1990,97
+2023-06-30,California,35.4910,-119.3479,West,"California battery plants: 4,358 jobs (+1,929 vs a year earlier)",4358,1929,99
+2023-09-30,California,35.4910,-119.3479,West,"California battery plants: 4,321 jobs (+1,770 vs a year earlier)",4321,1770,104
+2023-12-31,California,35.4910,-119.3479,West,"California battery plants: 4,281 jobs (+1,659 vs a year earlier)",4281,1659,112
+2024-03-31,California,35.4910,-119.3479,West,"California battery plants: 4,432 jobs (+57 vs a year earlier)",4432,57,119
+2024-06-30,California,35.4910,-119.3479,West,"California battery plants: 4,393 jobs (+35 vs a year earlier)",4393,35,122
+2024-09-30,California,35.4910,-119.3479,West,"California battery plants: 4,258 jobs (-63 vs a year earlier)",4258,-63,127
+2024-12-31,California,35.4910,-119.3479,West,"California battery plants: 4,227 jobs (-54 vs a year earlier)",4227,-54,128
+2025-03-31,California,35.4910,-119.3479,West,"California battery plants: 4,198 jobs (-234 vs a year earlier)",4198,-234,123
+2025-06-30,California,35.4910,-119.3479,West,"California battery plants: 4,142 jobs (-251 vs a year earlier)",4142,-251,123
+2025-09-30,California,35.4910,-119.3479,West,"California battery plants: 4,153 jobs (-105 vs a year earlier)",4153,-105,124
+2025-12-31,California,35.4910,-119.3479,West,"California battery plants: 3,992 jobs (-235 vs a year earlier)",3992,-235,125
+2026-03-31,California,35.4910,-119.3479,West,"California battery plants: 4,014 jobs (-184 vs a year earlier)",4014,-184,124
+2026-06-30,California,35.4910,-119.3479,West,"California battery plants: 4,093 jobs (-49 vs a year earlier)",4093,-49,123
+2019-03-31,Colorado,39.5347,-105.1854,West,Colorado battery plants: 59 jobs,59,,3
+2019-06-30,Colorado,39.5347,-105.1854,West,Colorado battery plants: 54 jobs,54,,3
+2020-03-31,Colorado,39.5347,-105.1854,West,Colorado battery plants: 54 jobs (-5 vs a year earlier),54,-5,3
+2022-03-31,Colorado,39.5347,-105.1854,West,Colorado battery plants: 114 jobs,114,,5
+2022-06-30,Colorado,39.5347,-105.1854,West,Colorado battery plants: 125 jobs,125,,6
+2022-09-30,Colorado,39.5347,-105.1854,West,Colorado battery plants: 122 jobs,122,,6
+2022-12-31,Colorado,39.5347,-105.1854,West,Colorado battery plants: 130 jobs,130,,6
+2023-03-31,Colorado,39.5347,-105.1854,West,Colorado battery plants: 130 jobs (+16 vs a year earlier),130,16,6
+2023-06-30,Colorado,39.5347,-105.1854,West,Colorado battery plants: 139 jobs (+14 vs a year earlier),139,14,7
+2023-09-30,Colorado,39.5347,-105.1854,West,Colorado battery plants: 140 jobs (+18 vs a year earlier),140,18,7
+2023-12-31,Colorado,39.5347,-105.1854,West,Colorado battery plants: 150 jobs (+20 vs a year earlier),150,20,7
+2024-03-31,Colorado,39.5347,-105.1854,West,Colorado battery plants: 147 jobs (+17 vs a year earlier),147,17,7
+2024-06-30,Colorado,39.5347,-105.1854,West,Colorado battery plants: 146 jobs (+7 vs a year earlier),146,7,7
+2024-09-30,Colorado,39.5347,-105.1854,West,Colorado battery plants: 138 jobs (-2 vs a year earlier),138,-2,6
+2024-12-31,Colorado,39.5347,-105.1854,West,Colorado battery plants: 146 jobs (-4 vs a year earlier),146,-4,6
+2025-03-31,Colorado,39.5347,-105.1854,West,Colorado battery plants: 141 jobs (-6 vs a year earlier),141,-6,6
+2025-06-30,Colorado,39.5347,-105.1854,West,Colorado battery plants: 147 jobs (+1 vs a year earlier),147,1,6
+2025-09-30,Colorado,39.5347,-105.1854,West,Colorado battery plants: 140 jobs (+2 vs a year earlier),140,2,6
+2025-12-31,Colorado,39.5347,-105.1854,West,Colorado battery plants: 144 jobs (-2 vs a year earlier),144,-2,7
+2026-03-31,Colorado,39.5347,-105.1854,West,Colorado battery plants: 139 jobs (-2 vs a year earlier),139,-2,7
+2026-06-30,Colorado,39.5347,-105.1854,West,Colorado battery plants: 137 jobs (-10 vs a year earlier),137,-10,7
+2023-03-31,District of Columbia,38.9102,-77.0140,South,District of Columbia battery plants: 0 jobs,0,,0
+2023-06-30,District of Columbia,38.9102,-77.0140,South,District of Columbia battery plants: 0 jobs,0,,0
+2023-09-30,District of Columbia,38.9102,-77.0140,South,District of Columbia battery plants: 0 jobs,0,,0
+2019-03-31,Florida,27.8393,-81.6360,South,Florida battery plants: 711 jobs,711,,26
+2019-06-30,Florida,27.8393,-81.6360,South,Florida battery plants: 656 jobs,656,,25
+2019-09-30,Florida,27.8393,-81.6360,South,Florida battery plants: 661 jobs,661,,26
+2019-12-31,Florida,27.8393,-81.6360,South,Florida battery plants: 614 jobs,614,,26
+2020-03-31,Florida,27.8393,-81.6360,South,Florida battery plants: 622 jobs (-89 vs a year earlier),622,-89,24
+2020-06-30,Florida,27.8393,-81.6360,South,Florida battery plants: 603 jobs (-53 vs a year earlier),603,-53,28
+2020-09-30,Florida,27.8393,-81.6360,South,Florida battery plants: 599 jobs (-62 vs a year earlier),599,-62,30
+2020-12-31,Florida,27.8393,-81.6360,South,Florida battery plants: 622 jobs (+8 vs a year earlier),622,8,30
+2021-03-31,Florida,27.8393,-81.6360,South,Florida battery plants: 660 jobs (+38 vs a year earlier),660,38,32
+2021-06-30,Florida,27.8393,-81.6360,South,Florida battery plants: 642 jobs (+39 vs a year earlier),642,39,37
+2021-09-30,Florida,27.8393,-81.6360,South,Florida battery plants: 643 jobs (+44 vs a year earlier),643,44,39
+2021-12-31,Florida,27.8393,-81.6360,South,Florida battery plants: 655 jobs (+33 vs a year earlier),655,33,37
+2022-03-31,Florida,27.8393,-81.6360,South,Florida battery plants: 716 jobs (+56 vs a year earlier),716,56,38
+2022-06-30,Florida,27.8393,-81.6360,South,Florida battery plants: 702 jobs (+60 vs a year earlier),702,60,45
+2022-09-30,Florida,27.8393,-81.6360,South,Florida battery plants: 724 jobs (+81 vs a year earlier),724,81,48
+2022-12-31,Florida,27.8393,-81.6360,South,Florida battery plants: 781 jobs (+126 vs a year earlier),781,126,50
+2023-03-31,Florida,27.8393,-81.6360,South,Florida battery plants: 760 jobs (+44 vs a year earlier),760,44,46
+2023-06-30,Florida,27.8393,-81.6360,South,Florida battery plants: 840 jobs (+138 vs a year earlier),840,138,47
+2023-09-30,Florida,27.8393,-81.6360,South,Florida battery plants: 855 jobs (+131 vs a year earlier),855,131,47
+2023-12-31,Florida,27.8393,-81.6360,South,Florida battery plants: 864 jobs (+83 vs a year earlier),864,83,55
+2024-03-31,Florida,27.8393,-81.6360,South,Florida battery plants: 915 jobs (+155 vs a year earlier),915,155,61
+2024-06-30,Florida,27.8393,-81.6360,South,Florida battery plants: 920 jobs (+80 vs a year earlier),920,80,62
+2024-09-30,Florida,27.8393,-81.6360,South,Florida battery plants: 934 jobs (+79 vs a year earlier),934,79,59
+2024-12-31,Florida,27.8393,-81.6360,South,Florida battery plants: 953 jobs (+89 vs a year earlier),953,89,61
+2025-03-31,Florida,27.8393,-81.6360,South,"Florida battery plants: 1,011 jobs (+96 vs a year earlier)",1011,96,63
+2025-06-30,Florida,27.8393,-81.6360,South,Florida battery plants: 958 jobs (+38 vs a year earlier),958,38,64
+2025-09-30,Florida,27.8393,-81.6360,South,Florida battery plants: 899 jobs (-35 vs a year earlier),899,-35,64
+2025-12-31,Florida,27.8393,-81.6360,South,Florida battery plants: 899 jobs (-54 vs a year earlier),899,-54,64
+2026-03-31,Florida,27.8393,-81.6360,South,Florida battery plants: 888 jobs (-123 vs a year earlier),888,-123,67
+2026-06-30,Florida,27.8393,-81.6360,South,Florida battery plants: 864 jobs (-94 vs a year earlier),864,-94,70
+2019-03-31,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 2,236 jobs",2236,,24
+2022-03-31,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 3,390 jobs",3390,,29
+2022-06-30,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 3,410 jobs",3410,,28
+2022-09-30,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 4,777 jobs",4777,,31
+2022-12-31,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 4,840 jobs",4840,,32
+2023-03-31,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 5,683 jobs (+2,293 vs a year earlier)",5683,2293,34
+2023-06-30,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 5,726 jobs (+2,316 vs a year earlier)",5726,2316,39
+2023-09-30,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 6,015 jobs (+1,238 vs a year earlier)",6015,1238,40
+2023-12-31,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 3,979 jobs (-861 vs a year earlier)",3979,-861,41
+2024-03-31,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 4,662 jobs (-1,021 vs a year earlier)",4662,-1021,48
+2024-06-30,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 3,425 jobs (-2,301 vs a year earlier)",3425,-2301,52
+2024-09-30,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 3,879 jobs (-2,136 vs a year earlier)",3879,-2136,53
+2024-12-31,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 4,500 jobs (+521 vs a year earlier)",4500,521,55
+2025-03-31,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 5,285 jobs (+623 vs a year earlier)",5285,623,57
+2025-06-30,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 5,409 jobs (+1,984 vs a year earlier)",5409,1984,55
+2025-09-30,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 5,532 jobs (+1,653 vs a year earlier)",5532,1653,54
+2025-12-31,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 5,690 jobs (+1,190 vs a year earlier)",5690,1190,55
+2026-03-31,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 5,522 jobs (+237 vs a year earlier)",5522,237,55
+2026-06-30,Georgia,33.4107,-83.8912,South,"Georgia battery plants: 4,582 jobs (-827 vs a year earlier)",4582,-827,55
+2022-03-31,Idaho,44.2205,-115.2246,West,Idaho battery plants: 15 jobs,15,,3
+2022-06-30,Idaho,44.2205,-115.2246,West,Idaho battery plants: 15 jobs,15,,3
+2022-09-30,Idaho,44.2205,-115.2246,West,Idaho battery plants: 18 jobs,18,,4
+2022-12-31,Idaho,44.2205,-115.2246,West,Idaho battery plants: 16 jobs,16,,5
+2023-03-31,Idaho,44.2205,-115.2246,West,Idaho battery plants: 27 jobs (+12 vs a year earlier),27,12,6
+2023-06-30,Idaho,44.2205,-115.2246,West,Idaho battery plants: 33 jobs (+18 vs a year earlier),33,18,6
+2023-09-30,Idaho,44.2205,-115.2246,West,Idaho battery plants: 35 jobs (+17 vs a year earlier),35,17,7
+2023-12-31,Idaho,44.2205,-115.2246,West,Idaho battery plants: 35 jobs (+19 vs a year earlier),35,19,7
+2024-03-31,Idaho,44.2205,-115.2246,West,Idaho battery plants: 44 jobs (+17 vs a year earlier),44,17,10
+2024-06-30,Idaho,44.2205,-115.2246,West,Idaho battery plants: 47 jobs (+14 vs a year earlier),47,14,11
+2024-09-30,Idaho,44.2205,-115.2246,West,Idaho battery plants: 46 jobs (+11 vs a year earlier),46,11,11
+2024-12-31,Idaho,44.2205,-115.2246,West,Idaho battery plants: 43 jobs (+8 vs a year earlier),43,8,11
+2025-03-31,Idaho,44.2205,-115.2246,West,Idaho battery plants: 42 jobs (-2 vs a year earlier),42,-2,11
+2025-06-30,Idaho,44.2205,-115.2246,West,Idaho battery plants: 48 jobs (+1 vs a year earlier),48,1,11
+2025-09-30,Idaho,44.2205,-115.2246,West,Idaho battery plants: 54 jobs (+8 vs a year earlier),54,8,12
+2025-12-31,Idaho,44.2205,-115.2246,West,Idaho battery plants: 60 jobs (+17 vs a year earlier),60,17,13
+2026-03-31,Idaho,44.2205,-115.2246,West,Idaho battery plants: 78 jobs (+36 vs a year earlier),78,36,12
+2026-06-30,Idaho,44.2205,-115.2246,West,Idaho battery plants: 109 jobs (+61 vs a year earlier),109,61,12
+2019-03-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 572 jobs,572,,36
+2019-06-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 583 jobs,583,,33
+2019-09-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 556 jobs,556,,35
+2019-12-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 558 jobs,558,,34
+2020-03-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 620 jobs (+48 vs a year earlier),620,48,35
+2020-06-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 615 jobs (+32 vs a year earlier),615,32,35
+2020-09-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 611 jobs (+55 vs a year earlier),611,55,32
+2020-12-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 633 jobs (+75 vs a year earlier),633,75,32
+2021-03-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 617 jobs (-3 vs a year earlier),617,-3,31
+2021-06-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 620 jobs (+5 vs a year earlier),620,5,33
+2021-09-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 602 jobs (-9 vs a year earlier),602,-9,31
+2021-12-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 605 jobs (-28 vs a year earlier),605,-28,33
+2022-03-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 607 jobs (-10 vs a year earlier),607,-10,37
+2022-06-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 611 jobs (-9 vs a year earlier),611,-9,38
+2022-09-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 604 jobs (+2 vs a year earlier),604,2,38
+2022-12-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 644 jobs (+39 vs a year earlier),644,39,40
+2023-03-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 680 jobs (+73 vs a year earlier),680,73,39
+2023-06-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 678 jobs (+67 vs a year earlier),678,67,41
+2023-09-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 665 jobs (+61 vs a year earlier),665,61,41
+2023-12-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 694 jobs (+50 vs a year earlier),694,50,45
+2024-03-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 710 jobs (+30 vs a year earlier),710,30,49
+2024-06-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 731 jobs (+53 vs a year earlier),731,53,53
+2024-09-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 756 jobs (+91 vs a year earlier),756,91,54
+2024-12-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 792 jobs (+98 vs a year earlier),792,98,54
+2025-03-31,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 833 jobs (+123 vs a year earlier),833,123,52
+2025-06-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 899 jobs (+168 vs a year earlier),899,168,55
+2025-09-30,Illinois,41.3121,-88.3730,Midwest,Illinois battery plants: 990 jobs (+234 vs a year earlier),990,234,57
+2025-12-31,Illinois,41.3121,-88.3730,Midwest,"Illinois battery plants: 1,096 jobs (+304 vs a year earlier)",1096,304,59
+2026-03-31,Illinois,41.3121,-88.3730,Midwest,"Illinois battery plants: 1,208 jobs (+375 vs a year earlier)",1208,375,59
+2026-06-30,Illinois,41.3121,-88.3730,Midwest,"Illinois battery plants: 1,274 jobs (+375 vs a year earlier)",1274,375,63
+2020-03-31,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 560 jobs,560,,10
+2020-06-30,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 573 jobs,573,,11
+2022-03-31,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 579 jobs,579,,13
+2022-06-30,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 594 jobs,594,,14
+2022-09-30,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 629 jobs,629,,14
+2022-12-31,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 640 jobs,640,,14
+2023-03-31,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 638 jobs (+59 vs a year earlier),638,59,14
+2023-06-30,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 613 jobs (+19 vs a year earlier),613,19,16
+2023-09-30,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 579 jobs (-50 vs a year earlier),579,-50,16
+2023-12-31,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 562 jobs (-78 vs a year earlier),562,-78,16
+2024-03-31,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 807 jobs (+169 vs a year earlier),807,169,16
+2024-06-30,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 942 jobs (+329 vs a year earlier),942,329,17
+2024-09-30,Indiana,40.1442,-86.2516,Midwest,"Indiana battery plants: 1,106 jobs (+527 vs a year earlier)",1106,527,16
+2024-12-31,Indiana,40.1442,-86.2516,Midwest,"Indiana battery plants: 1,318 jobs (+756 vs a year earlier)",1318,756,17
+2025-03-31,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 999 jobs (+192 vs a year earlier),999,192,17
+2025-06-30,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 977 jobs (+35 vs a year earlier),977,35,17
+2025-09-30,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 896 jobs (-210 vs a year earlier),896,-210,19
+2025-12-31,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 898 jobs (-420 vs a year earlier),898,-420,19
+2026-03-31,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 903 jobs (-96 vs a year earlier),903,-96,18
+2026-06-30,Indiana,40.1442,-86.2516,Midwest,Indiana battery plants: 902 jobs (-75 vs a year earlier),902,-75,18
+2019-03-31,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,009 jobs",1009,,5
+2019-06-30,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,001 jobs",1001,,5
+2019-09-30,Iowa,41.9366,-93.0372,Midwest,Iowa battery plants: 981 jobs,981,,5
+2019-12-31,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,010 jobs",1010,,5
+2020-03-31,Iowa,41.9366,-93.0372,Midwest,Iowa battery plants: 994 jobs (-15 vs a year earlier),994,-15,5
+2020-06-30,Iowa,41.9366,-93.0372,Midwest,Iowa battery plants: 958 jobs (-43 vs a year earlier),958,-43,5
+2020-09-30,Iowa,41.9366,-93.0372,Midwest,Iowa battery plants: 953 jobs (-28 vs a year earlier),953,-28,6
+2020-12-31,Iowa,41.9366,-93.0372,Midwest,Iowa battery plants: 997 jobs (-13 vs a year earlier),997,-13,5
+2021-09-30,Iowa,41.9366,-93.0372,Midwest,Iowa battery plants: 945 jobs (-8 vs a year earlier),945,-8,5
+2021-12-31,Iowa,41.9366,-93.0372,Midwest,Iowa battery plants: 984 jobs (-13 vs a year earlier),984,-13,5
+2022-03-31,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,007 jobs",1007,,5
+2022-06-30,Iowa,41.9366,-93.0372,Midwest,Iowa battery plants: 999 jobs,999,,5
+2022-09-30,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,022 jobs (+77 vs a year earlier)",1022,77,5
+2022-12-31,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,056 jobs (+72 vs a year earlier)",1056,72,5
+2023-03-31,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,096 jobs (+89 vs a year earlier)",1096,89,5
+2023-06-30,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,103 jobs (+104 vs a year earlier)",1103,104,5
+2023-09-30,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,088 jobs (+66 vs a year earlier)",1088,66,5
+2023-12-31,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,118 jobs (+62 vs a year earlier)",1118,62,5
+2024-03-31,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,106 jobs (+10 vs a year earlier)",1106,10,6
+2024-06-30,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,059 jobs (-44 vs a year earlier)",1059,-44,6
+2024-09-30,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,041 jobs (-47 vs a year earlier)",1041,-47,6
+2024-12-31,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,030 jobs (-88 vs a year earlier)",1030,-88,7
+2025-03-31,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,025 jobs (-81 vs a year earlier)",1025,-81,7
+2025-06-30,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,022 jobs (-37 vs a year earlier)",1022,-37,7
+2025-09-30,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,022 jobs (-19 vs a year earlier)",1022,-19,7
+2025-12-31,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,034 jobs (+4 vs a year earlier)",1034,4,7
+2026-03-31,Iowa,41.9366,-93.0372,Midwest,"Iowa battery plants: 1,001 jobs (-24 vs a year earlier)",1001,-24,6
+2026-06-30,Iowa,41.9366,-93.0372,Midwest,Iowa battery plants: 980 jobs (-42 vs a year earlier),980,-42,5
+2022-03-31,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 1,302 jobs",1302,,8
+2022-09-30,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 1,307 jobs",1307,,10
+2023-03-31,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 1,222 jobs (-80 vs a year earlier)",1222,-80,9
+2023-06-30,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 1,147 jobs",1147,,9
+2023-09-30,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 1,169 jobs (-138 vs a year earlier)",1169,-138,11
+2023-12-31,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 1,187 jobs",1187,,11
+2024-03-31,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 1,191 jobs (-31 vs a year earlier)",1191,-31,13
+2024-06-30,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 1,130 jobs (-17 vs a year earlier)",1130,-17,13
+2024-09-30,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 1,347 jobs (+178 vs a year earlier)",1347,178,13
+2024-12-31,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 1,541 jobs (+354 vs a year earlier)",1541,354,14
+2025-03-31,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 1,712 jobs (+521 vs a year earlier)",1712,521,13
+2025-06-30,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 2,181 jobs (+1,051 vs a year earlier)",2181,1051,12
+2025-09-30,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 2,443 jobs (+1,096 vs a year earlier)",2443,1096,13
+2025-12-31,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 2,539 jobs (+998 vs a year earlier)",2539,998,13
+2026-03-31,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 2,857 jobs (+1,145 vs a year earlier)",2857,1145,13
+2026-06-30,Kansas,38.4810,-96.4093,Midwest,"Kansas battery plants: 3,205 jobs (+1,024 vs a year earlier)",3205,1024,14
+2023-06-30,Kentucky,37.8383,-85.2613,South,Kentucky battery plants: 801 jobs,801,,21
+2023-09-30,Kentucky,37.8383,-85.2613,South,"Kentucky battery plants: 1,051 jobs",1051,,22
+2024-03-31,Kentucky,37.8383,-85.2613,South,"Kentucky battery plants: 1,336 jobs",1336,,24
+2024-06-30,Kentucky,37.8383,-85.2613,South,"Kentucky battery plants: 1,523 jobs (+722 vs a year earlier)",1523,722,24
+2024-09-30,Kentucky,37.8383,-85.2613,South,"Kentucky battery plants: 1,591 jobs (+540 vs a year earlier)",1591,540,23
+2024-12-31,Kentucky,37.8383,-85.2613,South,"Kentucky battery plants: 1,894 jobs",1894,,23
+2025-03-31,Kentucky,37.8383,-85.2613,South,"Kentucky battery plants: 2,012 jobs (+676 vs a year earlier)",2012,676,20
+2025-06-30,Kentucky,37.8383,-85.2613,South,"Kentucky battery plants: 2,123 jobs (+600 vs a year earlier)",2123,600,21
+2025-09-30,Kentucky,37.8383,-85.2613,South,"Kentucky battery plants: 2,469 jobs (+878 vs a year earlier)",2469,878,20
+2025-12-31,Kentucky,37.8383,-85.2613,South,"Kentucky battery plants: 2,328 jobs (+434 vs a year earlier)",2328,434,20
+2026-03-31,Kentucky,37.8383,-85.2613,South,"Kentucky battery plants: 1,111 jobs (-901 vs a year earlier)",1111,-901,22
+2026-06-30,Kentucky,37.8383,-85.2613,South,"Kentucky battery plants: 887 jobs (-1,236 vs a year earlier)",887,-1236,25
+2025-09-30,Louisiana,30.6962,-91.4743,South,Louisiana battery plants: 11 jobs,11,,4
+2025-12-31,Louisiana,30.6962,-91.4743,South,Louisiana battery plants: 10 jobs,10,,4
+2026-03-31,Louisiana,30.6962,-91.4743,South,Louisiana battery plants: 10 jobs,10,,4
+2026-06-30,Louisiana,30.6962,-91.4743,South,Louisiana battery plants: 10 jobs,10,,4
+2025-03-31,Maryland,39.1366,-76.8022,South,Maryland battery plants: 404 jobs,404,,15
+2022-03-31,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 298 jobs,298,,8
+2022-06-30,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 278 jobs,278,,8
+2022-09-30,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 332 jobs,332,,8
+2022-12-31,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 333 jobs,333,,9
+2023-03-31,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 387 jobs (+89 vs a year earlier),387,89,11
+2023-06-30,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 357 jobs (+79 vs a year earlier),357,79,11
+2023-09-30,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 346 jobs (+14 vs a year earlier),346,14,12
+2023-12-31,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 383 jobs (+50 vs a year earlier),383,50,14
+2024-03-31,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 389 jobs (+2 vs a year earlier),389,2,14
+2024-06-30,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 375 jobs (+18 vs a year earlier),375,18,15
+2024-09-30,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 366 jobs (+20 vs a year earlier),366,20,14
+2024-12-31,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 367 jobs (-16 vs a year earlier),367,-16,17
+2025-03-31,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 364 jobs (-25 vs a year earlier),364,-25,22
+2025-06-30,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 295 jobs (-80 vs a year earlier),295,-80,23
+2025-09-30,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 290 jobs (-76 vs a year earlier),290,-76,23
+2025-12-31,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 308 jobs (-59 vs a year earlier),308,-59,25
+2026-03-31,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 294 jobs (-70 vs a year earlier),294,-70,25
+2026-06-30,Massachusetts,42.2737,-71.3504,Northeast,Massachusetts battery plants: 311 jobs (+16 vs a year earlier),311,16,24
+2021-06-30,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 2,100 jobs",2100,,36
+2022-03-31,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 2,280 jobs",2280,,44
+2022-06-30,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 2,479 jobs (+379 vs a year earlier)",2479,379,45
+2022-09-30,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 2,711 jobs",2711,,49
+2022-12-31,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 2,728 jobs",2728,,51
+2023-03-31,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 3,078 jobs (+798 vs a year earlier)",3078,798,57
+2023-06-30,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 3,057 jobs (+578 vs a year earlier)",3057,578,58
+2023-09-30,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 3,029 jobs (+318 vs a year earlier)",3029,318,62
+2023-12-31,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 2,969 jobs (+241 vs a year earlier)",2969,241,64
+2024-03-31,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 2,584 jobs (-494 vs a year earlier)",2584,-494,70
+2024-06-30,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 2,567 jobs (-490 vs a year earlier)",2567,-490,71
+2024-09-30,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 2,456 jobs (-573 vs a year earlier)",2456,-573,77
+2024-12-31,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 2,329 jobs (-640 vs a year earlier)",2329,-640,79
+2025-03-31,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 2,919 jobs (+335 vs a year earlier)",2919,335,82
+2025-06-30,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 3,237 jobs (+670 vs a year earlier)",3237,670,87
+2025-09-30,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 3,698 jobs (+1,242 vs a year earlier)",3698,1242,86
+2025-12-31,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 3,922 jobs (+1,593 vs a year earlier)",3922,1593,86
+2026-03-31,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 3,758 jobs (+839 vs a year earlier)",3758,839,83
+2026-06-30,Michigan,42.8647,-84.2132,Midwest,"Michigan battery plants: 3,679 jobs (+442 vs a year earlier)",3679,442,87
+2022-03-31,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 41 jobs,41,,6
+2022-09-30,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 36 jobs,36,,7
+2023-03-31,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 40 jobs (-1 vs a year earlier),40,-1,9
+2023-06-30,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 41 jobs,41,,9
+2023-09-30,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 39 jobs (+3 vs a year earlier),39,3,8
+2023-12-31,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 36 jobs,36,,8
+2024-03-31,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 28 jobs (-12 vs a year earlier),28,-12,8
+2024-06-30,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 32 jobs (-9 vs a year earlier),32,-9,8
+2024-09-30,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 31 jobs (-8 vs a year earlier),31,-8,8
+2024-12-31,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 26 jobs (-10 vs a year earlier),26,-10,8
+2025-03-31,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 31 jobs (+3 vs a year earlier),31,3,8
+2025-06-30,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 29 jobs (-3 vs a year earlier),29,-3,8
+2025-09-30,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 32 jobs (+1 vs a year earlier),32,1,8
+2025-12-31,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 33 jobs (+7 vs a year earlier),33,7,9
+2026-03-31,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 28 jobs (-3 vs a year earlier),28,-3,7
+2026-06-30,Minnesota,45.1900,-93.5588,Midwest,Minnesota battery plants: 32 jobs (+3 vs a year earlier),32,3,7
+2023-03-31,Mississippi,32.5754,-89.5663,South,Mississippi battery plants: 0 jobs,0,,0
+2019-03-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,578 jobs",2578,,15
+2019-06-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,488 jobs",2488,,15
+2019-09-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,496 jobs",2496,,15
+2019-12-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,493 jobs",2493,,15
+2020-03-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,455 jobs (-123 vs a year earlier)",2455,-123,15
+2020-06-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,512 jobs (+24 vs a year earlier)",2512,24,15
+2020-09-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,505 jobs (+9 vs a year earlier)",2505,9,15
+2020-12-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,618 jobs (+125 vs a year earlier)",2618,125,15
+2021-03-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,677 jobs (+222 vs a year earlier)",2677,222,16
+2021-06-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,668 jobs (+156 vs a year earlier)",2668,156,18
+2021-09-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,601 jobs (+96 vs a year earlier)",2601,96,19
+2021-12-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,548 jobs (-70 vs a year earlier)",2548,-70,19
+2022-03-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,633 jobs (-44 vs a year earlier)",2633,-44,23
+2022-06-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,694 jobs (+26 vs a year earlier)",2694,26,24
+2022-09-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,855 jobs (+254 vs a year earlier)",2855,254,24
+2022-12-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,905 jobs (+357 vs a year earlier)",2905,357,25
+2023-03-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,878 jobs (+245 vs a year earlier)",2878,245,30
+2023-06-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,870 jobs (+176 vs a year earlier)",2870,176,30
+2023-09-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,810 jobs (-45 vs a year earlier)",2810,-45,34
+2023-12-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,830 jobs (-75 vs a year earlier)",2830,-75,33
+2024-03-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,898 jobs (+20 vs a year earlier)",2898,20,31
+2024-06-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,844 jobs (-26 vs a year earlier)",2844,-26,30
+2024-09-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,742 jobs (-68 vs a year earlier)",2742,-68,30
+2024-12-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,687 jobs (-143 vs a year earlier)",2687,-143,33
+2025-03-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,670 jobs (-228 vs a year earlier)",2670,-228,30
+2025-06-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,675 jobs (-169 vs a year earlier)",2675,-169,31
+2025-09-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,535 jobs (-207 vs a year earlier)",2535,-207,33
+2025-12-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,587 jobs (-100 vs a year earlier)",2587,-100,35
+2026-03-31,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,566 jobs (-104 vs a year earlier)",2566,-104,36
+2026-06-30,Missouri,38.4329,-92.2349,Midwest,"Missouri battery plants: 2,530 jobs (-145 vs a year earlier)",2530,-145,37
+2022-12-31,Montana,46.7605,-111.3186,West,Montana battery plants: 12 jobs,12,,3
+2023-03-31,Montana,46.7605,-111.3186,West,Montana battery plants: 12 jobs,12,,3
+2023-06-30,Montana,46.7605,-111.3186,West,Montana battery plants: 11 jobs,11,,3
+2025-06-30,Montana,46.7605,-111.3186,West,Montana battery plants: 12 jobs,12,,6
+2025-09-30,Montana,46.7605,-111.3186,West,Montana battery plants: 11 jobs,11,,7
+2026-03-31,Montana,46.7605,-111.3186,West,Montana battery plants: 12 jobs,12,,7
+2026-06-30,Montana,46.7605,-111.3186,West,Montana battery plants: 11 jobs (-1 vs a year earlier),11,-1,7
+2021-03-31,New Hampshire,43.1491,-71.4556,Northeast,New Hampshire battery plants: 0 jobs,0,,0
+2023-09-30,New Hampshire,43.1491,-71.4556,Northeast,New Hampshire battery plants: 0 jobs,0,,0
+2023-12-31,New Hampshire,43.1491,-71.4556,Northeast,New Hampshire battery plants: 0 jobs,0,,0
+2025-03-31,New Hampshire,43.1491,-71.4556,Northeast,New Hampshire battery plants: 0 jobs,0,,0
+2025-06-30,New Hampshire,43.1491,-71.4556,Northeast,New Hampshire battery plants: 0 jobs,0,,0
+2025-09-30,New Hampshire,43.1491,-71.4556,Northeast,New Hampshire battery plants: 0 jobs,0,,0
+2019-03-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 52 jobs,52,,3
+2019-06-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 55 jobs,55,,3
+2019-09-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 50 jobs,50,,3
+2019-12-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 51 jobs,51,,3
+2020-03-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 52 jobs (+0 vs a year earlier),52,0,3
+2020-06-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 47 jobs (-8 vs a year earlier),47,-8,3
+2020-09-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 52 jobs (+2 vs a year earlier),52,2,4
+2020-12-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 53 jobs (+2 vs a year earlier),53,2,4
+2021-03-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 56 jobs (+4 vs a year earlier),56,4,6
+2021-06-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 56 jobs (+9 vs a year earlier),56,9,5
+2021-09-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 55 jobs (+3 vs a year earlier),55,3,6
+2021-12-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 47 jobs (-6 vs a year earlier),47,-6,7
+2022-03-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 37 jobs (-19 vs a year earlier),37,-19,11
+2022-06-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 39 jobs (-17 vs a year earlier),39,-17,12
+2022-09-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 44 jobs (-11 vs a year earlier),44,-11,12
+2022-12-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 44 jobs (-3 vs a year earlier),44,-3,12
+2023-03-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 45 jobs (+8 vs a year earlier),45,8,13
+2023-06-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 51 jobs (+12 vs a year earlier),51,12,15
+2023-09-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 59 jobs (+15 vs a year earlier),59,15,15
+2023-12-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 55 jobs (+11 vs a year earlier),55,11,16
+2024-03-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 53 jobs (+8 vs a year earlier),53,8,16
+2024-06-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 55 jobs (+4 vs a year earlier),55,4,16
+2024-09-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 48 jobs (-11 vs a year earlier),48,-11,16
+2024-12-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 54 jobs (-1 vs a year earlier),54,-1,17
+2025-03-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 45 jobs (-8 vs a year earlier),45,-8,12
+2025-06-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 45 jobs (-10 vs a year earlier),45,-10,13
+2025-09-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 47 jobs (-1 vs a year earlier),47,-1,12
+2025-12-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 52 jobs (-2 vs a year earlier),52,-2,14
+2026-03-31,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 53 jobs (+8 vs a year earlier),53,8,13
+2026-06-30,New Jersey,40.4382,-74.4245,Northeast,New Jersey battery plants: 54 jobs (+9 vs a year earlier),54,9,16
+2021-09-30,New York,41.4718,-74.5908,Northeast,New York battery plants: 463 jobs,463,,11
+2021-12-31,New York,41.4718,-74.5908,Northeast,New York battery plants: 473 jobs,473,,12
+2022-03-31,New York,41.4718,-74.5908,Northeast,New York battery plants: 503 jobs,503,,14
+2022-06-30,New York,41.4718,-74.5908,Northeast,New York battery plants: 527 jobs,527,,17
+2022-09-30,New York,41.4718,-74.5908,Northeast,New York battery plants: 575 jobs (+112 vs a year earlier),575,112,17
+2022-12-31,New York,41.4718,-74.5908,Northeast,New York battery plants: 615 jobs (+142 vs a year earlier),615,142,16
+2023-03-31,New York,41.4718,-74.5908,Northeast,New York battery plants: 681 jobs (+178 vs a year earlier),681,178,19
+2023-06-30,New York,41.4718,-74.5908,Northeast,New York battery plants: 754 jobs (+227 vs a year earlier),754,227,21
+2023-09-30,New York,41.4718,-74.5908,Northeast,New York battery plants: 700 jobs (+125 vs a year earlier),700,125,21
+2023-12-31,New York,41.4718,-74.5908,Northeast,New York battery plants: 687 jobs (+72 vs a year earlier),687,72,20
+2024-03-31,New York,41.4718,-74.5908,Northeast,New York battery plants: 706 jobs (+25 vs a year earlier),706,25,20
+2024-06-30,New York,41.4718,-74.5908,Northeast,New York battery plants: 686 jobs (-68 vs a year earlier),686,-68,21
+2024-09-30,New York,41.4718,-74.5908,Northeast,New York battery plants: 639 jobs (-61 vs a year earlier),639,-61,22
+2024-12-31,New York,41.4718,-74.5908,Northeast,New York battery plants: 579 jobs (-108 vs a year earlier),579,-108,23
+2025-03-31,New York,41.4718,-74.5908,Northeast,New York battery plants: 567 jobs (-139 vs a year earlier),567,-139,28
+2025-06-30,New York,41.4718,-74.5908,Northeast,New York battery plants: 556 jobs (-130 vs a year earlier),556,-130,27
+2025-09-30,New York,41.4718,-74.5908,Northeast,New York battery plants: 563 jobs (-76 vs a year earlier),563,-76,27
+2025-12-31,New York,41.4718,-74.5908,Northeast,New York battery plants: 580 jobs (+1 vs a year earlier),580,1,28
+2026-03-31,New York,41.4718,-74.5908,Northeast,New York battery plants: 589 jobs (+22 vs a year earlier),589,22,30
+2026-06-30,New York,41.4718,-74.5908,Northeast,New York battery plants: 596 jobs (+40 vs a year earlier),596,40,28
+2020-12-31,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,296 jobs",1296,,14
+2021-03-31,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,288 jobs",1288,,12
+2021-06-30,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,257 jobs",1257,,12
+2021-09-30,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,243 jobs",1243,,13
+2021-12-31,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,248 jobs (-48 vs a year earlier)",1248,-48,13
+2022-03-31,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,243 jobs (-45 vs a year earlier)",1243,-45,14
+2022-06-30,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,274 jobs (+17 vs a year earlier)",1274,17,18
+2022-09-30,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,280 jobs (+37 vs a year earlier)",1280,37,18
+2022-12-31,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,257 jobs (+9 vs a year earlier)",1257,9,17
+2023-03-31,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,284 jobs (+41 vs a year earlier)",1284,41,22
+2023-06-30,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,333 jobs (+59 vs a year earlier)",1333,59,22
+2023-09-30,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,501 jobs (+221 vs a year earlier)",1501,221,23
+2023-12-31,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 1,818 jobs (+561 vs a year earlier)",1818,561,25
+2024-03-31,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 2,043 jobs (+759 vs a year earlier)",2043,759,25
+2024-06-30,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 2,336 jobs (+1,003 vs a year earlier)",2336,1003,24
+2024-09-30,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 2,590 jobs (+1,089 vs a year earlier)",2590,1089,28
+2024-12-31,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 2,947 jobs (+1,129 vs a year earlier)",2947,1129,28
+2025-03-31,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 3,264 jobs (+1,221 vs a year earlier)",3264,1221,25
+2025-06-30,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 3,517 jobs (+1,181 vs a year earlier)",3517,1181,26
+2025-09-30,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 3,753 jobs (+1,163 vs a year earlier)",3753,1163,26
+2025-12-31,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 3,847 jobs (+900 vs a year earlier)",3847,900,26
+2026-03-31,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 3,915 jobs (+651 vs a year earlier)",3915,651,29
+2026-06-30,North Carolina,35.5387,-79.6750,South,"North Carolina battery plants: 4,098 jobs (+581 vs a year earlier)",4098,581,30
+2022-03-31,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 1,418 jobs",1418,,9
+2022-06-30,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 1,859 jobs",1859,,10
+2022-09-30,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 2,240 jobs",2240,,10
+2022-12-31,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 2,354 jobs",2354,,13
+2023-03-31,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 2,452 jobs (+1,034 vs a year earlier)",2452,1034,13
+2023-06-30,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 2,485 jobs (+626 vs a year earlier)",2485,626,13
+2023-09-30,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 2,798 jobs (+558 vs a year earlier)",2798,558,14
+2023-12-31,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 3,273 jobs (+919 vs a year earlier)",3273,919,14
+2024-03-31,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 3,379 jobs (+927 vs a year earlier)",3379,927,17
+2024-06-30,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 3,684 jobs (+1,199 vs a year earlier)",3684,1199,18
+2024-09-30,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 3,650 jobs (+852 vs a year earlier)",3650,852,20
+2024-12-31,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 3,762 jobs (+489 vs a year earlier)",3762,489,22
+2025-03-31,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 3,916 jobs (+537 vs a year earlier)",3916,537,24
+2025-06-30,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 4,068 jobs (+384 vs a year earlier)",4068,384,23
+2025-09-30,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 3,960 jobs (+310 vs a year earlier)",3960,310,24
+2025-12-31,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 4,003 jobs (+241 vs a year earlier)",4003,241,28
+2026-03-31,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 2,860 jobs (-1,056 vs a year earlier)",2860,-1056,29
+2026-06-30,Ohio,40.4386,-82.7969,Midwest,"Ohio battery plants: 3,117 jobs (-951 vs a year earlier)",3117,-951,32
+2024-03-31,Oklahoma,35.6069,-96.8542,South,Oklahoma battery plants: 25 jobs,25,,4
+2026-06-30,Oklahoma,35.6069,-96.8542,South,Oklahoma battery plants: 0 jobs,0,,0
+2024-06-30,Oregon,44.7535,-122.5883,West,Oregon battery plants: 438 jobs,438,,14
+2024-09-30,Oregon,44.7535,-122.5883,West,Oregon battery plants: 462 jobs,462,,17
+2025-03-31,Oregon,44.7535,-122.5883,West,Oregon battery plants: 474 jobs,474,,15
+2025-06-30,Oregon,44.7535,-122.5883,West,Oregon battery plants: 305 jobs (-133 vs a year earlier),305,-133,16
+2025-12-31,Oregon,44.7535,-122.5883,West,Oregon battery plants: 335 jobs,335,,15
+2026-03-31,Oregon,44.7535,-122.5883,West,Oregon battery plants: 332 jobs (-142 vs a year earlier),332,-142,16
+2026-06-30,Oregon,44.7535,-122.5883,West,Oregon battery plants: 342 jobs (+37 vs a year earlier),342,37,17
+2023-12-31,Rhode Island,41.7557,-71.4505,Northeast,Rhode Island battery plants: 105 jobs,105,,8
+2024-03-31,Rhode Island,41.7557,-71.4505,Northeast,Rhode Island battery plants: 102 jobs,102,,8
+2026-03-31,Rhode Island,41.7557,-71.4505,Northeast,Rhode Island battery plants: 52 jobs,52,,7
+2026-06-30,Rhode Island,41.7557,-71.4505,Northeast,Rhode Island battery plants: 16 jobs,16,,7
+2024-12-31,South Carolina,34.0225,-80.9965,South,"South Carolina battery plants: 1,147 jobs",1147,,24
+2019-03-31,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 897 jobs,897,,13
+2019-06-30,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 866 jobs,866,,13
+2019-09-30,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 857 jobs,857,,13
+2019-12-31,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 853 jobs,853,,13
+2020-03-31,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 851 jobs (-46 vs a year earlier),851,-46,13
+2020-06-30,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 640 jobs (-226 vs a year earlier),640,-226,14
+2020-09-30,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 754 jobs (-103 vs a year earlier),754,-103,16
+2020-12-31,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 749 jobs (-104 vs a year earlier),749,-104,16
+2021-03-31,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 762 jobs (-89 vs a year earlier),762,-89,17
+2021-06-30,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 780 jobs (+140 vs a year earlier),780,140,19
+2021-09-30,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 786 jobs (+32 vs a year earlier),786,32,19
+2021-12-31,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 818 jobs (+69 vs a year earlier),818,69,19
+2022-03-31,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 816 jobs (+54 vs a year earlier),816,54,17
+2022-06-30,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 828 jobs (+48 vs a year earlier),828,48,19
+2022-09-30,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 818 jobs (+32 vs a year earlier),818,32,21
+2022-12-31,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 799 jobs (-19 vs a year earlier),799,-19,24
+2023-03-31,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 899 jobs (+83 vs a year earlier),899,83,30
+2023-06-30,Tennessee,35.8212,-86.3325,South,Tennessee battery plants: 998 jobs (+170 vs a year earlier),998,170,31
+2023-09-30,Tennessee,35.8212,-86.3325,South,"Tennessee battery plants: 1,206 jobs (+388 vs a year earlier)",1206,388,32
+2023-12-31,Tennessee,35.8212,-86.3325,South,"Tennessee battery plants: 1,762 jobs (+963 vs a year earlier)",1762,963,35
+2024-03-31,Tennessee,35.8212,-86.3325,South,"Tennessee battery plants: 2,255 jobs (+1,356 vs a year earlier)",2255,1356,38
+2024-06-30,Tennessee,35.8212,-86.3325,South,"Tennessee battery plants: 2,668 jobs (+1,670 vs a year earlier)",2668,1670,44
+2024-09-30,Tennessee,35.8212,-86.3325,South,"Tennessee battery plants: 2,680 jobs (+1,474 vs a year earlier)",2680,1474,42
+2024-12-31,Tennessee,35.8212,-86.3325,South,"Tennessee battery plants: 2,707 jobs (+945 vs a year earlier)",2707,945,42
+2025-03-31,Tennessee,35.8212,-86.3325,South,"Tennessee battery plants: 3,039 jobs (+784 vs a year earlier)",3039,784,43
+2025-06-30,Tennessee,35.8212,-86.3325,South,"Tennessee battery plants: 3,039 jobs (+371 vs a year earlier)",3039,371,44
+2025-09-30,Tennessee,35.8212,-86.3325,South,"Tennessee battery plants: 2,958 jobs (+278 vs a year earlier)",2958,278,46
+2025-12-31,Tennessee,35.8212,-86.3325,South,"Tennessee battery plants: 3,009 jobs (+302 vs a year earlier)",3009,302,46
+2026-03-31,Tennessee,35.8212,-86.3325,South,"Tennessee battery plants: 2,193 jobs (-846 vs a year earlier)",2193,-846,42
+2026-06-30,Tennessee,35.8212,-86.3325,South,"Tennessee battery plants: 2,651 jobs (-388 vs a year earlier)",2651,-388,44
+2019-03-31,Texas,30.9096,-97.3287,South,Texas battery plants: 602 jobs,602,,27
+2019-06-30,Texas,30.9096,-97.3287,South,Texas battery plants: 513 jobs,513,,25
+2019-09-30,Texas,30.9096,-97.3287,South,Texas battery plants: 544 jobs,544,,24
+2019-12-31,Texas,30.9096,-97.3287,South,Texas battery plants: 564 jobs,564,,24
+2020-03-31,Texas,30.9096,-97.3287,South,Texas battery plants: 545 jobs (-57 vs a year earlier),545,-57,26
+2020-06-30,Texas,30.9096,-97.3287,South,Texas battery plants: 524 jobs (+11 vs a year earlier),524,11,28
+2020-09-30,Texas,30.9096,-97.3287,South,Texas battery plants: 498 jobs (-46 vs a year earlier),498,-46,31
+2020-12-31,Texas,30.9096,-97.3287,South,Texas battery plants: 516 jobs (-48 vs a year earlier),516,-48,33
+2021-03-31,Texas,30.9096,-97.3287,South,Texas battery plants: 520 jobs (-25 vs a year earlier),520,-25,34
+2021-06-30,Texas,30.9096,-97.3287,South,Texas battery plants: 554 jobs (+30 vs a year earlier),554,30,37
+2021-09-30,Texas,30.9096,-97.3287,South,Texas battery plants: 592 jobs (+94 vs a year earlier),592,94,37
+2021-12-31,Texas,30.9096,-97.3287,South,Texas battery plants: 624 jobs (+108 vs a year earlier),624,108,39
+2022-03-31,Texas,30.9096,-97.3287,South,Texas battery plants: 689 jobs (+169 vs a year earlier),689,169,48
+2022-06-30,Texas,30.9096,-97.3287,South,Texas battery plants: 667 jobs (+113 vs a year earlier),667,113,53
+2022-09-30,Texas,30.9096,-97.3287,South,Texas battery plants: 759 jobs (+167 vs a year earlier),759,167,55
+2022-12-31,Texas,30.9096,-97.3287,South,Texas battery plants: 817 jobs (+193 vs a year earlier),817,193,53
+2023-03-31,Texas,30.9096,-97.3287,South,Texas battery plants: 881 jobs (+192 vs a year earlier),881,192,61
+2023-06-30,Texas,30.9096,-97.3287,South,Texas battery plants: 912 jobs (+245 vs a year earlier),912,245,62
+2023-09-30,Texas,30.9096,-97.3287,South,Texas battery plants: 896 jobs (+137 vs a year earlier),896,137,68
+2023-12-31,Texas,30.9096,-97.3287,South,Texas battery plants: 935 jobs (+118 vs a year earlier),935,118,68
+2024-03-31,Texas,30.9096,-97.3287,South,Texas battery plants: 907 jobs (+26 vs a year earlier),907,26,74
+2024-06-30,Texas,30.9096,-97.3287,South,Texas battery plants: 900 jobs (-12 vs a year earlier),900,-12,79
+2024-09-30,Texas,30.9096,-97.3287,South,Texas battery plants: 906 jobs (+10 vs a year earlier),906,10,83
+2024-12-31,Texas,30.9096,-97.3287,South,Texas battery plants: 966 jobs (+31 vs a year earlier),966,31,89
+2025-03-31,Texas,30.9096,-97.3287,South,"Texas battery plants: 1,010 jobs (+103 vs a year earlier)",1010,103,99
+2025-06-30,Texas,30.9096,-97.3287,South,"Texas battery plants: 1,042 jobs (+142 vs a year earlier)",1042,142,98
+2025-09-30,Texas,30.9096,-97.3287,South,Texas battery plants: 989 jobs (+83 vs a year earlier),989,83,99
+2025-12-31,Texas,30.9096,-97.3287,South,"Texas battery plants: 1,030 jobs (+64 vs a year earlier)",1030,64,103
+2026-03-31,Texas,30.9096,-97.3287,South,"Texas battery plants: 1,140 jobs (+130 vs a year earlier)",1140,130,110
+2026-06-30,Texas,30.9096,-97.3287,South,"Texas battery plants: 1,198 jobs (+156 vs a year earlier)",1198,156,110
+2019-03-31,Virginia,37.8502,-77.7656,South,Virginia battery plants: 9 jobs,9,,4
+2019-06-30,Virginia,37.8502,-77.7656,South,Virginia battery plants: 8 jobs,8,,4
+2019-09-30,Virginia,37.8502,-77.7656,South,Virginia battery plants: 8 jobs,8,,4
+2019-12-31,Virginia,37.8502,-77.7656,South,Virginia battery plants: 6 jobs,6,,4
+2021-12-31,Virginia,37.8502,-77.7656,South,Virginia battery plants: 14 jobs,14,,9
+2022-03-31,Virginia,37.8502,-77.7656,South,Virginia battery plants: 14 jobs,14,,8
+2022-06-30,Virginia,37.8502,-77.7656,South,Virginia battery plants: 15 jobs,15,,8
+2022-09-30,Virginia,37.8502,-77.7656,South,Virginia battery plants: 17 jobs,17,,8
+2022-12-31,Virginia,37.8502,-77.7656,South,Virginia battery plants: 17 jobs (+3 vs a year earlier),17,3,8
+2023-03-31,Virginia,37.8502,-77.7656,South,Virginia battery plants: 22 jobs (+8 vs a year earlier),22,8,10
+2023-06-30,Virginia,37.8502,-77.7656,South,Virginia battery plants: 26 jobs (+11 vs a year earlier),26,11,10
+2023-09-30,Virginia,37.8502,-77.7656,South,Virginia battery plants: 21 jobs (+4 vs a year earlier),21,4,10
+2023-12-31,Virginia,37.8502,-77.7656,South,Virginia battery plants: 21 jobs (+4 vs a year earlier),21,4,10
+2024-03-31,Virginia,37.8502,-77.7656,South,Virginia battery plants: 22 jobs (+0 vs a year earlier),22,0,15
+2024-06-30,Virginia,37.8502,-77.7656,South,Virginia battery plants: 17 jobs (-9 vs a year earlier),17,-9,17
+2024-09-30,Virginia,37.8502,-77.7656,South,Virginia battery plants: 18 jobs (-3 vs a year earlier),18,-3,18
+2024-12-31,Virginia,37.8502,-77.7656,South,Virginia battery plants: 24 jobs (+3 vs a year earlier),24,3,17
+2025-03-31,Virginia,37.8502,-77.7656,South,Virginia battery plants: 17 jobs (-5 vs a year earlier),17,-5,17
+2025-06-30,Virginia,37.8502,-77.7656,South,Virginia battery plants: 16 jobs (-1 vs a year earlier),16,-1,18
+2025-09-30,Virginia,37.8502,-77.7656,South,Virginia battery plants: 17 jobs (-1 vs a year earlier),17,-1,20
+2025-12-31,Virginia,37.8502,-77.7656,South,Virginia battery plants: 18 jobs (-6 vs a year earlier),18,-6,19
+2026-03-31,Virginia,37.8502,-77.7656,South,Virginia battery plants: 55 jobs (+38 vs a year earlier),55,38,20
+2026-06-30,Virginia,37.8502,-77.7656,South,Virginia battery plants: 56 jobs (+40 vs a year earlier),56,40,22
+2020-03-31,Washington,47.3295,-121.6326,West,Washington battery plants: 26 jobs,26,,5
+2020-06-30,Washington,47.3295,-121.6326,West,Washington battery plants: 28 jobs,28,,6
+2021-03-31,Washington,47.3295,-121.6326,West,Washington battery plants: 27 jobs (+1 vs a year earlier),27,1,6
+2021-06-30,Washington,47.3295,-121.6326,West,Washington battery plants: 21 jobs (-7 vs a year earlier),21,-7,6
+2021-09-30,Washington,47.3295,-121.6326,West,Washington battery plants: 28 jobs,28,,7
+2021-12-31,Washington,47.3295,-121.6326,West,Washington battery plants: 34 jobs,34,,7
+2022-03-31,Washington,47.3295,-121.6326,West,Washington battery plants: 60 jobs (+33 vs a year earlier),60,33,9
+2022-06-30,Washington,47.3295,-121.6326,West,Washington battery plants: 58 jobs (+37 vs a year earlier),58,37,9
+2022-09-30,Washington,47.3295,-121.6326,West,Washington battery plants: 56 jobs (+28 vs a year earlier),56,28,8
+2022-12-31,Washington,47.3295,-121.6326,West,Washington battery plants: 59 jobs (+25 vs a year earlier),59,25,9
+2024-03-31,Wisconsin,43.7237,-89.0314,Midwest,Wisconsin battery plants: 284 jobs,284,,8
+2024-06-30,Wisconsin,43.7237,-89.0314,Midwest,Wisconsin battery plants: 228 jobs,228,,8
+2024-09-30,Wisconsin,43.7237,-89.0314,Midwest,Wisconsin battery plants: 126 jobs,126,,8
+2024-12-31,Wisconsin,43.7237,-89.0314,Midwest,Wisconsin battery plants: 96 jobs,96,,7
+2025-03-31,Wisconsin,43.7237,-89.0314,Midwest,Wisconsin battery plants: 93 jobs (-191 vs a year earlier),93,-191,5
+2025-06-30,Wisconsin,43.7237,-89.0314,Midwest,Wisconsin battery plants: 89 jobs (-139 vs a year earlier),89,-139,5
+2025-09-30,Wisconsin,43.7237,-89.0314,Midwest,Wisconsin battery plants: 74 jobs (-52 vs a year earlier),74,-52,5
+2025-12-31,Wisconsin,43.7237,-89.0314,Midwest,Wisconsin battery plants: 57 jobs (-39 vs a year earlier),57,-39,5
+2026-03-31,Wisconsin,43.7237,-89.0314,Midwest,Wisconsin battery plants: 47 jobs (-46 vs a year earlier),47,-46,5
+2026-06-30,Wisconsin,43.7237,-89.0314,Midwest,Wisconsin battery plants: 42 jobs (-47 vs a year earlier),42,-47,5

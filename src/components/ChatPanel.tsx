@@ -113,7 +113,7 @@ export function ChatPanel({
           <Message key={m.id} m={m} />
         ))}
         {busy && messages[messages.length - 1]?.role === "user" && <div className="text-xs text-dim">Thinking</div>}
-        {error && <div className="rounded border border-red-900 bg-red-950/40 p-2 text-xs text-red-300">{error.message}</div>}
+        {error && <div className="rounded border border-red-200 bg-red-50 p-2 text-xs text-red-600">{error.message}</div>}
         <div ref={bottomRef} />
       </div>
       <form

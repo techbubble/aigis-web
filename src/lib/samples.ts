@@ -1,3 +1,6 @@
+import { ENTRIES } from "./gallery";
+import { PHOTOS } from "./gallery/photos";
+
 export type Sample = {
   id: string;
   title: string;
@@ -9,6 +12,9 @@ export type Sample = {
   questions: string[];
   accent: string;
   theme: string;
+  // Gallery tile: topic chip and a cover image of the story's map.
+  topic: string;
+  cover: string;
 };
 
 export const SAMPLES: Sample[] = [
@@ -31,10 +37,15 @@ export const SAMPLES: Sample[] = [
       "What did mortgage rates do over this period?",
       "Show the metros where the research expected supply to peak",
     ],
-    accent: "#38bdf8",
+    accent: "#1769ff",
     theme: "arctic",
+    topic: "Housing",
+    cover: "/samples/housing-markets/cover.jpg",
   },
 ];
+
+SAMPLES.push(...ENTRIES.map((e) => e.sample));
+for (const s of SAMPLES) if (PHOTOS[s.id]) s.cover = `/samples/${s.id}/photo.jpg`;
 
 export function sampleById(id: string) {
   return SAMPLES.find((s) => s.id === id) ?? null;

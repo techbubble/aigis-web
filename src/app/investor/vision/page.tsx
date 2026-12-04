@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { sectionColor } from "@/app/investor/sections";
+import { SAMPLES } from "@/lib/samples";
 
 // The memo behind the product. Written to be read in ten minutes.
 export default function VisionPage() {
   return (
-    <article className="mx-auto max-w-3xl px-6 pb-20 pt-4">
-      <div className="text-xs font-medium uppercase tracking-[0.2em]" style={{ color: "#38bdf8" }}>
+    <article className="mx-auto max-w-3xl px-6 pb-20 pt-10">
+      <div className="text-xs font-medium uppercase tracking-[0.2em]" style={{ color: sectionColor("Vision") }}>
         Vision
       </div>
       <h1 className="mt-3 text-balance text-4xl font-semibold leading-tight tracking-tight md:text-5xl">Every document is a map that was never drawn.</h1>
@@ -33,21 +35,21 @@ export default function VisionPage() {
 
       <Section title="Who it is for">
         <p>Geospatial analytics is roughly a hundred-billion-dollar market growing eleven to thirteen percent a year, nearly all of it sold to trained GIS users. AIGIS moves the starting line to anyone with a folder of documents and a question that begins with where and when: housing and mortgage analysts, insurers, supply chain teams, public health, newsrooms, researchers, policy staff.</p>
-        <p>The first wedge is financial and economic research. The demo is built from public Freddie Mac and FHFA documents: thousands of metro-level readings and three outlook reports become one intelligent map in minutes. Every analyst desk that reads these reports is a seat.</p>
+        <p>The first wedge is financial and economic research. The public gallery shows it on {SAMPLES.length} stories built from government data and reports across AI, housing, energy and trade: Freddie Mac and FHFA house prices, EIA power data, Census trade flows, state AI legislation. Each turns thousands of readings and a handful of reports into one intelligent map. Every analyst desk that reads these sources is a seat.</p>
       </Section>
 
       <Section title="Where it goes">
         <ul>
           <li><b>Teams.</b> Shared stories, standing sources, scheduled re-ingest, alerts when a window&apos;s briefing changes.</li>
           <li><b>Connectors.</b> Email, drives, data rooms and feeds, so documents arrive on their own.</li>
-          <li><b>Verticals.</b> Housing and mortgage first, then insurance, logistics and public health, each with its own proposed outside sources.</li>
+          <li><b>Verticals.</b> The gallery&apos;s four topics first, AI, housing, energy and trade, then insurance, logistics and public health, each with its own proposed outside sources.</li>
           <li><b>The model of the world.</b> Every story adds located, dated facts and the relationships between them. That accumulating map is the moat.</li>
         </ul>
       </Section>
 
       <div className="mt-12 flex flex-wrap gap-3">
-        <Link href="/view/sample-housing-markets" className="rounded-full bg-glow px-6 py-3 text-sm font-semibold text-ink hover:opacity-90">
-          View Demo
+        <Link href="/#gallery" className="rounded-full bg-glow px-6 py-3 text-sm font-semibold text-ink hover:opacity-90">
+          Browse the gallery
         </Link>
         <Link href="/investor/deck" className="rounded-full border border-fog/60 px-6 py-3 text-sm font-semibold text-fog hover:bg-fog/10">
           See the deck
