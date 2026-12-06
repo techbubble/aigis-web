@@ -59,7 +59,6 @@ export async function ExplorerPage({ id, mode, shared = null }: { id: string; mo
   return (
     <Explorer
       dataset={ds}
-      suggestions={sample?.questions ?? []}
       defaultTheme={ds.theme || sample?.theme || "arctic"}
       mode={mode}
       editable={editable}

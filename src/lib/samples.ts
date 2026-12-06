@@ -9,7 +9,6 @@ export type Sample = {
   files: string[];
   // What the files are, in words a visitor reads on the landing page.
   sources: { label: string; kind: "table" | "pdf" }[];
-  questions: string[];
   accent: string;
   theme: string;
   // Gallery tile: topic chip and a cover image of the story's map.

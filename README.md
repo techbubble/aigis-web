@@ -1,6 +1,6 @@
 # Telligis
 
-**Maps that think.**
+**Geographic intelligence for commercial real estate**
 
 Telligis is a geographic intelligence system. Drop in research reports, filings, spreadsheets, scans or news. Telligis pulls out every fact that has a place and a time, puts it on a timeline map, and then does the analyst's work: select any window on the timeline and it counts what is inside, compares it with the window before, pulls in the outside context you have switched on, and writes a briefing on what changed, where, and what it may mean. Ask it questions and it answers from the data and the outside world, with citations, and moves the map itself.
 

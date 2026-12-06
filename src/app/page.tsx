@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export default async function Home() {
   const user = clientSession(await getSession());
   return (
-    <main className="flex-1 overflow-x-hidden">
+    <main className="flex-1 overflow-x-clip">
       {/* Hero */}
       <section className="relative">
         <div className="absolute inset-0 grid-bg" />
@@ -25,12 +25,11 @@ export default async function Home() {
         <div className="relative z-10 mx-auto max-w-7xl px-6 pt-8 md:pt-14">
           <div className="mx-auto max-w-6xl text-center">
             <h1 className="text-balance text-5xl font-semibold leading-[1.02] tracking-tight md:text-7xl">
-              Maps that <span className="font-serif-display font-normal italic text-glow">think.</span>
+              Geographic intelligence for <span className="font-serif-display font-normal italic text-glow">commercial real estate</span>
             </h1>
             <p className="mx-auto mt-7 max-w-none text-xl leading-relaxed text-mist md:text-2xl">
-              Telligis surfaces the insights hidden in commercial real estate information. Drop in market data, research and reports: it
-              puts every located, dated fact on a timeline map, finds the turns, clusters and contradictions no one has
-              connected yet, and explains what they mean for whatever submarket and period you select.
+              Telligis reads commercial real estate market data, research and reports, places every fact with a location and a
+              date on a timeline map, and writes a briefing for the submarket and period you select.
             </p>
           </div>
           {/* The pipeline, animated: documents in, extraction in the middle, events landing on the globe. */}
@@ -41,11 +40,11 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Gallery */}
+      {/* Market reports */}
       <section id="gallery" className="mx-auto max-w-7xl scroll-mt-6 px-6 pb-24 pt-8">
-        <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Gallery</h2>
+        <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Market Reports</h2>
         <p className="mt-3 text-lg text-mist md:text-xl">
-          Commercial real estate stories we built from public data and market reports, nationwide and county by county. Open one to explore the map and ask it questions.
+          Commercial real estate reports built from public data and brokerage research, national and by county. Each opens as a map with a timeline, a briefing and a question box.
         </p>
         <GalleryGrid />
       </section>
@@ -53,7 +52,7 @@ export default async function Home() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-dim">
           <div className="flex items-center gap-2">
-            <Logo size={18} /> Telligis · geographic intelligence
+            <Logo size={18} /> Telligis
           </div>
           <div>Models via Vercel AI Gateway · OpenFreeMap tiles · Photon and Nominatim geocoding (OpenStreetMap)</div>
         </div>

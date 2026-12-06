@@ -13,7 +13,7 @@ const KIND_COLOR: Record<Insight["kind"], string> = {
 // Findings from the pattern engine, shown at the top of the Explore panel.
 // Click one to see it on the map; "Investigate why" hands it to the chat.
 export function FindingsList({ insights, onPick, onAsk }: { insights: Insight[]; onPick: (i: Insight) => void; onAsk: (q: string) => void }) {
-  if (!insights.length) return <p className="text-xs text-dim">The pattern engine found nothing statistically unusual in this data.</p>;
+  if (!insights.length) return <p className="text-xs text-dim">No statistical outliers in this data.</p>;
   return (
     <div className="space-y-2">
       {insights.map((i) => (
@@ -27,9 +27,6 @@ export function FindingsList({ insights, onPick, onAsk }: { insights: Insight[];
             </div>
             <div className="mt-1.5 text-sm font-medium">{i.title}</div>
             <div className="mt-1 text-xs leading-relaxed text-mist">{i.detail}</div>
-          </button>
-          <button onClick={() => onAsk(`Investigate this finding and propose possible causes using the data: ${i.title}. ${i.detail}`)} className="mt-2 text-xs text-glow hover:underline">
-            Investigate why
           </button>
         </div>
       ))}

@@ -14,8 +14,8 @@ import type { Story } from "../stories";
 export const sample: Sample = {
   id: "industrial-metros",
   title: "U.S. Industrial Markets",
-  tagline: "Cushman & Wakefield industrial vacancy for 85 markets + U.S. Industrial MarketBeat reports",
-  blurb: "Warehouse and industrial vacancy, rents, net absorption and construction for 85 U.S. markets, every quarter from 2019 to the third quarter of 2026, read with Cushman & Wakefield's national reports from the 2022 peak and the latest quarter. It follows the market from record-low vacancy through a construction wave to the turn now under way in the inland distribution hubs.",
+  tagline: "Cushman & Wakefield industrial vacancy for 85 markets with U.S. Industrial MarketBeat reports",
+  blurb: "Quarterly warehouse and industrial vacancy, asking rents, net absorption and construction for 85 U.S. markets from 2019 to the third quarter of 2026. Includes Cushman & Wakefield's national U.S. Industrial MarketBeat reports for Q2 2022 and Q3 2026.",
   files: [
     "cushman_wakefield_industrial_markets_quarterly.csv",
     "cushman_wakefield_us_industrial_marketbeat_q3_2026.pdf",
@@ -25,12 +25,6 @@ export const sample: Sample = {
     { label: "Industrial vacancy, rent, absorption and construction for 85 markets, Cushman & Wakefield, 2019 to 2026", kind: "table" },
     { label: "Cushman & Wakefield U.S. Industrial MarketBeat, Q3 2026", kind: "pdf" },
     { label: "Cushman & Wakefield U.S. Industrial MarketBeat, Q2 2022", kind: "pdf" },
-  ],
-  questions: [
-    "Which industrial markets had vacancy fall over the past year?",
-    "Where is industrial space under construction now?",
-    "How did the Inland Empire go from nearly full to 8% vacant?",
-    "Which markets absorbed the most warehouse space in the last year?",
   ],
   accent: "#1769ff",
   theme: "parchment",
@@ -54,30 +48,30 @@ const SERIES: Story["series"] = [
 export const story: Story = {
   id: "industrial-metros",
   kicker: "National · Industrial · 85 markets · 2019 to 2026",
-  headline: "Warehouse vacancy has peaked near 7%, and the inland hubs that overbuilt are filling first",
-  dek: "U.S. industrial vacancy fell to 2.9% in mid-2022, more than doubled to 7.0% as a record construction pipeline delivered, and has eased to 6.8%. The turn is led by inland distribution markets such as Columbus, Indianapolis and Phoenix, where vacancy fell three to four points in a year. Austin, Charleston and Savannah are still near their highs. Quarterly Cushman & Wakefield data for 85 markets since 2019, with its national reports from the 2022 peak and the third quarter of 2026.",
+  headline: "U.S. industrial vacancy was 6.8% in 3Q 2026; Columbus and Indianapolis fell 3.9 points in a year",
+  dek: "U.S. industrial vacancy fell to 2.9% in mid-2022, rose to 7.0% in 2025 as the largest construction pipeline in the series was completed, and was 6.8% in the third quarter of 2026. Vacancy in Columbus, Indianapolis and Phoenix fell three to four points in a year. Austin, Charleston and Savannah are near their highs. Data are quarterly Cushman & Wakefield figures for 85 markets since 2019 and its national reports for Q2 2022 and Q3 2026.",
   dataThrough: "September 2026",
   readMinutes: 6,
   highlights: [
     { value: "6.8%", label: "U.S. industrial vacancy", detail: "Cushman & Wakefield's national overall vacancy rate in 3Q 2026, down from 7.0% in the last three quarters of 2025 and up from a low of 2.9% in 2Q 2022" },
-    { value: "47 of 83", label: "Markets still rising", detail: "Markets with industrial vacancy above their year-earlier rate in 3Q 2026, down from 78 of 84 in 2Q 2024" },
+    { value: "47 of 83", label: "Markets with rising vacancy", detail: "Markets with industrial vacancy above their year-earlier rate in 3Q 2026, down from 78 of 84 in 2Q 2024" },
     { value: "36.8M sf", label: "Dallas-Fort Worth", detail: "Net absorption in Dallas-Fort Worth over the four quarters to 3Q 2026, the most of any market; Houston was next at 23.5 million square feet" },
     { value: "21.8%", label: "Austin vacancy", detail: "The highest industrial vacancy of the 83 markets in 3Q 2026, up from 7.5% in 4Q 2019" },
   ],
   sections: [
     {
-      heading: "From full to overbuilt",
+      heading: "U.S. industrial vacancy and construction, 2019 to 2025",
       blocks: [
-        { kind: "p", text: "Cushman & Wakefield's national industrial vacancy rate was 4.9% at the end of 2019. Demand for warehouse space during the pandemic drove it to 2.9% by the second quarter of 2022, and in the fourth quarter of 2021 only 6 of 81 markets had more vacant space than a year earlier. The Inland Empire, east of Los Angeles, was 0.5% vacant in mid-2022, and Savannah 0.6%." },
-        { kind: "p", text: "Developers answered with the largest pipeline in the series. Space under construction across the U.S. markets reached 699.0 million square feet in the second quarter of 2022. As it delivered, vacancy rose for three years, and by the second quarter of 2024, 78 of 84 markets were above their year-earlier rate. The national rate reached 7.0% in the second quarter of 2025 and stayed there through the end of the year." },
+        { kind: "p", text: "Cushman & Wakefield's national industrial vacancy rate was 4.9% at the end of 2019. It fell to 2.9% in the second quarter of 2022. In the fourth quarter of 2021, 6 of 81 markets had more vacant space than a year earlier. The Inland Empire, east of Los Angeles, was 0.5% vacant in mid-2022, and Savannah 0.6%." },
+        { kind: "p", text: "Space under construction across the U.S. markets reached 699.0 million square feet in the second quarter of 2022, the largest in the series. Vacancy rose for three years as that space was completed. In the second quarter of 2024, 78 of 84 markets were above their year-earlier rate. The national rate reached 7.0% in the second quarter of 2025 and stayed there through the end of the year." },
         { kind: "quote", text: "The industrial construction pipeline reached an unprecedented 699 msf in Q2 2022.", source: "Cushman & Wakefield, U.S. Industrial MarketBeat, Q2 2022" },
         { kind: "chart" },
       ],
     },
     {
-      heading: "The inland hubs turned first",
+      heading: "Industrial vacancy change by market, 2025 to 2026",
       blocks: [
-        { kind: "p", text: "In the third quarter of 2026 the national rate was 6.8%, and 47 of 83 markets were still above their year-earlier rate, against 78 of 84 two years earlier. The biggest declines were in inland distribution hubs that had built heavily. Columbus fell from 7.3% to 3.4% in a year, Indianapolis from 9.1% to 5.2% and Phoenix from 13.3% to 10.3%. El Paso, which reached 19.0% in the third quarter of 2025, was down to 11.0%." },
+        { kind: "p", text: "In the third quarter of 2026 the national rate was 6.8%, and 47 of 83 markets were above their year-earlier rate, compared with 78 of 84 two years earlier. Columbus fell from 7.3% to 3.4% in a year, Indianapolis from 9.1% to 5.2% and Phoenix from 13.3% to 10.3%. El Paso, which reached 19.0% in the third quarter of 2025, was 11.0%." },
         {
           kind: "ranks",
           title: "Change in industrial vacancy, 3Q 2025 to 3Q 2026",
@@ -97,22 +91,22 @@ export const story: Story = {
           ],
           note: "Percentage-point change in overall industrial vacancy, Cushman & Wakefield markets.",
         },
-        { kind: "p", text: "Demand is concentrated in the same places. Over the four quarters to the third quarter of 2026, Dallas-Fort Worth absorbed a net 36.8 million square feet, Houston 23.5 million, Phoenix 20.5 million, Indianapolis 17.5 million and Columbus 13.6 million. Orange County, Rochester and Oakland/East Bay each lost more than 1 million square feet of occupied space." },
+        { kind: "p", text: "Over the four quarters to the third quarter of 2026, Dallas-Fort Worth absorbed a net 36.8 million square feet, Houston 23.5 million, Phoenix 20.5 million, Indianapolis 17.5 million and Columbus 13.6 million. Orange County, Rochester and Oakland/East Bay each had more than 1 million square feet of negative net absorption." },
         { kind: "quote", text: "The surge in AI buildouts, resilient consumer spending, and nearshoring and onshoring has propelled leasing activity to its strongest six-month period in more than four years.", source: "Cushman & Wakefield, U.S. Industrial MarketBeat, Q3 2026" },
       ],
     },
     {
-      heading: "Where vacancy is still high",
+      heading: "Highest industrial vacancy",
       blocks: [
-        { kind: "p", text: "Austin had the highest industrial vacancy of the 83 markets in the third quarter of 2026, 21.8%, up from 7.5% at the end of 2019 and just below its 22.6% high at the start of the year. Charleston had the second-highest rate, 12.9%, up from 5.5%, and Savannah was at 10.6%, up from 2.1%, with another 5.7 million square feet under construction. The Inland Empire, at 8.0%, was half a point below its high of the quarter before." },
-        { kind: "p", text: "Chicago, the largest market at 1.31 billion square feet, barely moved: its vacancy was 5.3% at the end of 2019 and between 4.6% and 4.7% in each of the last six quarters." },
+        { kind: "p", text: "Austin had the highest industrial vacancy of the 83 markets in the third quarter of 2026, 21.8%, up from 7.5% at the end of 2019 and below its high of 22.6% at the start of the year. Charleston had the second-highest rate, 12.9%, up from 5.5%, and Savannah was at 10.6%, up from 2.1%, with another 5.7 million square feet under construction. The Inland Empire was 8.0%, half a point below its high in the previous quarter." },
+        { kind: "p", text: "Chicago, the largest market at 1.31 billion square feet, had vacancy of 5.3% at the end of 2019 and between 4.6% and 4.7% in each of the last six quarters." },
       ],
     },
     {
-      heading: "Rents and a pipeline that is growing again",
+      heading: "Industrial asking rents and construction",
       blocks: [
-        { kind: "p", text: "Even with vacancy up, rents never fell back. Cushman & Wakefield's national NNN asking rent was $10.40 a square foot a year in the third quarter of 2026, 60.7% above the $6.47 of the end of 2019. Philadelphia's more than doubled, to $12.82, and Dallas-Fort Worth's rose 96.0% to $9.76." },
-        { kind: "p", text: "After falling to 268.1 million square feet at the end of 2025, space under construction rose to 324.7 million in the third quarter of 2026. Dallas-Fort Worth had 30.6 million of it, Phoenix 20.5 million, Houston 19.6 million, the Pennsylvania I-81/I-78 corridor 18.1 million and Columbus 17.2 million: the same markets that are absorbing the most space." },
+        { kind: "p", text: "Cushman & Wakefield's national NNN asking rent was $10.40 a square foot a year in the third quarter of 2026, up 60.7% from $6.47 at the end of 2019. Philadelphia's more than doubled, to $12.82, and Dallas-Fort Worth's rose 96.0% to $9.76." },
+        { kind: "p", text: "After falling to 268.1 million square feet at the end of 2025, space under construction rose to 324.7 million in the third quarter of 2026. Dallas-Fort Worth had 30.6 million of it, Phoenix 20.5 million, Houston 19.6 million, the Pennsylvania I-81/I-78 corridor 18.1 million and Columbus 17.2 million." },
         { kind: "quote", text: "Developer confidence is returning as demand strengthens and vacancy stabilizes.", source: "Cushman & Wakefield, U.S. Industrial MarketBeat, Q3 2026" },
       ],
     },
@@ -122,15 +116,9 @@ export const story: Story = {
   lineLabel: "U.S. industrial vacancy",
   barLabel: "Markets rising",
   unit: "%",
-  explore: [
-    "Move the timeline from 2022 to 2025 and watch vacancy spread across the Inland Empire, Savannah and Phoenix",
-    "Ask which industrial markets had vacancy fall over the past year",
-    "Compare Columbus and Austin since 2023",
-    "Look at the third quarter of 2026 and find where space is under construction",
-  ],
   sources: [
-    { label: "Cushman & Wakefield, U.S. Industrial MarketBeat reports", detail: "26 quarterly national reports, 1Q 2019 to 3Q 2026 (2Q to 4Q 2021, 1Q 2022 and 1Q 2024 were not available; their vacancy, rent and absorption come from later reports, and their construction and inventory are left blank): overall vacancy, overall NNN asking rent per square foot per year, net absorption, space under construction and inventory for 85 markets. Each report prints five quarters, so each quarter's vacancy, rent and absorption is taken from the latest report that includes it" },
+    { label: "Cushman & Wakefield, U.S. Industrial MarketBeat reports", detail: "26 quarterly national reports, 1Q 2019 to 3Q 2026. Vacancy, rent and absorption for 2Q to 4Q 2021, 1Q 2022 and 1Q 2024 are taken from later reports, and construction and inventory for those quarters are blank. Fields: overall vacancy, overall NNN asking rent per square foot per year, net absorption, space under construction and inventory for 85 markets. Each report prints five quarters, so each quarter's vacancy, rent and absorption is taken from the latest report that includes it" },
     { label: "Cushman & Wakefield, U.S. Industrial MarketBeat, Q3 2026 and Q2 2022", detail: "Quoted for national context" },
-    { label: "Calculations", detail: "Changes, rankings and four-quarter absorption totals are computed for this story from the market rows. Markets are mapped at their main city center; the Pennsylvania I-81/I-78 corridor is mapped between Harrisburg and Allentown." },
+    { label: "Calculations", detail: "Changes, rankings and four-quarter absorption totals are computed from the market rows. Markets are mapped at their main city center; the Pennsylvania I-81/I-78 corridor is mapped between Harrisburg and Allentown." },
   ],
 };

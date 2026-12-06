@@ -139,3 +139,99 @@ export function describeWindow(s: WindowStats): string {
   if (s.first && s.last) lines.push(`First event: ${s.first.title} at ${s.first.place} (${s.first.date}). Last: ${s.last.title} at ${s.last.place} (${s.last.date}).`);
   return lines.join("\n");
 }
+
+// ---------- What a narrative is written from ----------
+// The measured readings in view, as series: one per place and metric (a
+// submarket's office vacancy, its asking rent), with where each stood when
+// the window opened, where it ended, and its high and low inside the
+// window. Plus the statements from reports dated inside the window. This
+// is what a reader wants analyzed; counts of events are not.
+
+const metricOf = (e: GeoEvent) =>
+  `${e.category.replace(/\b(rising|falling|flat|first reading|up|down|unchanged)\b/gi, "").replace(/\s+/g, " ").trim()}${e.unit ? ` (${e.unit})` : ""}`;
+
+type Point = { t: number; v: number; title: string };
+export type Series = { place: string; metric: string; start: Point; end: Point; high: Point; low: Point; n: number };
+
+export function windowSeries(events: GeoEvent[], from: number, to: number) {
+  const groups = new Map<string, { place: string; metric: string; pts: Point[] }>();
+  // Series come from tables only: figures read out of report prose mix
+  // quarterly, year-to-date and single-deal numbers under one label.
+  const tabular = (e: GeoEvent) => /\.(csv|xlsx?|tsv)$/i.test(e.sourceFile);
+  for (const e of events) {
+    if (e.value == null || !Number.isFinite(e.value) || !tabular(e)) continue;
+    const metric = metricOf(e);
+    const k = `${e.place}|${metric}`;
+    const g = groups.get(k) ?? { place: e.place, metric, pts: [] };
+    g.pts.push({ t: e.t, v: e.value, title: e.title });
+    groups.set(k, g);
+  }
+  const series: Series[] = [];
+  const singles: GeoEvent[] = [];
+  for (const g of groups.values()) {
+    if (g.pts.length < 3) continue;
+    g.pts.sort((a, b) => a.t - b.t);
+    const inWin = g.pts.filter((p) => p.t >= from && p.t <= to);
+    if (!inWin.length) continue;
+    const before = g.pts.filter((p) => p.t < from);
+    const start = before.length ? before[before.length - 1] : inWin[0];
+    const end = inWin[inWin.length - 1];
+    const high = inWin.reduce((a, p) => (p.v > a.v ? p : a));
+    const low = inWin.reduce((a, p) => (p.v < a.v ? p : a));
+    series.push({ place: g.place, metric: g.metric, start, end, high, low, n: inWin.length });
+  }
+  const inSeries = new Set(series.map((s) => `${s.place}|${s.metric}`));
+  for (const e of events) {
+    if (e.t < from || e.t > to) continue;
+    if (e.value != null && /\.(csv|xlsx?|tsv)$/i.test(e.sourceFile) && inSeries.has(`${e.place}|${metricOf(e)}`)) continue;
+    singles.push(e);
+  }
+  return { series, statements: singles.sort((a, b) => a.t - b.t) };
+}
+
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+};
+// Quarterly readings are dated to the first day of the quarter; name them as
+// quarters. Other dates by month.
+const when = (t: number) => {
+  const d = new Date(t);
+  const m = d.getUTCMonth();
+  if (d.getUTCDate() === 1 && m % 3 === 0) return `${m / 3 + 1}Q ${d.getUTCFullYear()}`;
+  return d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+};
+const r1 = (n: number) => (Math.abs(n) >= 1000 ? Math.round(n).toLocaleString("en-US") : String(Math.round(n * 10) / 10));
+
+// The model-facing text: per metric, the spread across places and every
+// place's start, end and range; then the report statements.
+export function describeForNarrative(events: GeoEvent[], from: number, to: number, maxSeries = 60, maxStatements = 60): string {
+  const { series, statements } = windowSeries(events, from, to);
+  const out: string[] = [`Window: ${when(from)} to ${when(to)}.`];
+  const byMetric = new Map<string, Series[]>();
+  for (const s of series) byMetric.set(s.metric, [...(byMetric.get(s.metric) ?? []), s]);
+  const metrics = [...byMetric.entries()].sort((a, b) => b[1].length - a[1].length);
+  let budget = maxSeries;
+  for (const [metric, list] of metrics) {
+    if (budget <= 0) break;
+    const up = list.filter((s) => s.end.v > s.start.v).length,
+      down = list.filter((s) => s.end.v < s.start.v).length;
+    out.push(
+      `\n## ${metric}: ${list.length} places. Median ${r1(median(list.map((s) => s.start.v)))} at the start, ${r1(median(list.map((s) => s.end.v)))} at the end; ${up} rose, ${down} fell, ${list.length - up - down} unchanged.`,
+    );
+    const ranked = [...list].sort((a, b) => Math.abs(b.end.v - b.start.v) - Math.abs(a.end.v - a.start.v)).slice(0, Math.max(4, Math.min(budget, 20)));
+    budget -= ranked.length;
+    for (const s of ranked) {
+      const d = s.end.v - s.start.v;
+      out.push(
+        `- ${s.place}: ${r1(s.start.v)} (${when(s.start.t)}) to ${r1(s.end.v)} (${when(s.end.t)}), ${d >= 0 ? "+" : ""}${r1(d)}; high ${r1(s.high.v)} (${when(s.high.t)}), low ${r1(s.low.v)} (${when(s.low.t)}). Latest reading: ${s.end.title}`,
+      );
+    }
+  }
+  if (statements.length) {
+    out.push(`\n## Statements from the reports dated in the window`);
+    for (const e of statements.slice(-maxStatements)) out.push(`- ${when(e.t)}, ${e.place}: ${e.title}. ${e.summary}`.slice(0, 400));
+  }
+  if (!series.length && !statements.length) out.push("Nothing is dated inside this window in the area on the map.");
+  return out.join("\n");
+}

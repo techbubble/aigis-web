@@ -2,35 +2,18 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { ContextTopic, Dataset } from "@/lib/types";
-import type { Brief, BriefFinding, BriefSource } from "@/lib/ai/brief";
+import type { Brief, BriefSource } from "@/lib/ai/brief";
 import { windowStats } from "@/lib/analysis/window";
 import { inBounds, type Filter } from "./explorer-state";
 import { ThinkingIcon } from "./ThinkingIcon";
 
-const day = (t: number) => new Date(t).toISOString().slice(0, 10);
+const month = (t: number) => new Date(t).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
 type Partial<T> = { [K in keyof T]?: T[K] extends (infer U)[] ? Partial<U>[] : T[K] extends object ? Partial<T[K]> : T[K] };
 type PartialBrief = Partial<Brief>;
 
-const PRIORITY: Record<BriefFinding["priority"], { label: string; color: string }> = {
-  high: { label: "High", color: "#f87171" },
-  medium: { label: "Medium", color: "#fbbf24" },
-  low: { label: "Low", color: "#64748b" },
-};
-const KIND: Record<BriefFinding["kind"], string> = {
-  trend: "Trend",
-  "turning-point": "Turning point",
-  divergence: "Divergence",
-  outlier: "Outlier",
-  leader: "Leader",
-  comparison: "Comparison",
-  context: "From the web",
-};
-
-// The intelligence layer over the map: what the selected window holds inside
-// the region in view, in numbers computed here, and a streamed briefing of
-// findings as cards ranked by priority, each with its dates, places and the
-// number that proves it.
+// The analysis of the map: a streamed headline and narrative about what
+// happened in the area on the map during the selected window.
 export function Briefing({
   dataset,
   window: win,
@@ -165,12 +148,22 @@ export function Briefing({
   }, [key, empty, frozen]);
 
   const toggle = (id: string) => onContexts(enabled.includes(id) ? enabled.filter((x) => x !== id) : [...enabled, id]);
-  const v = stats.values;
-  const fmt = (n: number) => (Math.abs(n) >= 100 ? Math.round(n).toLocaleString() : n.toFixed(Math.abs(n) >= 10 ? 1 : 2));
-  const delta = stats.prevCount ? Math.round(((stats.count - stats.prevCount) / stats.prevCount) * 100) : null;
   const shown = stale ? null : brief;
-  const findings = (shown?.findings ?? []).filter((f): f is Partial<BriefFinding> & { title: string } => typeof f?.title === "string" && f.title.length > 0);
+  const paragraphs = (typeof shown?.narrative === "string" ? shown.narrative : "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   const cite = (n: number) => sources.find((s) => s.n === n);
+  // Citation markers like [2] become links to the source.
+  const withCites = (text: string) =>
+    text.split(/(\[\d+\])/g).map((part, i) => {
+      const m = /^\[(\d+)\]$/.exec(part);
+      const src = m ? cite(Number(m[1])) : null;
+      return src ? (
+        <a key={i} href={src.url} target="_blank" rel="noreferrer" title={src.title} className="text-glow hover:underline">
+          {part}
+        </a>
+      ) : (
+        part
+      );
+    });
 
   const tabs = (
     <div className="flex overflow-hidden rounded-xl bg-ink/70 p-1 text-xs shadow-inner">
@@ -188,12 +181,12 @@ export function Briefing({
       <div className="space-y-3">
         {tabs}
         <div className="text-xs leading-relaxed text-mist">
-          Pick what Telligis should look up on the web for the dates and places on the map. Each selection adds cited findings to the analysis.
+          Selected topics are searched on the web for the dates and places on the map. Results are cited in the briefing.
           {contexts.length === 0 ? " No research topics were proposed for this story." : ""}
         </div>
         {!researchAllowed && contexts.length > 0 && (
           <a href="/pricing" className="flex items-center justify-between gap-3 rounded-xl border border-glow/40 bg-glow/5 px-3.5 py-3 text-xs text-fog hover:bg-glow/10">
-            <span>Live, cited outside research is part of Pro.</span>
+            <span>Outside research is a Pro feature.</span>
             <span className="shrink-0 font-semibold text-glow">See Pro</span>
           </a>
         )}
@@ -222,125 +215,30 @@ export function Briefing({
     <div className="space-y-3">
       {tabs}
       <div className="text-xs text-mist">
-        {empty ? "No events" : <b className="text-fog">{stats.count.toLocaleString()} events</b>} on the map between <b className="text-fog">{day(win[0])}</b> and <b className="text-fog">{day(win[1])}</b>. Pan, zoom or move the window to change what is analyzed.
-      </div>
-
-      {/* The window in numbers, before any model has spoken. */}
-      <div className="flex flex-wrap gap-1.5 text-[11px]">
-        {delta != null && delta !== 0 && (
-          <Chip>
-            <span className={delta > 0 ? "text-emerald-600" : "text-rose-600"}>
-              {delta > 0 ? "+" : ""}
-              {delta}% events
-            </span>{" "}
-            vs the window before
-          </Chip>
-        )}
-        {stats.byPlace.length > 0 && (
-          <Chip>
-            {stats.byPlace.slice(0, 3).map((p) => p.name).join(", ")}
-            {stats.byPlace.length > 3 ? ` and ${stats.byPlace.length - 3} more places` : ""}
-          </Chip>
-        )}
-        {stats.byCategory.slice(0, 3).map((c) => (
-          <Chip key={c.name}>
-            {c.name} <b className="text-fog">{c.count}</b>
-            {c.prev ? <span className="text-dim"> ({c.prev})</span> : null}
-          </Chip>
-        ))}
-        {v && (
-          <Chip>
-            mean <b className="text-fog">{fmt(v.mean)}</b>
-            {v.unit ? ` ${v.unit}` : ""}
-            {v.prevMean != null ? <span className="text-dim"> was {fmt(v.prevMean)}</span> : null}
-          </Chip>
-        )}
+        The area on the map from <b className="text-fog">{month(win[0])}</b> to <b className="text-fog">{month(win[1])}</b>. Pan, zoom or move the window to change it.
       </div>
 
       {/* The verdict */}
       {shown?.headline ? (
         <div className="tile-verdict rounded-xl px-4 py-3.5 text-base font-semibold leading-snug text-ink">{shown.headline}</div>
       ) : empty ? (
-        <div className="tile rounded-xl px-4 py-3 text-xs text-mist">No events in this window inside the region on the map. Widen the window or move the map.</div>
+        <div className="tile rounded-xl px-4 py-3 text-xs text-mist">Nothing on the map is dated inside this window.</div>
       ) : (
         <div className="tile flex items-center gap-3 rounded-xl px-4 py-3 text-xs text-mist">
           <ThinkingIcon size={24} />
           <span>
             <span className="font-medium text-fog">Thinking</span>
             <span className="mx-1.5 text-dim">·</span>
-            {enabled.length ? "researching the web and reading " : "reading "}
-            {stats.count.toLocaleString()} events
+            {enabled.length ? "researching the web and reading the reports" : "reading the reports"}
           </span>
         </div>
       )}
 
-      {/* Findings as cards */}
-      {findings.map((f, i) => {
-        const pr = PRIORITY[f.priority ?? "low"];
-        const m = f.metric;
-        const dir = m?.direction;
-        const dirColor = dir === "up" ? "text-emerald-600" : dir === "down" ? "text-rose-600" : "text-fog";
-        return (
-          <div key={i} className="tile relative overflow-hidden rounded-xl p-4 pl-5" style={{ "--tint": pr.color } as React.CSSProperties}>
-            <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: pr.color }} />
-            <div className="flex items-center gap-2 text-[10px]">
-              <span className="rounded px-1.5 py-0.5 font-semibold uppercase tracking-wider" style={{ background: pr.color + "22", color: pr.color }}>
-                {pr.label}
-              </span>
-              {f.kind && <span className="uppercase tracking-wider text-dim">{KIND[f.kind]}</span>}
-              {f.when && <span className="ml-auto font-mono text-dim">{f.when}</span>}
-            </div>
-            {/* Phones: the number gets its own row under the title, its label
-                beside it. Wider screens: title and number share the top row.
-                The detail always runs the full width below. */}
-            <div className="mt-1.5 flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-3">
-              <div className="min-w-0 flex-1 text-base font-semibold leading-snug text-fog">{f.title}</div>
-              {m?.value && (
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 md:max-w-[45%] md:shrink-0 md:flex-col md:items-end md:gap-0 md:text-right">
-                  <div className={`font-mono text-2xl font-semibold leading-none ${dirColor}`}>
-                    {dir === "up" ? "▲ " : dir === "down" ? "▼ " : ""}
-                    {m.value}
-                  </div>
-                  {(m.label || m.change) && <div className="text-[10px] leading-tight text-dim md:mt-1">{[m.label, m.change].filter(Boolean).join(" · ")}</div>}
-                </div>
-              )}
-            </div>
-            {f.detail && <div className="mt-2 text-[13px] leading-relaxed text-mist">{f.detail}</div>}
-            {((f.places?.length ?? 0) > 0 || (f.cites?.length ?? 0) > 0) && (
-              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
-                {f.places?.filter((p): p is string => typeof p === "string").map((p) => (
-                  <span key={p} className="rounded-full bg-ink/60 px-2 py-0.5 text-mist">
-                    {p}
-                  </span>
-                ))}
-                {f.cites
-                  ?.filter((n): n is number => typeof n === "number")
-                  .map((n) => {
-                    const s = cite(n);
-                    return s ? (
-                      <a key={n} href={s.url} target="_blank" rel="noreferrer" title={s.title} className="rounded-full border border-glow/40 px-2 py-0.5 text-glow hover:bg-glow/10">
-                        [{n}]
-                      </a>
-                    ) : null;
-                  })}
-              </div>
-            )}
-          </div>
-        );
-      })}
-
-      {/* Hypotheses */}
-      {(shown?.hypotheses ?? []).filter((h) => h?.claim).length > 0 && (
-        <div className="tile rounded-xl p-4" style={{ "--tint": "var(--glow-2)" } as React.CSSProperties}>
-          <div className="text-[10px] font-semibold uppercase tracking-[0.15em] text-dim">May mean</div>
-          <ul className="mt-1.5 space-y-1.5">
-            {shown!.hypotheses!.filter((h) => h?.claim).map((h, i) => (
-              <li key={i} className="text-xs leading-relaxed text-mist">
-                <span className="text-fog">{h.claim}</span>
-                {h.basis ? <span className="text-dim"> {h.basis}</span> : null}
-              </li>
-            ))}
-          </ul>
+      {paragraphs.length > 0 && (
+        <div className="space-y-3 text-[14px] leading-relaxed text-fog">
+          {paragraphs.map((p, i) => (
+            <p key={i}>{withCites(p)}</p>
+          ))}
         </div>
       )}
 
@@ -371,8 +269,4 @@ export function Briefing({
       {children}
     </div>
   );
-}
-
-function Chip({ children }: { children: React.ReactNode }) {
-  return <span className="rounded-md bg-ink/60 px-2 py-0.5 text-mist">{children}</span>;
 }

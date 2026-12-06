@@ -5,7 +5,7 @@ import { FocusMapInput } from "@/lib/ai/tools";
 import { loadDataset } from "@/lib/store";
 import type { Dataset, GeoEvent } from "@/lib/types";
 import { bucketLabel } from "@/lib/analysis/insights";
-import { describeWindow, windowStats } from "@/lib/analysis/window";
+import { describeForNarrative } from "@/lib/analysis/window";
 import { inBounds } from "@/components/explorer-state";
 import { research, type ResearchNote } from "@/lib/ai/research";
 import type { ContextTopic } from "@/lib/types";
@@ -27,11 +27,11 @@ function systemPrompt(ds: Dataset, win: [number, number] | null, bbox: [number, 
   const maxInline = 400;
   const inline = ds.events.length <= maxInline ? ds.events : [];
   const insights = (ds.insights ?? []).slice(0, 15).map((i) => `- [${i.kind}] ${i.title}: ${i.detail}`).join("\n");
-  const view = win ? describeWindow(windowStats(ds, win[0], win[1], inBounds(ds.events, bbox), bbox)) : null;
-  return `You are Telligis, a geographic intelligence analyst. The user is looking at an animated map of a dataset and talks to you to understand it: what the events in view add up to, why they happened, what outside forces explain them. Be concrete, cite places, dates and counts. Keep answers under 150 words unless asked for detail. Never invent events that are not in the data; if you need data you do not have inline, call queryEvents.
+  const view = win ? describeForNarrative(inBounds(ds.events, bbox), win[0], win[1], 30, 25) : null;
+  return `You are Telligis, a geographic intelligence analyst. The user is looking at an animated map of a dataset and asks you about it. Answer with facts from the data and enabled outside sources: places, dates, counts and values. State causes only when a source states them, and attribute them to that source. No hypotheses, speculation, opinions, adjectives of judgment, recommendations, suggestions or follow-up questions. Keep answers under 150 words unless asked for detail. Never invent events that are not in the data; if you need data you do not have inline, call queryEvents.
 
-When the user asks to see, show, replay, animate, focus, zoom or compare something, call focusMap so the map changes. When you reference a specific subset of events, call focusMap with their ids so they are highlighted. One focusMap call per answer is usually right; put it before your prose. Mention cause and effect only as hypotheses backed by timing and location, and say so.
-${topics.length ? `\nOutside context the user has enabled: ${topics.map((t) => `${t.label} (${t.sources.join(", ")})`).join("; ")}. When a question needs facts from outside the data (rates, policy, weather, news, an industry series), call research with a precise question naming the places and dates, then answer with the figures and cite the sources by title. Do not call research for questions the data answers.` : "\nNo outside context sources are enabled; answer from the data and say when an outside source would be needed."}
+When the user asks to see, show, replay, animate, focus, zoom or compare something, call focusMap so the map changes. When you reference a specific subset of events, call focusMap with their ids so they are highlighted. One focusMap call per answer is usually right; put it before your prose.
+${topics.length ? `\nOutside context the user has enabled: ${topics.map((t) => `${t.label} (${t.sources.join(", ")})`).join("; ")}. When a question needs facts from outside the data (rates, policy, weather, news, an industry series), call research with a precise question naming the places and dates, then answer with the figures and cite the sources by title. Do not call research for questions the data answers.` : "\nNo outside context sources are enabled; answer from the data."}
 ${view ? `\nWhat the user is looking at right now (the selected time window${bbox ? ", inside the region the map shows" : ""}; "here", "this" and "now" refer to it). Do not move the map unless asked to:\n${view}\n` : ""}
 Dataset: "${ds.name}" with ${s.count} located, dated events from ${s.tMin != null ? fmtDay(s.tMin) : "?"} to ${s.tMax != null ? fmtDay(s.tMax) : "?"}.
 Sources: ${ds.sources.map((f) => `${f.name} (${f.kind}${f.rows ? `, ${f.rows} rows` : ""})`).join("; ")}.

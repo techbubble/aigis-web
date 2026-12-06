@@ -18,7 +18,7 @@ export const sample: Sample = {
   id: "los-angeles-county",
   title: "Los Angeles County Commercial Real Estate",
   tagline: "Kidder Mathews submarket vacancy + Kidder Mathews and Cushman & Wakefield reports",
-  blurb: "Office and industrial vacancy, rents and absorption for thirteen Los Angeles County regions, every quarter from 2019 and 2020 to the third quarter of 2026, read with the latest Kidder Mathews and Cushman & Wakefield reports. It shows Downtown's office vacancy still climbing, the Westside and the Valley starting to ease, the studio towns emptying, and industrial rents near the ports falling back from their 2023 peak.",
+  blurb: "Office and industrial vacancy, rents and absorption for thirteen Los Angeles County regions, by quarter from 2019 and 2020 to the third quarter of 2026, with the latest Kidder Mathews and Cushman & Wakefield reports. It covers office vacancy by region, office vacancy in Burbank and Hollywood, and industrial vacancy and asking rents near the ports.",
   files: [
     "los_angeles_county_commercial_submarkets.csv",
     "kidder_mathews_los_angeles_office_3q_2026.pdf",
@@ -32,12 +32,6 @@ export const sample: Sample = {
     { label: "Kidder Mathews Los Angeles Industrial, 3Q 2026", kind: "pdf" },
     { label: "Cushman & Wakefield Los Angeles Office MarketBeat, Q3 2026", kind: "pdf" },
     { label: "Cushman & Wakefield Los Angeles Industrial MarketBeat, Q3 2026", kind: "pdf" },
-  ],
-  questions: [
-    "Which office regions have vacancy falling, and which are still rising?",
-    "How far has Downtown Los Angeles office vacancy climbed since 2020?",
-    "Where did industrial vacancy rise the most after 2022?",
-    "How much have industrial asking rents fallen since their 2023 peak?",
   ],
   accent: "#db2777",
   theme: "inkwash",
@@ -61,7 +55,7 @@ export const story: Story = {
   id: "los-angeles-county",
   kicker: "West · Los Angeles County · 13 submarkets · 2019 to 2026",
   headline: "Downtown LA office vacancy reached 24.4%, and Central LA warehouse rents fell 27% from their 2023 peak",
-  dek: "Office vacancy across the county's nine office regions rose from 10.6% in early 2020 to 17.7% in the third quarter of 2026 and has not come down. Downtown is the emptiest region, the Westside and the San Fernando Valley have started to ease, and Burbank and Hollywood, the studio office markets, are near a quarter vacant. Industrial vacancy has climbed from 1.2% to 6.6% and asking rents have fallen back. Quarterly Kidder Mathews data with the latest Kidder Mathews and Cushman & Wakefield reports.",
+  dek: "Office vacancy across the county's nine office regions rose from 10.6% in early 2020 to 17.7% in the third quarter of 2026 and has been between 17.4% and 17.8% for ten quarters. Downtown has the highest vacancy of the nine regions. Vacancy fell over the past year in West Los Angeles and the San Fernando Valley. Burbank and Hollywood, the studio office markets, were 23.4% and 24.5% vacant. Industrial vacancy rose from 1.2% to 6.6%, and industrial asking rents fell from their 2023 peak. Quarterly Kidder Mathews data with the latest Kidder Mathews and Cushman & Wakefield reports.",
   dataThrough: "September 2026",
   readMinutes: 6,
   highlights: [
@@ -72,19 +66,19 @@ export const story: Story = {
   ],
   sections: [
     {
-      heading: "Nine regions, no recovery yet",
+      heading: "Office vacancy, 2020 to 2026",
       blocks: [
-        { kind: "p", text: "Kidder Mathews divides the Los Angeles County office market into nine regions, from the San Fernando Valley to the South Bay. Weighted by inventory, their combined total vacancy was 10.6% in the first quarter of 2020. By the second quarter of 2021 every one of the nine was above its year-earlier rate, and the combined rate kept climbing for three more years, to 17.2% in early 2024." },
-        { kind: "p", text: "Since then it has stalled rather than turned. The combined rate has stayed between 17.4% and 17.8% for ten quarters, and in the third quarter of 2026 it was 17.7%, with six of the nine regions above their year-earlier rates, up from two at the end of 2025. Cushman & Wakefield, which measures a different inventory, put overall Los Angeles office vacancy at 23.2% in the same quarter." },
+        { kind: "p", text: "Kidder Mathews divides the Los Angeles County office market into nine regions, from the San Fernando Valley to the South Bay. Weighted by inventory, their combined total vacancy was 10.6% in the first quarter of 2020. By the second quarter of 2021 every one of the nine was above its year-earlier rate, and the combined rate rose to 17.2% in early 2024." },
+        { kind: "p", text: "The combined rate has been between 17.4% and 17.8% for ten quarters, and in the third quarter of 2026 it was 17.7%, with six of the nine regions above their year-earlier rates, up from two at the end of 2025. Cushman & Wakefield, which measures a different inventory, put overall Los Angeles office vacancy at 23.2% in the same quarter." },
         { kind: "chart" },
         { kind: "quote", text: "Businesses relocating out of California, the persistent effects of ongoing work-from-home dynamics, and an oversupply of Class B properties are all major contributors to the market’s challenges.", source: "Kidder Mathews, Los Angeles Office, 3Q 2026" },
       ],
     },
     {
-      heading: "Downtown keeps emptying while the Westside eases",
+      heading: "Office vacancy by region",
       blocks: [
         { kind: "p", text: "Downtown Los Angeles, the second-largest region at 68.1 million square feet, has had the highest vacancy of the nine in every quarter since the second quarter of 2025. It rose from 14.3% in early 2020 to 24.8% in the second quarter of 2026 and was 24.4% in the third. Its average asking rent fell from $3.16 a square foot a month full service to $3.01 over the same period, while rents rose in seven of the nine regions. Mid-Wilshire, which includes Hollywood, Miracle Mile and West Hollywood, reached 19.8%." },
-        { kind: "p", text: "West Los Angeles, the largest region at 74.4 million square feet and home to Century City and Santa Monica, went from 8.6% vacant in early 2020 to 21.9% in the third quarter of 2025, then eased to 20.5%. The South Bay was down to 15.1% from 17.8% in mid-2023, and the San Fernando Valley to 14.3% from 15.6% at the start of 2026." },
+        { kind: "p", text: "West Los Angeles, the largest region at 74.4 million square feet and home to Century City and Santa Monica, went from 8.6% vacant in early 2020 to 21.9% in the third quarter of 2025 and was 20.5% in the third quarter of 2026. The South Bay was at 15.1%, down from 17.8% in mid-2023, and the San Fernando Valley at 14.3%, down from 15.6% at the start of 2026." },
         {
           kind: "ranks",
           title: "Change in office vacancy, 3Q 2025 to 3Q 2026",
@@ -105,19 +99,19 @@ export const story: Story = {
       ],
     },
     {
-      heading: "The studio towns",
+      heading: "Burbank, Glendale, Pasadena and Hollywood",
       blocks: [
-        { kind: "p", text: "The entertainment slowdown shows up in the Tri-Cities region of Burbank, Glendale and Pasadena, where vacancy rose from 9.0% in early 2020 to 18.6% in the third quarter of 2026. Within it, Kidder Mathews' Burbank submarket, home to Disney and Warner Bros., went from 5.1% total vacancy in the first quarter of 2020 to 23.4%. Hollywood went from 13.0% to 24.5% and Studio/Universal Cities from 5.4% to 11.3%." },
-        { kind: "p", text: "Asking rents in the Tri-Cities rose anyway: the average went from $3.27 a square foot a month to $3.81, a 16.5% increase, the largest among the three most expensive regions." },
+        { kind: "p", text: "In the Tri-Cities region of Burbank, Glendale and Pasadena, vacancy rose from 9.0% in early 2020 to 18.6% in the third quarter of 2026. Within it, Kidder Mathews' Burbank submarket, home to Disney and Warner Bros., went from 5.1% total vacancy in the first quarter of 2020 to 23.4%. Hollywood went from 13.0% to 24.5% and Studio/Universal Cities from 5.4% to 11.3%." },
+        { kind: "p", text: "The Tri-Cities average asking rent rose from $3.27 a square foot a month to $3.81, a 16.5% increase, the largest among the three most expensive regions." },
         { kind: "quote", text: "By contrast, several office-relevant industries contracted YOY, including information (-11,100 jobs), driven largely by motion picture and sound recording (-8,200 jobs), professional and business services (-5,700 jobs) and financial activities (-4,400 jobs), signaling continued caution among many core office users.", source: "Cushman & Wakefield, Los Angeles Office MarketBeat, Q3 2026" },
         { kind: "quote", text: "Return-to-office mandates at major studios, including Paramount's five-day requirement in LA and NBCUniversal's four-day policy, could increase utilization of existing office space but may not translate into meaningful expansion demand as companies consolidate their footprints.", source: "Cushman & Wakefield, Los Angeles Office MarketBeat, Q3 2026" },
       ],
     },
     {
-      heading: "Industrial gave back its boom",
+      heading: "Industrial vacancy and rents",
       blocks: [
         { kind: "p", text: "Across Kidder Mathews' four Los Angeles County industrial regions, weighted by inventory, vacancy fell from 2.3% in mid-2019 to 1.2% at the end of 2021, then rose every year to 6.6% in the third quarter of 2026. The South Bay, which includes the ports of Los Angeles and Long Beach, went from 1.2% in early 2022 to a high of 7.8% in the second quarter of 2026 and was 7.2% in the third. Mid-Cities, without Buena Park and La Palma, reached a series high of 7.1%." },
-        { kind: "p", text: "Rents followed with a lag. Average NNN asking rents in all three regions with a reported rent peaked in the first half of 2023 and have since fallen 27.3% in Central LA, to $1.33 a square foot a month, 26.5% in the South Bay, to $1.47, and 15.0% in the San Gabriel Valley, to $1.42. Cushman & Wakefield, measuring a different inventory, put overall vacancy at 4.3% and reported its first quarterly rent increase since the second quarter of 2023." },
+        { kind: "p", text: "Average NNN asking rents in all three regions with a reported rent peaked in the first half of 2023. Since then they have fallen 27.3% in Central LA, to $1.33 a square foot a month, 26.5% in the South Bay, to $1.47, and 15.0% in the San Gabriel Valley, to $1.42. Cushman & Wakefield, measuring a different inventory, put overall vacancy at 4.3% and reported its first quarterly rent increase since the second quarter of 2023." },
         { kind: "quote", text: "In August, the Port of LA processed 955,907 twenty-foot equivalent units (TEUs), down 0.3% YOY, while the Port of Long Beach handled 919,992 TEUs, up 2.0% YOY, reflecting continued cargo movement amid trade-policy uncertainty.", source: "Cushman & Wakefield, Los Angeles Industrial MarketBeat, Q3 2026" },
         { kind: "quote", text: "Following strong performance in Q2, South Bay continues to see solid demand for Class A buildings from defense technology, advanced manufacturing, space/satellite, and, to a lesser degree, logistics users.", source: "Kidder Mathews, Los Angeles Industrial, 3Q 2026" },
       ],
@@ -128,15 +122,9 @@ export const story: Story = {
   lineLabel: "Office vacancy, inventory-weighted",
   barLabel: "Regions rising",
   unit: "%",
-  explore: [
-    "Move the timeline to 2025 and 2026 and compare Downtown Los Angeles office vacancy with West Los Angeles",
-    "Ask which office regions had vacancy fall over the past year",
-    "Look at South Bay industrial vacancy from 2022 to 2026, next to the ports",
-    "Compare industrial asking rents in Central LA, the South Bay and the San Gabriel Valley since 2023",
-  ],
   sources: [
     { label: "Kidder Mathews, Los Angeles Office market reports", detail: "27 quarterly reports, 1Q 2020 to 3Q 2026: total vacancy, direct full-service asking rent per square foot per month, direct net absorption and inventory for nine regions (Downtown Los Angeles, West Los Angeles, Mid-Wilshire, Tri-Cities, San Fernando Valley, South Bay, San Gabriel Valley, Mid-Cities and Southeast Los Angeles). The 2019 reports drew the Tri-Cities, San Fernando Valley and West Los Angeles boundaries differently and are left out. The 1Q 2024 to 1Q 2025 tables report total rather than direct net absorption, so absorption is blank for those quarters. The 1Q 2020 and 3Q 2026 reports are quoted for Burbank, Hollywood and Studio/Universal Cities." },
-    { label: "Kidder Mathews, Los Angeles Industrial market reports", detail: "27 quarterly reports, 3Q 2019 to 3Q 2026 (2Q and 4Q 2024 not available): total vacancy, NNN asking rent, direct net absorption and inventory for Central, Mid-Cities, San Gabriel Valley and South Bay. The South Bay was redrawn in 3Q 2019, so the series starts there. Mid-Cities leaves out Buena Park/La Palma, in Orange County; its vacancy, inventory and absorption were recomputed without it and its asking rent is not reported." },
+    { label: "Kidder Mathews, Los Angeles Industrial market reports", detail: "27 quarterly reports, 3Q 2019 to 3Q 2026, excluding 2Q and 4Q 2024: total vacancy, NNN asking rent, direct net absorption and inventory for Central, Mid-Cities, San Gabriel Valley and South Bay. The South Bay was redrawn in 3Q 2019, so the series starts there. Mid-Cities leaves out Buena Park/La Palma, in Orange County; its vacancy, inventory and absorption were recomputed without it and its asking rent is not reported." },
     { label: "Cushman & Wakefield, Los Angeles Office MarketBeat, Q3 2026", detail: "Measures a different inventory and submarket set from Kidder Mathews, so its rates differ" },
     { label: "Cushman & Wakefield, Los Angeles Industrial MarketBeat, Q3 2026", detail: "Port of Los Angeles and Port of Long Beach volumes; overall industrial vacancy on a different inventory from Kidder Mathews" },
     { label: "Calculations", detail: "County-level rates are averages of the regional rates weighted by inventory, computed for this story. Rent changes compare the first and last quarters named. No countywide totals are in the table." },

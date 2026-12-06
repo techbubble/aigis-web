@@ -15,7 +15,7 @@ export const sample: Sample = {
   id: "san-francisco-county",
   title: "San Francisco County Commercial Real Estate",
   tagline: "Kidder Mathews submarket office vacancy + Kidder Mathews and Cushman & Wakefield reports",
-  blurb: "Office vacancy, rents and absorption for 14 San Francisco submarkets, every quarter from 2019 to the third quarter of 2026, read with the latest Kidder Mathews and Cushman & Wakefield office reports and Cushman & Wakefield's Bay Area life sciences report. It follows the city from 5% vacant to nearly 32% and back to 26%, and shows which districts the AI leasing wave has reached and which it has not.",
+  blurb: "Office vacancy, rents and absorption for 14 San Francisco submarkets, by quarter from 2019 to the third quarter of 2026, with the latest Kidder Mathews and Cushman & Wakefield office reports and Cushman & Wakefield's Bay Area life sciences report. Citywide office vacancy went from 5% in 2019 to nearly 32% in 2024 and 26% in 2026. It covers vacancy by submarket and AI company leasing.",
   files: [
     "san_francisco_county_commercial_submarkets.csv",
     "kidder_mathews_san_francisco_office_3q_2026.pdf",
@@ -27,12 +27,6 @@ export const sample: Sample = {
     { label: "Kidder Mathews San Francisco Office, 3Q 2026", kind: "pdf" },
     { label: "Cushman & Wakefield San Francisco Office MarketBeat, Q1 2026", kind: "pdf" },
     { label: "Cushman & Wakefield SF Bay Area Life Sciences MarketBeat, Q1 2026", kind: "pdf" },
-  ],
-  questions: [
-    "Which submarkets absorbed the most office space in 2026?",
-    "How far has Mission Bay's vacancy fallen since early 2025?",
-    "Why is Yerba Buena still above 50% vacant?",
-    "Which AI companies signed the largest leases?",
   ],
   accent: "#dc2626",
   theme: "inkwash",
@@ -58,7 +52,7 @@ export const story: Story = {
   id: "san-francisco-county",
   kicker: "Bay Area · San Francisco County · 14 office submarkets · 2019 to 2026",
   headline: "San Francisco office vacancy has fallen from 31.8% to 26.0% since its 2024 peak",
-  dek: "San Francisco's office vacancy rose from 5.0% at the end of 2019 to 31.8% in the third quarter of 2024, and by the third quarter of 2026 it was down to 26.0%. The South Financial District absorbed a net 1.79 million square feet in the first nine months of 2026, about two thirds of the city's total, and Mission Bay fell from 33.6% vacant to 12.9% in six quarters. Yerba Buena went the other way, to 56.9%. Quarterly Kidder Mathews data since 2019, with the latest Kidder Mathews and Cushman & Wakefield reports.",
+  dek: "San Francisco's office vacancy rose from 5.0% at the end of 2019 to 31.8% in the third quarter of 2024 and was 26.0% in the third quarter of 2026. The South Financial District absorbed a net 1.79 million square feet in the first nine months of 2026, about two thirds of the city's total, and Mission Bay fell from 33.6% vacant to 12.9% in six quarters. Yerba Buena rose to 56.9%. Quarterly Kidder Mathews data since 2019, with the latest Kidder Mathews and Cushman & Wakefield reports.",
   dataThrough: "September 2026",
   readMinutes: 6,
   highlights: [
@@ -69,18 +63,18 @@ export const story: Story = {
   ],
   sections: [
     {
-      heading: "From 5% to nearly a third empty",
+      heading: "Office vacancy, 2019 to 2024",
       blocks: [
-        { kind: "p", text: "At the end of 2019 only 5.0% of San Francisco's office space was vacant, by Kidder Mathews' count. Vacancy then rose for nearly five years. In the second quarter of 2021 every one of the 14 submarkets was above its year-earlier rate, and the citywide rate, weighted by inventory, reached 31.8% in the third quarter of 2024." },
-        { kind: "p", text: "The rise was broad. Of the 13 submarkets with readings at the end of 2019, Mid Market rose the most, from 3.8% to a peak of 46.4% in the first quarter of 2025. The Financial District went from 5.7% to 35.0% in the third quarter of 2024, and Mission Bay/China Basin, 0.4% vacant at the end of 2019, peaked at 33.6% in the first quarter of 2025." },
+        { kind: "p", text: "At the end of 2019, 5.0% of San Francisco's office space was vacant, by Kidder Mathews' count. Vacancy then rose for nearly five years. In the second quarter of 2021 all 14 submarkets were above their year-earlier rates, and the citywide rate, weighted by inventory, reached 31.8% in the third quarter of 2024." },
+        { kind: "p", text: "Of the 13 submarkets with readings at the end of 2019, Mid Market rose the most, from 3.8% to a peak of 46.4% in the first quarter of 2025. The Financial District went from 5.7% to 35.0% in the third quarter of 2024, and Mission Bay/China Basin, 0.4% vacant at the end of 2019, peaked at 33.6% in the first quarter of 2025." },
         { kind: "chart" },
-        { kind: "p", text: "Kidder Mathews has redrawn some submarkets along the way. In the fourth quarter of 2020 it cut the city's office inventory from 115.9 million to 97.6 million square feet, including Civic Center, which went from 4.4 million to 0.7 million. Yerba Buena was split from SOMA in the second quarter of 2020, and SOMA and Mission/Potrero lost inventory again at the end of 2024. Rates for those submarkets on either side of a change are not strictly comparable." },
+        { kind: "p", text: "Kidder Mathews has redrawn some submarkets since 2019. In the fourth quarter of 2020 it cut the city's office inventory from 115.9 million to 97.6 million square feet, including Civic Center, which went from 4.4 million to 0.7 million. Yerba Buena was split from SOMA in the second quarter of 2020, and SOMA and Mission/Potrero lost inventory again at the end of 2024. Rates for those submarkets before and after a change are calculated on different inventories." },
       ],
     },
     {
-      heading: "Where the space is filling",
+      heading: "Net absorption and vacancy, 2024 to 2026",
       blocks: [
-        { kind: "p", text: "By the third quarter of 2026 the citywide rate was 26.0%, and only five of the 14 submarkets were above their year-earlier rate, down from 11 two years before. The 14 submarkets absorbed a net 2,752,556 square feet in the first three quarters of 2026, after losing a net 661,651 square feet in 2024 and 59,913 in 2025." },
+        { kind: "p", text: "By the third quarter of 2026 the citywide rate was 26.0%, and five of the 14 submarkets were above their year-earlier rate, down from 11 two years before. The 14 submarkets absorbed a net 2,752,556 square feet in the first three quarters of 2026, after losing a net 661,651 square feet in 2024 and 59,913 in 2025." },
         { kind: "p", text: "The South Financial District accounted for 1,786,899 square feet of that, and its vacancy fell from 29.9% to 21.7% in a year. Mission Bay/China Basin fell 15.7 points, to 12.9%, and had the highest asking rent in the city at $118.87 a square foot a year, full service. Mid Market and Showplace Square each fell more than 10 points." },
         {
           kind: "ranks",
@@ -102,10 +96,10 @@ export const story: Story = {
       ],
     },
     {
-      heading: "Where it is not",
+      heading: "Vacancy by submarket and building class",
       blocks: [
-        { kind: "p", text: "Yerba Buena, around Moscone Center, was 56.9% vacant in the third quarter of 2026, up from 50.9% a year earlier, and lost a net 203,505 square feet in the first three quarters of the year. Jackson Square, 2.7% vacant at the end of 2019, was at 23.5% and lost 134,068 square feet. Mid Market, despite its improvement, was still 32.1% vacant, and SOMA 30.8%." },
-        { kind: "p", text: "The recovery is concentrated in the best buildings. Cushman & Wakefield, which measures the market differently and put citywide vacancy at 31.6% in the first quarter of 2026, reported that the top tier of Class A buildings was close to full." },
+        { kind: "p", text: "Yerba Buena, around Moscone Center, was 56.9% vacant in the third quarter of 2026, up from 50.9% a year earlier, and lost a net 203,505 square feet in the first three quarters of the year. Jackson Square, 2.7% vacant at the end of 2019, was at 23.5% and lost 134,068 square feet. Mid Market was 32.1% vacant and SOMA 30.8%." },
+        { kind: "p", text: "Cushman & Wakefield, which measures the market differently, put citywide vacancy at 31.6% in the first quarter of 2026. It reported lower vacancy in Class A Tier 1 buildings." },
         { kind: "quote", text: "Class A Tier 1 assets remained the top performers this quarter, with asking rents holding at $110.15 psf and direct vacancy staying low at 9.4%.", source: "Cushman & Wakefield, San Francisco Office MarketBeat, Q1 2026" },
         { kind: "quote", text: "Through 2026, nearly 60% of new office leases signed were under 5,000 SF and more than 75% were under 10,000 SF", source: "Kidder Mathews, San Francisco Office, 3Q 2026" },
       ],
@@ -113,9 +107,9 @@ export const story: Story = {
     {
       heading: "Sales and labs",
       blocks: [
-        { kind: "p", text: "Large office towers are changing hands. In the first quarter of 2026 Cushman & Wakefield recorded the sale of the Transamerica Pyramid, 45 Fremont Street for $265 million, or $383 a square foot, and 123 Mission Street for $90 million, or $250 a square foot. Kidder Mathews logged 1,062,670 square feet of office sales in the third quarter." },
+        { kind: "p", text: "In the first quarter of 2026 Cushman & Wakefield recorded the sale of the Transamerica Pyramid, 45 Fremont Street for $265 million, or $383 a square foot, and 123 Mission Street for $90 million, or $250 a square foot. Kidder Mathews logged 1,062,670 square feet of office sales in the third quarter." },
         { kind: "quote", text: "The most notable was the sale of the Transamerica Pyramid for $691 million, or $908 psf", source: "Cushman & Wakefield, San Francisco Office MarketBeat, Q1 2026" },
-        { kind: "p", text: "San Francisco's life sciences market is small next to the Peninsula's. Cushman & Wakefield counted 3,196,430 square feet of lab space in the county in the first quarter of 2026, 15.6% vacant, against 29.8% in San Mateo County. The Gladstone Institute's 180,082-square-foot new lease at 1450 Owens Street in Mission Bay was the largest life sciences lease in the Bay Area that quarter." },
+        { kind: "p", text: "Cushman & Wakefield counted 3,196,430 square feet of lab space in San Francisco County in the first quarter of 2026, 15.6% vacant. San Mateo County's lab vacancy was 29.8%. The Gladstone Institute's 180,082-square-foot new lease at 1450 Owens Street in Mission Bay was the largest life sciences lease in the Bay Area that quarter." },
       ],
     },
   ],
@@ -124,16 +118,10 @@ export const story: Story = {
   lineLabel: "Office vacancy, inventory-weighted",
   barLabel: "Submarkets rising",
   unit: "%",
-  explore: [
-    "Move the timeline from 2020 to 2024 and watch vacancy spread from the Financial District to every submarket",
-    "Ask which submarkets absorbed the most office space in 2026",
-    "Compare Mission Bay with Yerba Buena since 2024",
-    "Look at the Anthropic and OpenAI leases in the first quarter of 2026",
-  ],
   sources: [
     { label: "Kidder Mathews, San Francisco Office market reports", detail: "30 quarterly reports, 1Q 2019 to 3Q 2026 (none was published for 2Q 2019): total vacancy, asking rent per square foot per year (full service), net absorption and inventory for 14 submarkets. Net absorption is total net absorption, reported from 2021 except in one 2022 quarter that carries only direct absorption; Mid-Market, Van Ness Corridor and Potrero are renamed to their later names (Mid Market, Van Ness Corridor/Chinatown, Mission/Potrero), and South of Market (2Q 2020) to SOMA" },
-    { label: "Cushman & Wakefield, San Francisco Office MarketBeat, Q1 2026", detail: "Citywide vacancy, AI leasing, Class A Tier 1 rents, key leases and sales. Cushman & Wakefield's inventory and vacancy differ from Kidder Mathews'; its figures are quoted, not mixed into the table" },
-    { label: "Cushman & Wakefield, SF Bay Area Life Sciences MarketBeat, Q1 2026", detail: "County-level life sciences inventory, vacancy and key leases. No free submarket-level life sciences series for San Francisco covering 2019 to 2026 was available, so the table covers office space only" },
+    { label: "Cushman & Wakefield, San Francisco Office MarketBeat, Q1 2026", detail: "Citywide vacancy, AI leasing, Class A Tier 1 rents, key leases and sales. Cushman & Wakefield's inventory and vacancy differ from Kidder Mathews'; its figures are quoted and are not in the table" },
+    { label: "Cushman & Wakefield, SF Bay Area Life Sciences MarketBeat, Q1 2026", detail: "County-level life sciences inventory, vacancy and key leases. The table covers office space" },
     { label: "Calculations", detail: "Citywide rates are averages of the submarket rates weighted by inventory, computed for this story" },
   ],
 };

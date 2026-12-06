@@ -16,8 +16,8 @@ import type { Story } from "../stories";
 export const sample: Sample = {
   id: "king-county",
   title: "King County Commercial Real Estate",
-  tagline: "Cushman & Wakefield submarket vacancy + Kidder Mathews and Cushman & Wakefield reports",
-  blurb: "Office and industrial vacancy, rents and absorption for 28 King County submarkets, from the Seattle CBD and South Lake Union to Bellevue, Redmond and the Kent Valley, every quarter from 2019 to the third quarter of 2026, read with the latest Kidder Mathews and Cushman & Wakefield reports. It shows how far downtown Seattle's office market has fallen, why Bellevue's turned later, and how the Kent Valley's warehouses are emptying.",
+  tagline: "Cushman & Wakefield submarket vacancy with Kidder Mathews and Cushman & Wakefield reports",
+  blurb: "Quarterly office and industrial vacancy, asking rents and net absorption for 28 King County submarkets, including the Seattle CBD, South Lake Union, Bellevue, Redmond and the Kent Valley, from 2019 to the third quarter of 2026. Includes the 3Q 2026 Kidder Mathews and Cushman & Wakefield office and industrial reports.",
   files: [
     "king_county_commercial_submarkets.csv",
     "kidder_mathews_seattle_office_3q_2026.pdf",
@@ -31,12 +31,6 @@ export const sample: Sample = {
     { label: "Kidder Mathews Seattle Industrial, 3Q 2026", kind: "pdf" },
     { label: "Cushman & Wakefield Downtown Seattle Office MarketBeat, Q3 2026", kind: "pdf" },
     { label: "Cushman & Wakefield Puget Sound-Eastside Office MarketBeat, Q3 2026", kind: "pdf" },
-  ],
-  questions: [
-    "Which downtown Seattle submarkets have the highest office vacancy?",
-    "How did Bellevue CBD vacancy and rents change after Microsoft moved out of the Bravern?",
-    "Where did office vacancy fall over the past year?",
-    "How fast has industrial vacancy risen in Kent?",
   ],
   accent: "#1769ff",
   theme: "arctic",
@@ -61,8 +55,8 @@ const SERIES: Story["series"] = [
 export const story: Story = {
   id: "king-county",
   kicker: "West · King County · 19 office and 9 industrial submarkets · 2019 to 2026",
-  headline: "Downtown Seattle's office vacancy rose sevenfold to 35.8% while Bellevue's core rents climbed 28%",
-  dek: "Office vacancy across downtown Seattle's four submarkets went from 4.9% at the end of 2019 to 35.8% in the third quarter of 2026, and the Denny Regrade is 43.6% empty. Bellevue's CBD stayed at or below 11.7% until mid-2024 and jumped in 2025, when Microsoft moved out of the Bravern, yet its asking rents are 37% above the Seattle CBD's. In the Kent Valley, industrial vacancy is at a series high. Quarterly Cushman & Wakefield data since 2019, with the latest Kidder Mathews and Cushman & Wakefield reports.",
+  headline: "Downtown Seattle office vacancy rose from 4.9% to 35.8% as Bellevue CBD asking rents rose 28%",
+  dek: "Office vacancy across downtown Seattle's four submarkets was 4.9% at the end of 2019 and 35.8% in the third quarter of 2026. Denny Regrade vacancy was 43.6%. Bellevue CBD vacancy was at or below 11.7% until mid-2024 and rose in 2025, when Microsoft moved out of the Bravern. Bellevue CBD asking rents are 37% above the Seattle CBD's. Industrial vacancy in the Kent Valley is the highest in the series. Data are quarterly Cushman & Wakefield submarket figures since 2019 and the 3Q 2026 Kidder Mathews and Cushman & Wakefield reports.",
   dataThrough: "September 2026",
   readMinutes: 6,
   highlights: [
@@ -73,21 +67,21 @@ export const story: Story = {
   ],
   sections: [
     {
-      heading: "Downtown Seattle emptied first and furthest",
+      heading: "Downtown Seattle office vacancy, 2019 to 2026",
       blocks: [
-        { kind: "p", text: "Cushman & Wakefield divides downtown Seattle into four office submarkets: the Seattle CBD, the Denny Regrade, Pioneer Square and the International District, and Lower Queen Anne and Lake Union, which takes in South Lake Union, home to Amazon's headquarters. Weighted by inventory, their combined vacancy was 4.9% at the end of 2019. It passed 15% in the first quarter of 2021, when all seven of Seattle's office submarkets were above their year-earlier rates, and kept climbing every year after that, to a peak of 36.5% in the first quarter of 2026." },
-        { kind: "p", text: "Every downtown submarket went from nearly full to more than a quarter empty. The Denny Regrade went from 3.6% vacant at the end of 2019 to 43.6% in the third quarter of 2026. The Seattle CBD, the largest at 24.1 million square feet, went from 6.3% to 37.5%, and Pioneer Square and the International District from 5.1% to 37.4%. Lower Queen Anne and Lake Union, at 3.3% in 2019, was at 25.3%." },
+        { kind: "p", text: "Cushman & Wakefield divides downtown Seattle into four office submarkets: the Seattle CBD, the Denny Regrade, Pioneer Square and the International District, and Lower Queen Anne and Lake Union, which takes in South Lake Union, home to Amazon's headquarters. Weighted by inventory, their combined vacancy was 4.9% at the end of 2019. It passed 15% in the first quarter of 2021, when all seven of Seattle's office submarkets were above their year-earlier rates, and rose each year after that to a peak of 36.5% in the first quarter of 2026." },
+        { kind: "p", text: "The Denny Regrade went from 3.6% vacant at the end of 2019 to 43.6% in the third quarter of 2026. The Seattle CBD, the largest at 24.1 million square feet, went from 6.3% to 37.5%, and Pioneer Square and the International District from 5.1% to 37.4%. Lower Queen Anne and Lake Union went from 3.3% in 2019 to 25.3%." },
         { kind: "chart" },
         { kind: "quote", text: "In all, Amazon will give up nearly 595,000 square feet (sf) in Seattle by the end of this summer.", source: "Cushman & Wakefield, Downtown Seattle Office MarketBeat, Q2 2024" },
         { kind: "quote", text: "Amazon is continuing to shed office space in downtown Seattle in favor of new construction across the water in downtown Bellevue.", source: "Cushman & Wakefield, Downtown Seattle Office MarketBeat, Q2 2024" },
       ],
     },
     {
-      heading: "Bellevue held on until Microsoft moved out",
+      heading: "Bellevue and Eastside office vacancy",
       blocks: [
-        { kind: "p", text: "Across Lake Washington, the Bellevue CBD was 3.6% vacant at the end of 2019. It peaked at 11.7% in mid-2021 and was back to 6.5% at the end of 2022, when the Seattle CBD was at 23.3%. The Eastside's suburban submarkets turned first. Cushman & Wakefield tied the rise to the region's largest tech employers." },
+        { kind: "p", text: "Across Lake Washington, the Bellevue CBD was 3.6% vacant at the end of 2019. It peaked at 11.7% in mid-2021 and was 6.5% at the end of 2022, when the Seattle CBD was at 23.3%. Vacancy in the Eastside's suburban submarkets rose before the Bellevue CBD's. Cushman & Wakefield attributed the rise to sublease space from the region's largest tech employers." },
         { kind: "quote", text: "Sublease space has risen by nearly 721,000 sf in a year’s time, with major tech firms Microsoft, Meta, and T-Mobile putting up large blocks of space for sublease.", source: "Cushman & Wakefield, Puget Sound-Eastside Office MarketBeat, Q2 2023" },
-        { kind: "p", text: "The I-90 Corridor went from 4.7% vacant at the end of 2019 to 39.0% in the second quarter of 2025. The Bellevue CBD reached 15.0% in the third quarter of 2024, and its sharpest turn came a year later, when its vacancy jumped from 15.5% to 23.5% and it recorded 1.07 million square feet of negative net absorption in one quarter. It was 25.5% in the third quarter of 2026. Across the seven King County Eastside submarkets, vacancy weighted by inventory was 23.5%, up from 4.7% at the end of 2019." },
+        { kind: "p", text: "The I-90 Corridor went from 4.7% vacant at the end of 2019 to 39.0% in the second quarter of 2025. The Bellevue CBD reached 15.0% in the third quarter of 2024. In the third quarter of 2025 its vacancy rose from 15.5% to 23.5%, with 1.07 million square feet of negative net absorption in that quarter. It was 25.5% in the third quarter of 2026. Across the seven King County Eastside submarkets, vacancy weighted by inventory was 23.5%, up from 4.7% at the end of 2019." },
         { kind: "quote", text: "Overall vacancy in the Bellevue Central Business District (CBD) submarket increased 850 bps YOY to 23.5%; this was mainly due to large move-outs, including Microsoft vacating 750,000 sf at the Bravern I & II.", source: "Cushman & Wakefield, Puget Sound-Eastside Office MarketBeat, Q3 2025" },
         {
           kind: "ranks",
@@ -106,25 +100,25 @@ export const story: Story = {
           ],
           note: "Percentage-point change in overall office vacancy, Cushman & Wakefield submarkets. Four of 19 fell; Kent/Auburn was unchanged.",
         },
-        { kind: "p", text: "The 405 Corridor rose from 14.4% to 24.1% in the third quarter of 2026 alone, with 166,898 square feet of negative net absorption." },
+        { kind: "p", text: "The 405 Corridor's vacancy rose from 14.4% to 24.1% in the third quarter of 2026, with 166,898 square feet of negative net absorption." },
         { kind: "quote", text: "Direct vacancy climbed 1.2% YOY to 7.8 million square feet (msf), while sublease vacancy surged 13.6% YOY to nearly 1.3 msf, primarily due to Meta and Bungie bringing additional sublease space to market.", source: "Cushman & Wakefield, Puget Sound-Eastside Office MarketBeat, Q3 2026" },
       ],
     },
     {
-      heading: "Bellevue still costs more, and AI firms are leasing",
+      heading: "Office asking rents and recent leases",
       blocks: [
-        { kind: "p", text: "Vacancy has not narrowed the price gap between the two downtowns. The Bellevue CBD's average full-service asking rent rose 27.6% from the end of 2019 to $65.88 a square foot a year in the third quarter of 2026. The Seattle CBD's fell 1.8% to $48.00. In Pioneer Square and the International District, asking rents rose 25.6% to $45.73 even as vacancy rose more than sevenfold." },
-        { kind: "p", text: "Kidder Mathews, which measures a different inventory of multi-tenant buildings over 10,000 square feet, put the Seattle CBD at 35.0% vacant and the Bellevue CBD at 23.7% in the third quarter of 2026, and points to a new source of demand." },
+        { kind: "p", text: "The Bellevue CBD's average full-service asking rent rose 27.6% from the end of 2019 to $65.88 a square foot a year in the third quarter of 2026. The Seattle CBD's fell 1.8% to $48.00 over the same period. In Pioneer Square and the International District, asking rents rose 25.6% to $45.73 and vacancy rose more than sevenfold." },
+        { kind: "p", text: "Kidder Mathews' inventory is limited to multi-tenant buildings over 10,000 square feet. It put the Seattle CBD at 35.0% vacant and the Bellevue CBD at 23.7% in the third quarter of 2026. Its report attributes recent leasing to AI firms." },
         { kind: "quote", text: "Much of the recent leasing momentum and demand activity has come from AI firms expanding across the region to access the deep pool of technology-focused talent in Puget Sound.", source: "Kidder Mathews, Seattle Office, 3Q 2026" },
-        { kind: "p", text: "Cushman & Wakefield's third-quarter lease tables list Anthropic expanding by 47,227 square feet at Dexter Yard in the Seattle CBD, in a complex it tracks as life sciences, and Crusoe signing for 46,475 square feet at Key Center and Nscale expanding by 23,070 square feet at The Eight, both in the Bellevue CBD. Bellevue is also where the region's largest office development is going up." },
+        { kind: "p", text: "Cushman & Wakefield's third-quarter lease tables list Anthropic expanding by 47,227 square feet at Dexter Yard in the Seattle CBD, in a complex it tracks as life sciences. They also list Crusoe signing for 46,475 square feet at Key Center and Nscale expanding by 23,070 square feet at The Eight, both in the Bellevue CBD." },
         { kind: "quote", text: "Amazon's Bellevue 600 project, totaling approximately 1.0M SF and scheduled for completion in 4Q 2026, remains the region's largest active office development but is excluded from our statistics because it is an owner-user project.", source: "Kidder Mathews, Seattle Office, 3Q 2026" },
       ],
     },
     {
-      heading: "The Kent Valley's warehouses are emptying too",
+      heading: "King County industrial vacancy, 2019 to 2026",
       blocks: [
-        { kind: "p", text: "King County's industrial market was close to full in 2019. Across the seven industrial submarkets Cushman & Wakefield tracked from the start, from South Seattle to Kent, vacancy weighted by inventory was 3.5% at the end of 2019. It was 9.1% in the third quarter of 2026, the highest in the series." },
-        { kind: "p", text: "Kent, the largest submarket, went from 3.4% to 11.0%, its highest reading since 2019, after losing a net 426,199 square feet in the third quarter of 2026. South Seattle, the second largest, went from 2.5% to 9.2%. Tukwila peaked at 12.3% in the third quarter of 2025 and was at 9.9%. Warehouse asking rents in Kent rose from $0.63 a square foot a month, NNN, at the end of 2019 to $1.01 in the third quarter of 2024, then slipped to $0.92." },
+        { kind: "p", text: "Cushman & Wakefield has tracked seven King County industrial submarkets, from South Seattle to Kent, since 2019. Their vacancy weighted by inventory was 3.5% at the end of 2019 and 9.1% in the third quarter of 2026, the highest in the series." },
+        { kind: "p", text: "Kent, the largest submarket, went from 3.4% to 11.0%, its highest reading since 2019, with 426,199 square feet of negative net absorption in the third quarter of 2026. South Seattle, the second largest, went from 2.5% to 9.2%. Tukwila peaked at 12.3% in the third quarter of 2025 and was 9.9% in the third quarter of 2026. Warehouse asking rents in Kent rose from $0.63 a square foot a month, NNN, at the end of 2019 to $1.01 in the third quarter of 2024 and were $0.92 in the third quarter of 2026." },
         { kind: "quote", text: "The Port of Seattle’s 405,680 SF Des Moines Creek West is expected to deliver by year-end 2026, and Shield AI signed a full-building lease in September, with commencement projected for March 1, 2027.", source: "Kidder Mathews, Seattle Industrial, 3Q 2026" },
         { kind: "quote", text: "The largest vacancy remains Seattle Metro Logistics, a 702,429 SF facility on Port of Seattle land.", source: "Kidder Mathews, Seattle Industrial, 3Q 2026, on the Seattle Close-In market" },
       ],
@@ -135,17 +129,11 @@ export const story: Story = {
   lineLabel: "Downtown Seattle office vacancy",
   barLabel: "Seattle submarkets rising",
   unit: "%",
-  explore: [
-    "Move the timeline to 2025 and compare the Bellevue CBD's office vacancy with the Seattle CBD's",
-    "Ask which office submarkets had vacancy fall over the past year",
-    "Look at industrial vacancy in Kent, Tukwila and South Seattle since 2022",
-    "Compare Kidder Mathews' Seattle CBD vacancy with Cushman & Wakefield's",
-  ],
   sources: [
     { label: "Cushman & Wakefield, Downtown Seattle and Seattle Suburban Office MarketBeats", detail: "31 quarterly reports each, 1Q 2019 to 3Q 2026: overall vacancy, full-service asking rent per square foot per year, net absorption, space under construction and inventory for the Seattle CBD (called the Financial District until 2024), Denny Regrade, Pioneer Square/International District, Lower Queen Anne/Lake Union, North Seattle/Northgate, South Seattle Close-In, East Seattle/Capitol Hill, Tukwila, SeaTac, Renton, Kent/Auburn and Federal Way. Federal Way's Q3 2020 rate (printed as 14.2%, while its vacant space implies about 34%) is left out" },
-    { label: "Cushman & Wakefield, Puget Sound-Eastside Office MarketBeats", detail: "28 quarterly reports, 1Q 2019 to 3Q 2026 (Q1 and Q2 2020 not available; Q3 2021 left out because its vacancy rates disagree with its vacant space): Bellevue CBD, 405 Corridor, 520 Corridor, I-90 Corridor, Bel-Red, Redmond and Kirkland. Bothell/Woodinville, Lynnwood and Everett, which lie wholly or partly in Snohomish County, are left out. The Q2 2023, Q3 2025 and Q3 2026 reports are quoted" },
-    { label: "Cushman & Wakefield, Seattle Industrial MarketBeats", detail: "30 quarterly reports, 1Q 2019 to 3Q 2026 (Q3 2019 not available): South Seattle, Queen Anne to SODO, North of Ship Canal to 205th, SeaTac, Tukwila, Renton and Kent; Auburn and Federal Way from Q2 2020, when they were first reported separately. Warehouse/distribution NNN asking rents; Q1 2019 rents (gross) left out and Q2 2019 rents converted from annual to monthly. Pierce County submarkets left out" },
-    { label: "Kidder Mathews, Seattle Office and Seattle Industrial, 3Q 2026", detail: "Kidder Mathews has published office submarket tables only since 1Q 2025, when it limited its statistics to multi-tenant buildings over 10,000 square feet, and its industrial reports carry no submarket tables, so its figures are quoted rather than used for the series" },
-    { label: "Calculations", detail: "Area-level rates are averages of the submarket rates weighted by inventory, computed for this story; the downtown figure matches Cushman & Wakefield's own Downtown Seattle total. Owner-user buildings, including Amazon's Bellevue 600, are not in either publisher's statistics." },
+    { label: "Cushman & Wakefield, Puget Sound-Eastside Office MarketBeats", detail: "28 quarterly reports, 1Q 2019 to 3Q 2026, excluding Q1 2020, Q2 2020 and Q3 2021 (Q3 2021 vacancy rates do not match its vacant space). Submarkets: Bellevue CBD, 405 Corridor, 520 Corridor, I-90 Corridor, Bel-Red, Redmond and Kirkland. Bothell/Woodinville, Lynnwood and Everett, which lie wholly or partly in Snohomish County, are left out. The Q2 2023, Q3 2025 and Q3 2026 reports are quoted" },
+    { label: "Cushman & Wakefield, Seattle Industrial MarketBeats", detail: "30 quarterly reports, 1Q 2019 to 3Q 2026, excluding Q3 2019. Submarkets: South Seattle, Queen Anne to SODO, North of Ship Canal to 205th, SeaTac, Tukwila, Renton and Kent; Auburn and Federal Way from Q2 2020, when they were first reported separately. Warehouse/distribution NNN asking rents; Q1 2019 rents (gross) left out and Q2 2019 rents converted from annual to monthly. Pierce County submarkets left out" },
+    { label: "Kidder Mathews, Seattle Office and Seattle Industrial, 3Q 2026", detail: "Kidder Mathews office submarket tables start in 1Q 2025, when it limited its statistics to multi-tenant buildings over 10,000 square feet. Its industrial reports have no submarket tables. Kidder Mathews figures are quoted and are not used in the series" },
+    { label: "Calculations", detail: "Area-level rates are averages of the submarket rates weighted by inventory; the downtown figure matches Cushman & Wakefield's own Downtown Seattle total. Owner-user buildings, including Amazon's Bellevue 600, are not in either publisher's statistics." },
   ],
 };

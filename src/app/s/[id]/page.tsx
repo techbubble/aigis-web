@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const ds = view && (await loadDataset(view.datasetId));
   if (!view || !ds) return {};
   const title = view.brief?.headline ? `${view.brief.headline} · ${ds.name}` : `${ds.name} · Telligis`;
-  const top = view.brief?.findings?.[0];
-  const description = `${month(view.window[0])} to ${month(view.window[1])} on the Telligis map.${top ? ` ${top.title}. ${top.detail}` : ""}`.slice(0, 300);
+  const lead = typeof view.brief?.narrative === "string" ? view.brief.narrative.split(/\n\s*\n/)[0].replace(/\[\d+\]/g, "").trim() : "";
+  const description = `${month(view.window[0])} to ${month(view.window[1])}.${lead ? ` ${lead}` : ""}`.slice(0, 300);
   const image = { url: `/s/${id}/image`, width: 1200, height: 630, alt: title };
   return {
     title,

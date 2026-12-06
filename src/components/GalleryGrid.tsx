@@ -5,20 +5,33 @@ import { SAMPLES } from "@/lib/samples";
 // County stories first, then the rest in the order their first story appears.
 const TOPICS = [...new Set(["Bay Area", ...SAMPLES.map((s) => s.topic)])].filter((t) => SAMPLES.some((s) => s.topic === t));
 
-// Gallery story tiles, grouped by topic. Each opens the story's landing page.
+const slug = (t: string) => `region-${t.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+// Report tiles, grouped by region, under a row of pills that jump to each
+// region. The row stays at the top of the screen while the list scrolls.
 export function GalleryGrid() {
   return (
     <>
+      <nav aria-label="Regions" className="sticky top-0 z-20 -mx-6 mt-6 bg-ink/90 px-6 py-3 backdrop-blur">
+        <div className="flex gap-2 overflow-x-auto [scrollbar-width:none]">
+          {TOPICS.map((t) => (
+            <a key={t} href={`#${slug(t)}`} className="shrink-0 whitespace-nowrap rounded-full border border-line bg-ink px-4 py-1.5 text-sm font-semibold text-fog transition hover:border-glow hover:text-glow">
+              {t}
+              <span className="ml-1.5 font-normal text-dim">{SAMPLES.filter((s) => s.topic === t).length}</span>
+            </a>
+          ))}
+        </div>
+      </nav>
       {TOPICS.map((topic) => {
         const items = SAMPLES.filter((s) => s.topic === topic);
         return (
-          <div key={topic} className="mt-14 first-of-type:mt-10">
+          <div key={topic} id={slug(topic)} className="mt-14 scroll-mt-20 first-of-type:mt-6">
             <div className="flex items-baseline gap-3 border-b border-line pb-3">
               <h2 className="text-2xl font-semibold tracking-tight text-fog">
                 {topic}
               </h2>
               <span className="text-sm text-dim">
-                {items.length} {items.length === 1 ? "story" : "stories"}
+                {items.length} {items.length === 1 ? "report" : "reports"}
               </span>
             </div>
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -64,7 +77,7 @@ export function GalleryGrid() {
                         {s.sources.length} public sources
                       </span>
                       <span className="font-semibold text-glow">
-                        Read the story{" "}
+                        Read the report{" "}
                         <span className="inline-block transition group-hover:translate-x-0.5">
                           &rarr;
                         </span>

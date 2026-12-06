@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const ds = await loadDataset(id).catch(() => null);
   if (!ds) return {};
   const title = `${ds.name} · Telligis`;
-  const site = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Telligis: maps that think" };
+  const site = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Telligis: geographic intelligence for commercial real estate" };
   const description = `${ds.events.length.toLocaleString("en-US")} located, dated events on a timeline map. Select a window and Telligis explains what changed.`;
   return {
     title,

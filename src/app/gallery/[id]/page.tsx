@@ -52,7 +52,7 @@ export default async function StoryLanding({ params }: { params: Promise<{ id: s
 
         <div className="mx-auto max-w-7xl px-6 pb-32 pt-10 md:pb-40 md:pt-16">
           <Link href="/#gallery" className="text-sm font-medium text-mist hover:text-fog">
-            &larr; Gallery
+            &larr; Market Reports
           </Link>
           <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-ink/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-fog shadow-sm backdrop-blur">
             <span className="h-2 w-2 rounded-full" style={{ background: sample.accent }} />
@@ -99,20 +99,12 @@ export default async function StoryLanding({ params }: { params: Promise<{ id: s
           </section>
         ))}
 
-        {/* What to do next */}
+        {/* Open the map */}
         <section className="mt-20 overflow-hidden rounded-3xl border border-line bg-ink-2">
           <div className="p-8 md:p-10">
-            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-dim">Explore it yourself</div>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-fog">Every number above is on the map.</h2>
-            <ul className="mt-6 space-y-3">
-              {story.explore.map((e) => (
-                <li key={e} className="flex gap-3 text-lg leading-snug text-mist">
-                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full" style={{ background: sample.accent }} />
-                  {e}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10">
+            <div className="text-xs font-semibold uppercase tracking-[0.16em] text-dim">On the map</div>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-fog">Every figure on this page is on the map.</h2>
+            <div className="mt-8">
               <ViewStory href={href} />
             </div>
           </div>
@@ -129,17 +121,17 @@ export default async function StoryLanding({ params }: { params: Promise<{ id: s
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-xs leading-relaxed text-dim">Figures are computed from the story&apos;s files by Telligis; quotations are verbatim from the reports.</p>
+          <p className="mt-6 text-xs leading-relaxed text-dim">Figures are computed from the files listed above. Quotations are verbatim from the reports.</p>
         </section>
       </article>
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-dim">
           <div className="flex items-center gap-2">
-            <Logo size={18} /> Telligis · geographic intelligence
+            <Logo size={18} /> Telligis
           </div>
           <Link href="/#gallery" className="hover:text-fog">
-            More stories in the Gallery &rarr;
+            More market reports &rarr;
           </Link>
         </div>
       </footer>
@@ -153,7 +145,7 @@ function ViewStory({ href }: { href: string }) {
       href={href}
       className="group inline-flex h-20 items-center gap-4 rounded-full bg-glow px-12 text-2xl font-semibold text-ink shadow-[0_18px_40px_-14px_rgba(23,105,255,0.6)] transition hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-14px_rgba(23,105,255,0.7)] md:h-24 md:px-16 md:text-3xl"
     >
-      View Story
+      Open the map
       <span className="inline-block transition group-hover:translate-x-1">&rarr;</span>
     </Link>
   );

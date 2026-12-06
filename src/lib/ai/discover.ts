@@ -10,7 +10,7 @@ const Schema = z.object({
     z.object({
       kind: z.enum(["turning-point", "divergence", "trend", "connection", "outlier", "leader"]),
       headline: z.string().describe("Under 14 words, a finding with a figure in it, not a topic"),
-      detail: z.string().describe("Two or three sentences with the specific places, dates and numbers that prove it, and what it suggests"),
+      detail: z.string().describe("Two or three sentences with the specific places, dates and numbers that prove it. Facts only: no speculation, opinion or suggestions"),
       timeRange: z.array(z.string()).describe("Two ISO dates [from, to] the finding is about"),
       places: z.array(z.string()).describe("Place names exactly as they appear in the evidence, up to six"),
       categories: z.array(z.string()).describe("Category names exactly as in the evidence, if the finding is about them"),
@@ -27,7 +27,7 @@ export async function discover(ds: Pick<Dataset, "name" | "events" | "summary" |
   const { output } = await generateText({
     model: MODELS.chat,
     output: Output.object({ schema: Schema }),
-    system: `You are Telligis, a geographic intelligence analyst. You are handed computed evidence about a set of located, dated events and you write the findings a reader should see first: five to eight of them, each a pattern or a connection that is meaningful, specific and surprising enough to be worth a sentence. Look for: turning points (when and where a trend reversed), divergence (places or categories that moved apart), leaders and laggards, connections between what the documents claimed and what the numbers then did, and outliers that the statistics flag. Every finding must carry figures, places and dates from the evidence; never invent. Prefer findings that span sources. Findings are about the world the events describe, never about how the documents or events are distributed in time. Treat the pattern engine's bursts as hints to look at a period, not as findings in themselves. Order by importance.`,
+    system: `You are Telligis, a geographic intelligence analyst. You are handed computed evidence about a set of located, dated events and you write the findings a reader should see first: five to eight of them, each a specific pattern stated as fact. Look for: turning points (when and where a trend reversed), divergence (places or categories that moved apart), leaders and laggards, connections between what the documents claimed and what the numbers then did, and outliers that the statistics flag. Every finding must carry figures, places and dates from the evidence; never invent. Prefer findings that span sources. Findings are about the world the events describe, never about how the documents or events are distributed in time. Treat the pattern engine's bursts as hints to look at a period, not as findings in themselves. Order by importance. State facts only: no speculation, causes not stated in a source, opinions, adjectives of judgment, recommendations or suggestions.`,
     prompt: `Story: ${ds.name}\nSources: ${ds.sources.map((f) => `${f.name} (${f.kind})`).join(", ")}\n\nEvidence:\n${evidence}`,
     reasoning: "low",
   });

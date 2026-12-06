@@ -89,15 +89,10 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const brief = view.brief;
   const headline = clip(brief?.headline || ds.name, 110);
   const size = headline.length > 80 ? 40 : headline.length > 55 ? 46 : 54;
-  const stats = (brief?.findings ?? [])
-    .filter((f) => f.metric?.value)
-    .slice(0, 2)
-    .map((f) => ({ value: clip(f.metric.value, 14), label: clip(f.title, 70), up: f.metric.direction === "up", down: f.metric.direction === "down" }));
-  if (!stats.length) {
-    stats.push({ value: inView.length.toLocaleString("en-US"), label: "events in this view", up: false, down: false });
-    const places = new Set(inView.map((ev) => ev.place)).size;
-    stats.push({ value: places.toLocaleString("en-US"), label: places === 1 ? "place" : "places", up: false, down: false });
-  }
+  // The opening of the narrative, cut at a sentence end where one fits.
+  const narr = typeof brief?.narrative === "string" ? brief.narrative.split(/\n\s*\n/)[0].replace(/\[\d+\]/g, "").replace(/\s+/g, " ").trim() : "";
+  const cutAt = narr.length > 230 ? narr.lastIndexOf(". ", 230) : -1;
+  const lead = narr.length <= 230 ? narr : cutAt > 80 ? narr.slice(0, cutAt + 1) : clip(narr, 230);
 
   const [regular, semibold, bold] = await fonts;
   return new ImageResponse(
@@ -119,14 +114,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
             {month(from)} to {month(to)}
             {view.notes.length ? ` · ${view.notes.length} ${view.notes.length === 1 ? "note" : "notes"}` : ""}
           </div>
-          <div style={{ marginTop: "auto", display: "flex", gap: 14 }}>
-            {stats.map((st, i) => (
-              <div key={i} style={{ width: 281, display: "flex", flexDirection: "column", padding: "14px 18px", borderRadius: 16, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.16)" }}>
-                <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: -0.8, color: st.up ? "#4ade80" : st.down ? "#fb7185" : "#ffffff", display: "flex" }}>{st.value}</div>
-                <div style={{ marginTop: 4, fontSize: 15, lineHeight: 1.3, color: "rgba(255,255,255,0.72)", display: "flex" }}>{st.label}</div>
-              </div>
-            ))}
-          </div>
+          {lead ? <div style={{ marginTop: "auto", fontSize: 19, lineHeight: 1.4, color: "rgba(255,255,255,0.78)", display: "flex" }}>{lead}</div> : null}
         </div>
         <div style={{ position: "absolute", left: MAP.x, top: MAP.y, width: MAP.w, height: MAP.h, display: "flex", borderRadius: 24, overflow: "hidden", border: "1px solid rgba(255,255,255,0.14)" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -45,7 +45,7 @@ export function SeriesChart({ series, note, lineLabel = "Median year-over-year c
           <span className="h-3 w-2.5 rounded-sm bg-rose-500/70" /> {barLabel}
         </span>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 block h-auto w-full" role="img" aria-label="Median metro price change by quarter and the number of metros with falling prices">
+      <svg viewBox={`0 0 ${W} ${H}`} className="mt-3 block h-auto w-full" role="img" aria-label={`${lineLabel} and ${barLabel.toLowerCase()}, by quarter`}>
         <defs>
           <linearGradient id="series-area" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="var(--glow)" stopOpacity="0.22" />

@@ -28,7 +28,7 @@ export default async function InvestorsLayout({ children }: { children: React.Re
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-dim">
           <div className="flex items-center gap-2">
-            <Logo size={18} /> Telligis · geographic intelligence
+            <Logo size={18} /> Telligis · commercial real estate maps and briefings
           </div>
           <div>For investors. Not indexed by search engines.</div>
         </div>

@@ -60,8 +60,8 @@ function badge(slide, x, y, label, color, d = 0.5) {
   s.background = { color: "FFFFFF" };
   s.addImage({ path: path.join(here, "logo.png"), x: MX, y: 0.6, w: 0.6, h: 0.6, altText: "Telligis logo" });
   T(s, "TELLIGIS", { x: MX + 0.75, y: 0.68, w: 3, h: 0.45, fontSize: 22, bold: true, charSpacing: 6 });
-  T(s, [{ text: "Maps that ", options: { bold: true } }, { text: "think.", options: { fontFace: SERIF, italic: true, color: BLUE } }], { x: MX, y: 1.75, w: 6.2, h: 2.1, fontSize: 60, valign: "bottom" });
-  T(s, "Surfaces the insights hidden in commercial real estate data and reports.", { x: MX, y: 4.05, w: 5.6, h: 0.9, fontSize: 20, color: MIST });
+  T(s, [{ text: "Geographic intelligence for", options: { bold: true, breakLine: true } }, { text: "commercial real estate", options: { fontFace: SERIF, italic: true, color: BLUE } }], { x: MX, y: 1.45, w: 6.0, h: 2.45, fontSize: 40, valign: "bottom" });
+  T(s, "Market reports and data on a timeline map, with computed briefings.",{ x: MX, y: 4.05, w: 5.6, h: 0.9, fontSize: 20, color: MIST });
   T(s, "Investor deck  ·  December 2026", { x: MX, y: 5.2, w: 5, h: 0.3, fontSize: 12, color: DIM, charSpacing: 1 });
   T(s, "Telligis  ·  telligis.com", { x: MX, y: H - 0.5, w: 4, h: 0.26, fontSize: 9, color: DIM });
   // Mosaic of gallery photos, one per topic first.
@@ -78,11 +78,11 @@ function badge(slide, x, y, label, color, d = 0.5) {
 // 2. Vision
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 1, "Vision", BLUE, "Every document hides an insight", "The turn before the report, the cluster no one connected, the claim the numbers contradict. Telligis finds them and puts them on a map.");
+  header(s, 1, "Vision", BLUE, "Reports and data on a timeline map", "Telligis places each located, dated fact from reports and data on a map and briefs the area and period in view.");
   const cols = [
-    ["TODAY", "Maps show", "A GIS draws what a specialist already structured. It cannot read a report and it cannot say why.", DIM],
-    ["TELLIGIS", "Maps think", "Drop in the files. Every located, dated fact lands on a timeline map, and the system briefs whatever you look at: findings, ranked, with the numbers that prove them.", BLUE],
-    ["THE END STATE", "A living map of the world", "Every story adds facts and the links between them. New documents land on what is already known. The map gets smarter with every upload.", VIOLET],
+    ["GIS TOOLS", "Structured input", "A GIS maps data that a specialist has already structured. It does not read reports.", DIM],
+    ["TELLIGIS", "A timeline map", "Upload PDFs, spreadsheets and market reports. Each located, dated fact goes on a timeline map. Telligis computes a briefing for the area and period in view, with findings ranked by priority and the numbers behind each.", BLUE],
+    ["ORGANIZATIONS", "Shared by a team", "Members of an organization share stories, notes pinned to places and periods, and links to exact map views. Plans are Free and Pro.", VIOLET],
   ];
   const cw = (W - 2 * MX - 2 * 0.4) / 3;
   cols.forEach(([k, t, b, c], i) => {
@@ -98,32 +98,25 @@ function badge(slide, x, y, label, color, d = 0.5) {
 // 3. Problem
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 2, "Problem", "E11D48", "The analyst is the bottleneck", "The where and the when are buried in prose and columns. Turning them into a conclusion is slow and manual.");
+  header(s, 2, "Problem", "E11D48", "Market data is mapped by hand", "Locations and dates sit in report text and spreadsheet columns. Analysts extract them and build the map manually.");
   const pts = [
-    "Research reports, filings, spreadsheets and news arrive faster than any desk can read them. The spatial picture is rebuilt by hand every cycle.",
-    "GIS tools need structured input and trained users. ArcGIS runs thousands of dollars a seat before training; QGIS costs a course and a day of plugins per map.",
-    "Chat assistants answer questions about a file. None of them count the evidence on a map, compare it with the period before, and check the outside world.",
-    "So the map that would make the pattern obvious, the one that moves through time and says why, almost never gets built.",
+    "Brokerage research, filings, spreadsheets and news arrive every quarter. Analysts rebuild the spatial picture by hand each cycle.",
+    "GIS tools such as ArcGIS and QGIS need structured input and trained users.",
+    "Chat assistants answer questions about a file. They do not count events on a map, compare a period with the one before, or pull in outside data.",
+    "Each quarterly update repeats the work. Extract the figures, geocode them, chart them and compare them with the prior quarter.",
   ];
-  T(s, pts.map((p, i) => ({ text: p, options: { bullet: { indent: 18 }, breakLine: i < pts.length - 1, paraSpaceAfter: 12 } })), { x: MX, y: 2.5, w: 7.4, h: 4.0, fontSize: 16, color: MIST, valign: "top" });
-  const stats = [["$1,000s", "per seat per year for enterprise GIS, before training"], ["0", "mainstream tools that read a PDF and draw a conclusion on a map"]];
-  stats.forEach(([v, l], i) => {
-    const x = 8.6, y = 2.5 + i * 2.05;
-    card(s, x, y, W - MX - x, 1.8);
-    T(s, v, { x: x + 0.35, y: y + 0.25, w: 3.5, h: 0.8, fontSize: 44, bold: true, color: "E11D48" });
-    T(s, l, { x: x + 0.35, y: y + 1.05, w: W - MX - x - 0.7, h: 0.6, fontSize: 13, color: MIST, valign: "top" });
-  });
+  T(s, pts.map((p, i) => ({ text: p, options: { bullet: { indent: 18 }, breakLine: i < pts.length - 1, paraSpaceAfter: 12 } })), { x: MX, y: 2.5, w: W - 2 * MX, h: 4.0, fontSize: 18, color: MIST, valign: "top" });
 }
 
 // 4. Solution
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 3, "Solution", BLUE, "Drop in documents. Get the insights.", "Four steps, no GIS skills. The map is the interface; the insight is the product.");
+  header(s, 3, "Solution", BLUE, "From files to a briefing in four steps", "Upload files, review patterns, read the briefing, add outside sources. No GIS training required.");
   const steps = [
-    ["Ingest", "Any file", "PDF, CSV, XLSX, Markdown, scans, photos, charts. Every event gets place, time, value, category, confidence and the source quote.", BLUE],
-    ["Discover", "Patterns, not pins", "A pattern engine scores bursts, hotspots and outliers. A discovery pass finds turning points, divergences, leaders and laggards.", VIOLET],
-    ["Brief", "Brief the window", "Pick a region and a span. Telligis computes the statistics and writes the briefing: a verdict and findings ranked by priority, each with its number.", "10B981"],
-    ["Go deeper", "Context, cited", "At ingest Telligis proposes the outside sources that explain the data. Switch one on and the briefing researches it live, with citations.", "FF8A00"],
+    ["Ingest", "Upload files", "PDF, CSV, XLSX, Markdown, scans, photos and charts. Each event gets a place, time, value, category, confidence score and source quote.", BLUE],
+    ["Discover", "Pattern scoring", "A pattern engine scores bursts, hotspots and outliers. A discovery pass marks turning points, divergences, leaders and laggards.", VIOLET],
+    ["Brief", "Window briefing", "Select a region and a time span. Telligis computes the statistics and writes a briefing with a summary and findings ranked by priority, each with its number.", "10B981"],
+    ["Go deeper", "Cited sources", "At ingest Telligis proposes outside data sources for the story. When one is switched on, the briefing queries it live and cites it.", "FF8A00"],
   ];
   const cw = (W - 2 * MX - 3 * 0.3) / 4;
   steps.forEach(([k, t, b, c], i) => {
@@ -139,27 +132,27 @@ function badge(slide, x, y, label, color, d = 0.5) {
 // 5. Gallery (proof)
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 4, "Proof", VIOLET, `${N} stories, built in public`, "A public gallery of commercial real estate stories built from public data and market reports. Each is a landing page, an article and a live map.");
+  header(s, 4, "Market Reports", VIOLET, `${N} market reports from public data`, "Commercial real estate reports built from public data and brokerage research, each with a landing page, article and map.");
   const cw = (W - 2 * MX - (TOPICS.length - 1) * 0.3) / TOPICS.length;
   TOPICS.forEach((t, i) => {
     const items = SAMPLES.filter((x) => x.topic === t);
     const x = MX + i * (cw + 0.3), y = 2.45;
     card(s, x, y, cw, 4.0);
     s.addImage({ path: photo(items[0]), x: x + 0.12, y: y + 0.12, w: cw - 0.24, h: 1.45, sizing: { type: "cover", w: cw - 0.24, h: 1.45 }, altText: items[0].title });
-    T(s, [{ text: t, options: { bold: true, color: TOPIC_COLOR[t] } }, { text: `   ${items.length} ${items.length === 1 ? "story" : "stories"}`, options: { color: DIM } }], { x: x + 0.3, y: y + 1.75, w: cw - 0.6, h: 0.35, fontSize: 14 });
-    T(s, items.slice(0, 6).map((it, k) => ({ text: t === "National" ? it.title : it.title.replace(/ Commercial Real Estate$/, ""), options: { breakLine: k < Math.min(items.length, 6) - 1, paraSpaceAfter: 4 } })), { x: x + 0.3, y: y + 2.2, w: cw - 0.6, h: 1.65, fontSize: 12, color: MIST, valign: "top" });
+    T(s, [{ text: t, options: { bold: true, color: TOPIC_COLOR[t] } }, { text: `${items.length} ${items.length === 1 ? "report" : "reports"}`, options: { color: DIM, fontSize: 11, bold: false, breakLine: false } }].map((r, k) => (k === 0 ? { ...r, options: { ...r.options, breakLine: true } } : r)), { x: x + 0.3, y: y + 1.68, w: cw - 0.6, h: 0.5, fontSize: 14 });
+    T(s, items.slice(0, 6).map((it, k) => ({ text: t === "National" ? it.title.replace(/^U\.S\. /, "").replace(/Commercial Real Estate/, "CRE") : it.title.replace(/ Commercial Real Estate$/, ""), options: { breakLine: k < Math.min(items.length, 6) - 1, paraSpaceAfter: 4 } })), { x: x + 0.3, y: y + 2.2, w: cw - 0.6, h: 1.65, fontSize: 12, color: MIST, valign: "top" });
   });
 }
 
 // 6. Technology
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 5, "Technology", "10B981", "Computed where it counts", "Numbers from code, words from models, evidence from the files. That is what makes the output trustworthy.");
+  header(s, 5, "Technology", "10B981", "How briefings are produced", "Statistics are computed in code. Models extract events and write the text. Every event links to its source quote.");
   const items = [
-    ["Reads anything", "PDF, spreadsheets, scans, photos and charts become located, dated events with a value, a category, a confidence score and the source quote.", BLUE],
-    ["Deterministic analysis", "Window statistics, comparisons with the prior period and the pattern engine are computed. The model only writes over exact numbers; it never invents them.", "10B981"],
-    ["Research with receipts", "Outside sources proposed at ingest, researched live when switched on. Every research-backed finding carries numbered citations.", VIOLET],
-    ["Cheap enough to be everywhere", "Small models by role, swappable without code changes. A 6,000-event story costs under a dollar to ingest and cents to serve.", "FF8A00"],
+    ["Extraction", "PDFs, spreadsheets, scans, photos and charts become located, dated events with a value, a category, a confidence score and the source quote.", BLUE],
+    ["Deterministic analysis", "Window statistics, prior-period comparisons and pattern scores are computed in code. The model writes the briefing text from those computed numbers.", "10B981"],
+    ["Cited research", "Outside sources are proposed at ingest and queried live when switched on. Each research-backed finding carries numbered citations.", VIOLET],
+    ["Model routing", "Models are assigned by role: extraction, briefing, chat and research. Each can be replaced without code changes.", "FF8A00"],
   ];
   const cw = (W - 2 * MX - 0.4) / 2;
   items.forEach(([t, b, c], i) => {
@@ -174,8 +167,8 @@ function badge(slide, x, y, label, color, d = 0.5) {
 // 7. Competition
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 6, "Competition", "E11D48", "Everyone draws maps. Nobody explains them.", "Where the alternatives stop, and where Telligis starts.");
-  const cols = ["", "Reads documents", "Analyzes a window", "Cites outside world", "Needs GIS skills"];
+  header(s, 6, "Competition", "E11D48", "Comparison with existing tools", "GIS, BI and chat tools compared on four capabilities.");
+  const cols = ["", "Reads documents", "Analyzes a window", "Cites outside sources", "Needs GIS skills"];
   const rows = [
     ["Esri ArcGIS, QGIS", "No", "No", "No", "Yes"],
     ["CARTO, Felt, Kepler", "No", "Partly", "No", "Partly"],
@@ -189,18 +182,18 @@ function badge(slide, x, y, label, color, d = 0.5) {
     return r.map((v, j) => ({ text: v, options: { bold: us || j === 0, color: us ? BLUE : j === 0 ? INK : MIST, fill: { color: us ? "EEF4FF" : "FFFFFF" }, fontSize: 14 } }));
   });
   s.addTable([head, ...body], { x: MX, y: 2.45, w: W - 2 * MX, colW: [3.73, 2.25, 2.25, 2.25, 1.65], rowH: 0.55, fontFace: FONT, border: { type: "solid", color: LINE, pt: 0.75 }, valign: "middle", margin: [0.04, 0.12, 0.04, 0.12] });
-  T(s, "The incumbents sell drawing tools to specialists. The assistants answer one question at a time. Telligis sells conclusions to the people who hold the documents.", { x: MX, y: 6.0, w: W - 2 * MX, h: 0.6, fontSize: 14, color: MIST });
+  T(s, "GIS tools map structured data for trained users. BI tools chart data already in tables. Chat assistants answer questions about uploaded files. Telligis reads the files, maps the events and briefs the selected window.",{ x: MX, y: 6.0, w: W - 2 * MX, h: 0.6, fontSize: 14, color: MIST });
 }
 
 // 8. Moat
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 7, "Moat", VIOLET, "Every county and every note compounds", "Four things that accumulate and that a feature cannot copy.");
+  header(s, 7, "Assets", VIOLET, "What Telligis builds up", "County datasets, team notes, source traceability and cost per story.");
   const items = [
-    ["County data, joined and refreshed", "Each high-value county gets submarket vacancy, rents and absorption, assessor rolls and local reports in one refreshed dataset. Eleven counties built, from Santa Clara to Loudoun; each one is costly for anyone else to rebuild."],
-    ["The team's own knowledge", "Signed-in users pin notes to places and periods and share exact views of the map. The notes live on Telligis and feed every briefing, so the map grows into the team's memory."],
-    ["Trust by construction", "Numbers are computed, findings carry their evidence and citations, and every event traces to a quote in a file. Analysts can check, so they can rely."],
-    ["Cost structure", "Under a dollar to ingest a story, cents to serve it, no per-seat licensing in the stack. Pricing can undercut GIS by an order of magnitude at software margins."],
+    ["County datasets", "Each county dataset joins submarket vacancy, rents and absorption, assessor rolls and local reports in one refreshed dataset. Eleven counties are built, from Santa Clara to Loudoun."],
+    ["Team notes and views", "Signed-in members pin notes to places and periods and share exact map views. Notes are stored per organization, and the briefing checks them against the numbers."],
+    ["Traceable evidence", "Numbers are computed in code. Findings carry their evidence and citations. Every event traces to a quote in a source file."],
+    ["Pricing", "Pro is $499 a month with 5 seats. Extra seats are $99 a month each."],
   ];
   items.forEach(([t, b], i) => {
     const y = 2.4 + i * 1.05;
@@ -213,19 +206,13 @@ function badge(slide, x, y, label, color, d = 0.5) {
 // 9. Customers
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 8, "Customers", BLUE, "The people with the documents", "A hundred-billion-dollar geospatial market built for specialists. Its next customers are not.");
-  [["$100B", "geospatial analytics, per year"], ["11-13%", "annual growth"]].forEach(([v, l], i) => {
-    const x = MX + i * 2.75, y = 2.5;
-    card(s, x, y, 2.5, 1.7);
-    T(s, v, { x: x + 0.25, y: y + 0.25, w: 2.1, h: 0.75, fontSize: 36, bold: true, color: BLUE });
-    T(s, l, { x: x + 0.25, y: y + 1.05, w: 2.1, h: 0.5, fontSize: 12, color: MIST, valign: "top" });
-  });
-  T(s, "Start with the desks that read commercial market reports every quarter, the same sources the gallery is built from. Every high-value county adds buyers who already pay for local data.", { x: MX, y: 4.5, w: 5.2, h: 1.6, fontSize: 15, color: MIST, valign: "top" });
+  header(s, 8, "Customers", BLUE, "Commercial real estate organizations", "Telligis sells to commercial real estate teams on Free and Pro plans.");
+  T(s, "First customers are desks that read quarterly commercial market reports, the same sources the public market reports are built from.", { x: MX, y: 2.5, w: 5.2, h: 2.0, fontSize: 18, color: MIST, valign: "top" });
   const segs = [
-    ["Brokerages and leasing teams", "Submarket reads for pitches, tenant rep and listings. First wedge."],
+    ["Brokerages and leasing teams", "Submarket data for pitches, tenant rep and listings. First segment."],
     ["Investment managers and REITs", "Acquisition, underwriting and asset management across markets and property types."],
-    ["Lenders and CMBS analysts", "Watching vacancy, rents and distress against loan books by market."],
-    ["Developers and data center operators", "Site selection across supply, absorption, power and pipeline."],
+    ["Lenders and CMBS analysts", "Vacancy, rents and distress tracked against loan books by market."],
+    ["Developers and data center operators", "Site selection by supply, absorption, power and pipeline."],
     ["Appraisers and corporate real estate", "Valuation evidence and portfolio decisions by place and period."],
   ];
   segs.forEach(([t, b], i) => {
@@ -238,11 +225,11 @@ function badge(slide, x, y, label, color, d = 0.5) {
 // 10. Go-to-market
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 9, "Go-to-market", "10B981", "Public data first, then the desks that read it", "Self-serve in, enterprise up. The gallery does the selling.");
+  header(s, 9, "Go-to-market", "10B981", "Market reports, direct sales, then more counties", "Free self-serve sign-up, direct sales to research teams, and expansion county by county.");
   const cols = [
-    ["NOW", "Show, with public data", `A public gallery of ${N} commercial real estate stories built from brokerage market reports, FDIC call reports and county records, nationwide and county by county. Each is a landing page analysts find when they search the market by name. Studio is free to try with your own files.`, BLUE],
-    ["NEXT", "Land the research desk", "Direct sales to research teams at brokerages, funds, REITs and lenders. Shared views, team notes, standing sources and alerts turn a story into a workflow.", VIOLET],
-    ["THEN", "Expand county by county", "Eleven counties now, from Manhattan and Loudoun to Santa Clara and Maricopa; next Cook, Harris, Travis, Fulton, Miami-Dade, Mecklenburg and Denver. Each county is a refreshed dataset and a set of public stories. Partnerships with the brokerages and assessors whose reports we read.", "FF8A00"],
+    ["NOW", "Public market reports", `${N} commercial real estate reports built from brokerage market reports, FDIC call reports and county records, nationwide and by county. Each story has a landing page that search engines index under the market's name. The Free plan covers up to 3 stories from your own files.`, BLUE],
+    ["NEXT", "Direct sales", "Direct sales to research teams at brokerages, funds, REITs and lenders. Pro adds notes, map design, live research and unlimited stories. Standing sources and alerts are planned.", VIOLET],
+    ["THEN", "Add counties", "Eleven counties built, including Manhattan, Loudoun, Santa Clara and Maricopa. Planned next are Cook, Harris, Travis, Fulton, Miami-Dade, Mecklenburg and Denver, each with a refreshed dataset and public stories. Planned partnerships with the brokerages and assessors that publish the reports.", "FF8A00"],
   ];
   const cw = (W - 2 * MX - 2 * 0.5) / 3;
   cols.forEach(([k, t, b, c], i) => {
@@ -258,16 +245,15 @@ function badge(slide, x, y, label, color, d = 0.5) {
 // 11. Revenue
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 10, "Revenue", "FF8A00", "A team subscription, priced per desk", "Organizations subscribe; seats grow with the team. Software margins on a cost base measured in cents.");
+  header(s, 10, "Revenue", "FF8A00", "Organization subscriptions with seats", "Free, Pro and Enterprise. Pro includes 5 seats; extra seats are billed monthly. Enterprise is under contract.");
   const head = ["Tier", "Who and what", "Model", "Includes"].map((c) => ({ text: c, options: { bold: true, color: DIM, fontSize: 12 } }));
   const rows = [
-    ["Free", "A first look: the gallery and up to 3 stories from your own files, up to 3 seats", "No charge", "Briefings, answers, shared links"],
+    ["Free", "Public market reports and up to 3 stories from your own files, up to 3 seats", "No charge", "Briefings, answers, shared links"],
     ["Pro", "Brokerage, fund and lender teams", "$499 a month, 5 seats included", "Notes, map design, live research, unlimited stories"],
-    ["Extra seats", "Pro teams that grow", "$99 per seat per month", "Same features for every seat"],
-    ["Enterprise", "Large brokerages, REITs, lenders", "Platform fee plus seats", "SSO, data room connectors, private models, SLAs"],
+    ["Extra seats", "Pro organizations above 5 members", "$99 per seat per month", "Same features for every seat"],
+    ["Enterprise", "Organizations needing more seats, custom features or integration", "Contract", "Everything in Pro, more seats, custom features, integration"],
   ].map((r) => r.map((v, j) => ({ text: v, options: { bold: j === 0, color: j === 0 ? INK : MIST, fontSize: 13 } })));
   s.addTable([head, ...rows], { x: MX, y: 2.4, w: W - 2 * MX, colW: [2.0, 5.0, 2.4, 2.73], rowH: 0.55, fontFace: FONT, border: { type: "solid", color: LINE, pt: 0.75 }, valign: "middle", margin: [0.04, 0.12, 0.04, 0.12] });
-  T(s, "Unit economics: a story costs under a dollar to ingest and cents to serve; a research-backed briefing costs a few cents. Seat pricing well below one GIS license leaves software margins intact.", { x: MX, y: 5.95, w: W - 2 * MX, h: 0.6, fontSize: 14, color: MIST });
 }
 
 // 12. Contact
@@ -275,8 +261,8 @@ function badge(slide, x, y, label, color, d = 0.5) {
   const s = pres.addSlide();
   s.background = { color: "FFFFFF" };
   T(s, "11   CONTACT", { x: MX, y: 0.45, w: 8, h: 0.3, fontSize: 11, bold: true, color: BLUE, charSpacing: 3 });
-  T(s, [{ text: "Let's build the map that ", options: { bold: true } }, { text: "thinks.", options: { fontFace: SERIF, italic: true, color: BLUE } }], { x: MX, y: 1.9, w: 6.4, h: 1.6, fontSize: 44 });
-  T(s, "The gallery, the vision memo, the agreement and payment instructions are all in one place.", { x: MX, y: 3.6, w: 5.8, h: 0.8, fontSize: 18, color: MIST });
+  T(s, [{ text: "Geographic intelligence for ", options: { bold: true } }, { text: "commercial real estate", options: { fontFace: SERIF, italic: true, color: BLUE } }], { x: MX, y: 1.5, w: 6.6, h: 2.0, fontSize: 34, valign: "bottom" });
+  T(s, "The investor folder has the vision memo, this deck, the SAFE and payment instructions.",{ x: MX, y: 3.6, w: 5.8, h: 0.8, fontSize: 18, color: MIST });
   T(s, [
     { text: "Nik Kalyani, founder", options: { bold: true, breakLine: true } },
     { text: "telligis.com/investor", options: { color: BLUE } },

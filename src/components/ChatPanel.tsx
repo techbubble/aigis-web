@@ -19,7 +19,6 @@ export function ChatPanel({
   filter,
   contexts,
   onContexts,
-  suggestions,
   onFocus,
   handleRef,
   onBusy,
@@ -36,7 +35,6 @@ export function ChatPanel({
   filter: Filter;
   contexts: ContextTopic[];
   onContexts: (ids: string[]) => void;
-  suggestions: string[];
   onFocus: (f: FocusMapInputT) => void;
   handleRef: React.MutableRefObject<ChatHandle | null>;
   // Reports when an answer is in flight, for the ask bar's Stop button.
@@ -109,18 +107,6 @@ export function ChatPanel({
     <div className="flex h-full flex-col">
       <div className="scroll-thin flex-1 space-y-4 overflow-auto px-4 pb-20 pt-4 md:pb-4">
         <Briefing key={briefKey} dataset={dataset} window={win} viewBounds={viewBounds} filter={filter} contexts={contexts} onContexts={onContexts} initial={briefInitial} frozen={briefFrozen} onBrief={onBrief} via={via} researchAllowed={researchAllowed} />
-        {messages.length === 0 && (
-          <div className="text-sm text-mist">
-            <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-dim">Follow up</div>
-            <div className="mt-2 space-y-1.5">
-              {(suggestions.length ? suggestions : DEFAULTS).map((s) => (
-                <button key={s} onClick={() => void sendMessage({ text: s })} className="block w-full rounded-md border border-line bg-ink-2 px-3 py-2 text-left text-xs text-fog hover:bg-ink-3">
-                  {s}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
         {messages.map((m) => (
           <Message key={m.id} m={m} />
         ))}
@@ -132,7 +118,6 @@ export function ChatPanel({
   );
 }
 
-const DEFAULTS = ["What stands out in this data?", "Replay the whole timeline", "Where are the hotspots?", "Which events are anomalies?"];
 
 function Message({ m }: { m: UIMessage }) {
   if (m.role === "user") {

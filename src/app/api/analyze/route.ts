@@ -2,7 +2,7 @@ import { Output, streamText } from "ai";
 import { MODELS } from "@/lib/ai/models";
 import { BriefSchema, type BriefSource } from "@/lib/ai/brief";
 import { research, researchQuestion, type ResearchNote } from "@/lib/ai/research";
-import { describeWindow, windowStats } from "@/lib/analysis/window";
+import { describeForNarrative, windowStats } from "@/lib/analysis/window";
 import { loadDataset } from "@/lib/store";
 import { signData } from "@/lib/auth";
 import { canView, getSession } from "@/lib/tenancy";
@@ -21,8 +21,9 @@ const day = (t: number) => new Date(t).toISOString().slice(0, 10);
 // briefing on the events inside the time window and the map region (bbox is
 // what the map shows), streamed as NDJSON: first {"sources": [...]} for the
 // citations, then {"brief": <partial Brief>} lines as the object grows, and
-// {"error": "..."} if it stops. Findings are cards ranked by priority, each
-// with its dates, places and the number that proves it.
+// {"error": "..."} if it stops. The briefing is a headline and a narrative
+// written from each place's readings over the window and the statements the
+// reports make about it.
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { datasetId?: string; from?: number; to?: number; bbox?: number[] | null; filter?: Partial<Filter>; contexts?: string[]; via?: string } | null;
   if (!body?.datasetId || typeof body.from !== "number" || typeof body.to !== "number") return Response.json({ error: "datasetId, from and to required" }, { status: 400 });
@@ -70,15 +71,17 @@ export async function POST(req: Request) {
     })
     .join("\n\n");
 
-  const system = `You are Telligis, a geographic intelligence analyst. The viewer has selected a time window on a map of "${ds.name}"${bbox ? " and is looking at one region of it" : ""}, and wants to know what the events inside that window and region mean. Only those events are described below; the rest of the dataset is out of view.
+  const system = `You are a commercial real estate research analyst writing for brokers, investors and lenders. The reader has selected a time window on a map of "${ds.name}"${bbox ? " and is looking at one area of it" : ""}. Write what happened in that area during that window.
 
-Write the briefing as structured findings, not prose. Each finding is one card: a title with a figure, one or two sentences of proof, the dates it is about, the places it names, and the single number that makes the point. The number is whatever quantifies the finding: a measured value when the events carry one; otherwise a count, a share, a span in days, a rank, or the change against the previous window. Leave it empty only when nothing quantifies the finding. Rank by priority: high when it changes what a reader would conclude about this region in this window, medium when notable, low when background. Compare with the previous window where the numbers allow it. Name leaders and laggards by place.
-${mineText ? "\nThe viewer has pinned their own notes on this part of the map. Treat them as the viewer's hypotheses and questions, not as data. Where the statistics confirm or contradict a note, say so in a finding and quote the note briefly.\n" : ""}${notesText ? "\nThe research notes are outside context the viewer switched on. Findings that draw on them use kind 'context' and list the citation numbers that support them. Connect the outside facts to what the map shows.\n" : ""}
-Rules: never invent figures; everything must trace to the statistics or the notes. Dates come from the statistics, not from today. American spelling. No preamble.`;
+The data below gives, for each place and metric (vacancy, asking rent, absorption, construction and so on), where it stood when the window opened, where it ended, and its high and low inside the window, followed by statements from market reports dated in the window.
 
-  const prompt = `Dataset: ${ds.name}. Sources: ${ds.sources.map((f) => f.name).join(", ")}.\n\nWindow statistics:\n${describeWindow(stats)}${mineText ? `\n\nThe viewer's notes:\n${mineText}` : ""}${notesText ? `\n\nResearch notes from outside sources (${topics.map((t) => t.label).join("; ")}):\n${notesText}` : "\n\nNo outside context sources are enabled."}`;
+Write a headline and a narrative of three or four paragraphs. The first paragraph states the main development across the area with its figures. The next paragraphs cover how the places differed: which submarkets moved most in each direction, by how much, and between which dates; how property types compared; and what the reports state about leasing, sales, construction and the reasons they give. Use the actual readings (percentages, dollars per square foot, square feet), with place names and dates. Medians describe the typical place. Never mention events, data points, counts of records or the dataset itself. A cause may be stated only when a report in the data states it; attribute it to that report. ${notesText ? "Where research notes are given, use their facts and cite them inline as [n]. " : ""}${mineText ? "The reader's own notes are given; where the data confirms or contradicts a note, say which, briefly. " : ""}
 
-  const result = streamText({ model: MODELS.chat, system, prompt, reasoning: "low", output: Output.object({ schema: BriefSchema }) });
+Write dates as quarters (3Q 2026) or months (September 2026), never as numeric dates. Never write that something is not stated or not known. The headline must agree with the narrative's figures. Describe movement only with figures: no words such as sharply, significantly, notably, dramatically, comparatively, contained, strong, weak, healthy, improved or deteriorated. Rules: every figure must come from the data or the notes. No speculation, opinions, adjectives of judgment, recommendations, suggestions or questions. No lists, headings or markdown. American spelling. No preamble.`;
+
+  const prompt = `Area and window data:\n${describeForNarrative(events, body.from, body.to)}${mineText ? `\n\nThe reader's notes:\n${mineText}` : ""}${notesText ? `\n\nResearch notes from outside sources (${topics.map((t) => t.label).join("; ")}):\n${notesText}` : ""}`;
+
+  const result = streamText({ model: MODELS.chat, system, prompt, reasoning: "medium", output: Output.object({ schema: BriefSchema }) });
   const stream = new ReadableStream<Uint8Array>({
     async start(ctl) {
       const enc = new TextEncoder();

@@ -92,13 +92,13 @@ export function SignIn({ next, setupFor = null }: { next: string; setupFor?: str
             {busy ? "Creating" : "Continue"}
           </button>
           <p className="mt-4 text-xs leading-relaxed text-dim">
-            Joining a colleague&apos;s organization instead? Ask an admin there to invite {email || "your address"}, then sign in again.
+            To join an existing organization, an admin there must invite {email || "your address"} before you sign in.
           </p>
         </form>
       ) : !token ? (
         <form onSubmit={send}>
           <h1 className="text-2xl font-semibold">Sign in</h1>
-          <p className="mt-1.5 text-sm text-mist">Enter your email. A one-time code will be sent to it; no password.</p>
+          <p className="mt-1.5 text-sm text-mist">Enter your email to receive a one-time sign-in code.</p>
           <label className="mt-6 block text-xs font-medium uppercase tracking-[0.2em] text-dim">
             Email
             <input type="email" autoComplete="email" autoFocus required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={field} />

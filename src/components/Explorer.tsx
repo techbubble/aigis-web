@@ -26,7 +26,6 @@ import type { Brief, BriefSource } from "@/lib/ai/brief";
 
 export function Explorer({
   dataset: initial,
-  suggestions,
   defaultTheme,
   mode,
   editable,
@@ -35,7 +34,6 @@ export function Explorer({
   shared = null,
 }: {
   dataset: Dataset;
-  suggestions: string[];
   defaultTheme: string;
   mode: "studio" | "view";
   editable: boolean;
@@ -695,7 +693,6 @@ export function Explorer({
                 filter={filter}
                 contexts={contexts}
                 onContexts={setEnabledContexts}
-                suggestions={suggestions}
                 onFocus={focus}
                 handleRef={chatRef}
                 onBusy={setChatBusy}
@@ -711,7 +708,7 @@ export function Explorer({
           {(panel === "sources" || panel === "stories") && studio && (
             <SourcesPanel view={panel === "stories" ? "stories" : "general"} dataset={dataset} isNew={isNew} editable={editable} themeId={themeId} library={library} onChanged={setDataset} />
           )}
-          {panel === "look" && studio && !designAllowed && <ProUpsell feature="Map design" detail="Choose the basemap look, marker shape and color, and the camera every viewer opens on." />}
+          {panel === "look" && studio && !designAllowed && <ProUpsell feature="Map design" detail="Basemap, marker shape and color, and the view every reader opens on." />}
           {panel === "look" && studio && designAllowed && (
             <DesignPanel
               marker={marker}
@@ -773,7 +770,7 @@ function SharePopover({ url, copied, onCopied }: { url: string; copied: boolean;
   return (
     <div className="absolute right-0 top-full z-50 mt-2 w-[340px] rounded-xl border border-line bg-ink p-3 shadow-2xl max-md:static max-md:w-auto">
       <div className="text-sm font-semibold text-fog">{copied ? "Link copied" : "Link to this view"}</div>
-      <p className="mt-1 text-xs leading-relaxed text-mist">Opens on this map, this time window and this briefing. It updates live once they explore.</p>
+      <p className="mt-1 text-xs leading-relaxed text-mist">Opens with this map area, time window and briefing. The view updates when the reader moves the map or the timeline.</p>
       <div className="mt-2.5 flex items-center gap-2">
         <input readOnly value={url} onFocus={(e) => e.currentTarget.select()} className="min-w-0 flex-1 rounded-lg border border-line bg-ink-2 px-2.5 py-1.5 font-mono text-[11px] text-fog outline-none" />
         <button

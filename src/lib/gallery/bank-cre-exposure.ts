@@ -14,8 +14,8 @@ import type { Story } from "../stories";
 export const sample: Sample = {
   id: "bank-cre-exposure",
   title: "Bank Exposure to Commercial Real Estate",
-  tagline: "FDIC call report data for 185 large banks + FDIC and Federal Reserve reports",
-  blurb: "Commercial real estate loans relative to capital, and the share of those loans gone bad, for 185 large U.S. banks mapped at their headquarters, every quarter from 2019 to the third quarter of 2026, read with the FDIC's latest Quarterly Banking Profile and the Federal Reserve's November 2026 Financial Stability Report. It shows fewer big banks carrying heavy CRE loads and more of them carrying troubled ones, with the pressure concentrated around New York.",
+  tagline: "FDIC call report data for 185 large banks with FDIC and Federal Reserve reports",
+  blurb: "Quarterly commercial real estate loans relative to capital and noncurrent CRE loan rates for 185 large U.S. banks, mapped at their headquarters, from 2019 to the third quarter of 2026. Includes the FDIC's Quarterly Banking Profile for the third quarter of 2026 and the Federal Reserve's November 2026 Financial Stability Report.",
   files: [
     "fdic_bank_cre_exposure_quarterly.csv",
     "fdic_quarterly_banking_profile_q3_2026.pdf",
@@ -25,12 +25,6 @@ export const sample: Sample = {
     { label: "CRE loans to capital and noncurrent CRE rates for 185 banks, FDIC call reports, 2019 to 2026", kind: "table" },
     { label: "FDIC Quarterly Banking Profile, third quarter 2026", kind: "pdf" },
     { label: "Federal Reserve Financial Stability Report, November 2026", kind: "pdf" },
-  ],
-  questions: [
-    "Which large banks hold CRE loans above 300% of their capital?",
-    "Where are noncurrent CRE loans highest, and how fast did they rise?",
-    "How did Flagstar's CRE book change after it absorbed New York Community Bank?",
-    "Which banks cut their CRE concentration the most since 2019?",
   ],
   accent: "#1769ff",
   theme: "midnight",
@@ -54,8 +48,8 @@ const SERIES: Story["series"] = [
 export const story: Story = {
   id: "bank-cre-exposure",
   kicker: "National · Banks · 185 lenders · 2019 to 2026",
-  headline: "Half as many big banks carry heavy commercial real estate loads, but the typical bank's troubled share has quadrupled",
-  dek: "At the end of 2019, 29 of the largest U.S. banks held commercial real estate loans worth 300% or more of their capital. By the third quarter of 2026 only 14 did, after failures, mergers and years of pulling back. Over the same period the median bank's noncurrent CRE rate went from 0.14% to 0.61%, and 18 banks had at least 2% of their CRE loans in trouble. FDIC call report data for 185 banks since 2019, with the FDIC's Quarterly Banking Profile and the Federal Reserve's Financial Stability Report.",
+  headline: "Banks with CRE loans at or above 300% of capital fell from 29 to 14; median noncurrent rate rose to 0.61%",
+  dek: "At the end of 2019, 29 of the largest U.S. banks held commercial real estate loans worth 300% or more of their capital. In the third quarter of 2026, 14 did. Failures, mergers and reductions in CRE loans relative to capital account for the decline. Over the same period the median bank's noncurrent CRE rate went from 0.14% to 0.61%, and 18 banks had at least 2% of their CRE loans noncurrent. Data are FDIC call report figures for 185 banks since 2019, the FDIC's Quarterly Banking Profile and the Federal Reserve's Financial Stability Report.",
   dataThrough: "September 2026",
   readMinutes: 6,
   highlights: [
@@ -66,10 +60,10 @@ export const story: Story = {
   ],
   sections: [
     {
-      heading: "Fewer heavy lenders",
+      heading: "Banks with CRE loans at or above 300% of capital",
       blocks: [
-        { kind: "p", text: "Bank regulators' 2006 guidance flags lenders whose commercial real estate loans reach 300% of their capital. Measured that way, using construction, multifamily and non-owner-occupied commercial property loans against total risk-based capital, 29 of the 173 banks in this set were at or above the line at the end of 2019. In the third quarter of 2026, 14 of 144 were." },
-        { kind: "p", text: "Part of the drop is banks that no longer exist. Signature Bank held CRE loans worth 541.4% of its capital in early 2019 and 299.5% in its last report before it failed in March 2023. New York Community Bank, at 772.1% at the end of 2019, merged into Flagstar. The rest is banks pulling back: the median ratio was 209.6% at the end of 2019 and 197.0% in the third quarter of 2026, and Axos Bank, Amerant Bank, EagleBank, M&T Bank and TriState Capital each cut theirs by more than 115 points." },
+        { kind: "p", text: "Bank regulators' 2006 guidance flags lenders whose commercial real estate loans reach 300% of their capital. Using construction, multifamily and non-owner-occupied commercial property loans against total risk-based capital, 29 of the 173 banks in this set were at or above 300% at the end of 2019. In the third quarter of 2026, 14 of 144 were." },
+        { kind: "p", text: "Some of the banks above 300% in 2019 no longer exist. Signature Bank held CRE loans worth 541.4% of its capital in early 2019 and 299.5% in its last report before it failed in March 2023. New York Community Bank, at 772.1% at the end of 2019, merged into Flagstar. The median ratio was 209.6% at the end of 2019 and 197.0% in the third quarter of 2026. Axos Bank, Amerant Bank, EagleBank, M&T Bank and TriState Capital each reduced theirs by more than 115 points." },
         {
           kind: "ranks",
           title: "Change in CRE loans as a share of capital, 4Q 2019 to 3Q 2026",
@@ -92,26 +86,26 @@ export const story: Story = {
       ],
     },
     {
-      heading: "More loans going bad",
+      heading: "Noncurrent CRE loans",
       blocks: [
-        { kind: "p", text: "Credit quality moved the other way. The median bank's noncurrent rate on CRE loans, the share 90 days or more past due or no longer accruing interest, was 0.14% at the end of 2019. It rose to 0.37% in early 2021, fell back to 0.14% by the end of 2022 as pandemic-era problems cleared, then climbed over the next three years to 0.67% in the first quarter of 2026. It was 0.61% in the third quarter." },
-        { kind: "p", text: "The number of banks with at least 2% of their CRE loans noncurrent went from 2 at the end of 2019 to 31 in the second quarter of 2025. It has since come down to 18." },
+        { kind: "p", text: "The median bank's noncurrent rate on CRE loans, the share 90 days or more past due or no longer accruing interest, was 0.14% at the end of 2019. It rose to 0.37% in early 2021, fell to 0.14% at the end of 2022, and rose over the next three years to 0.67% in the first quarter of 2026. It was 0.61% in the third quarter of 2026." },
+        { kind: "p", text: "The number of banks with at least 2% of their CRE loans noncurrent went from 2 at the end of 2019 to 31 in the second quarter of 2025. It was 18 in the third quarter of 2026." },
         { kind: "chart" },
         { kind: "quote", text: "The largest quarterly increases were in credit card loans (up $2.4 billion or 18 basis points to 2.99 percent) and real estate loans secured by multifamily residential properties (up $2.4 billion or 34 basis points to 1.74 percent).", source: "FDIC, Quarterly Banking Profile, third quarter 2026, on loans 30 or more days past due or in nonaccrual status" },
       ],
     },
     {
-      heading: "The New York area carries the most",
+      heading: "CRE concentration and noncurrent rates by bank",
       blocks: [
         { kind: "p", text: "The four banks with the highest CRE concentration in the third quarter of 2026 were all in New Jersey or New York: ConnectOne Bank at 443.9% of capital, Apple Bank at 423.6%, Provident Bank at 418.5% and OceanFirst Bank at 388.3%. Seven of the 14 banks above 300% were in the two states." },
-        { kind: "p", text: "Flagstar Bank, which absorbed New York Community Bank at the end of 2022, shows both trends at once. Its CRE loans fell from 490.7% of capital in the first quarter of 2023 to 322.1% in the third quarter of 2026, while its noncurrent CRE rate went from 0.07% to 8.24%. Banc of California, at 5.20%, and EagleBank, at 4.75%, had the next-highest noncurrent rates among banks with CRE above 100% of capital." },
-        { kind: "p", text: "Some of the highest noncurrent rates sit at large banks for which CRE is a small business: HSBC Bank USA's was 18.50%, State Street's 12.82% and Goldman Sachs Bank USA's 7.07%, but their CRE loans were 6.3%, 10.8% and 22.6% of capital." },
+        { kind: "p", text: "Flagstar Bank absorbed New York Community Bank at the end of 2022. Its CRE loans fell from 490.7% of capital in the first quarter of 2023 to 322.1% in the third quarter of 2026, and its noncurrent CRE rate went from 0.07% to 8.24%. Banc of California, at 5.20%, and EagleBank, at 4.75%, had the next-highest noncurrent rates among banks with CRE above 100% of capital." },
+        { kind: "p", text: "HSBC Bank USA's noncurrent CRE rate was 18.50%, State Street's 12.82% and Goldman Sachs Bank USA's 7.07%. Their CRE loans were 6.3%, 10.8% and 22.6% of capital." },
       ],
     },
     {
-      heading: "Prices steady, refinancing ahead",
+      heading: "Federal Reserve Financial Stability Report, November 2026",
       blocks: [
-        { kind: "p", text: "The Federal Reserve's November 2026 Financial Stability Report describes a market that has stopped falling but still faces a wall of maturities." },
+        { kind: "p", text: "The Federal Reserve's November 2026 Financial Stability Report covers CRE prices and CMBS maturities." },
         { kind: "quote", text: "Aggregate CRE prices measured in inflation-adjusted terms have been fairly stable since the previous report (figure 1.13).", source: "Federal Reserve, Financial Stability Report, November 2026" },
         { kind: "quote", text: "A substantial volume of non-agency commercial mortgage-backed securities (CMBS) debt is set to mature in late 2026, and, if borrowers face difficulties in refinancing, potential forced property sales could occur and push prices lower.", source: "Federal Reserve, Financial Stability Report, November 2026" },
       ],
@@ -122,12 +116,6 @@ export const story: Story = {
   lineLabel: "Median noncurrent CRE rate",
   barLabel: "Banks at 2% or more noncurrent",
   unit: "%",
-  explore: [
-    "Move the timeline from 2023 to 2026 and watch noncurrent CRE rates rise around New York",
-    "Ask which banks held CRE loans above 300% of capital in the third quarter of 2026",
-    "Compare Flagstar with Valley National and Dime since 2022",
-    "Look at the third quarter of 2026 and find the banks with the most CRE loans in trouble",
-  ],
   sources: [
     { label: "FDIC BankFind Suite API, institution financials", detail: "Quarterly call report data, 1Q 2018 to 3Q 2026, for FDIC-insured banks with at least $3 billion in assets in a quarter; the set keeps the 185 banks that reached $10 billion in some quarter and held at least $250 million in CRE loans. Branches of foreign banks, which do not report capital, are left out" },
     { label: "Definitions", detail: "CRE loans are construction and land development, multifamily, and non-owner-occupied nonfarm nonresidential loans (FDIC fields LNRECONS, LNREMULT, LNRENROT). Capital is total risk-based capital, or Tier 1 capital plus the allowance for loan losses for banks using the community bank leverage ratio. The noncurrent rate is noncurrent loans in the same three categories over their total" },

@@ -29,7 +29,6 @@ export type Story = {
   lineLabel?: string; // "Median year-over-year change"
   barLabel?: string; // "Metros falling"
   unit?: string; // suffix for line values, default "%"
-  explore: string[];
   sources: { label: string; detail: string }[];
 };
 

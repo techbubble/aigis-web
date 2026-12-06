@@ -20,7 +20,7 @@ export const sample: Sample = {
   id: "loudoun-county",
   title: "Loudoun County Commercial Real Estate",
   tagline: "County data center permits by area + county data center, budget and Cushman & Wakefield reports",
-  blurb: "Data center space under construction and built in five areas of Loudoun County, Virginia, every quarter from 2019 to September 2026, rebuilt from the county's building permit records and read with its data center pipeline table, fact sheet and FY 2027 budget revenue chapter, plus Cushman & Wakefield's Northern Virginia office report. It shows the world's largest data center market starting more space than ever while each building takes twice as long to finish.",
+  blurb: "Data center space under construction and built in five areas of Loudoun County, Virginia, by quarter from 2019 to September 2026, rebuilt from the county's building permit records, with its data center pipeline table, fact sheet and FY 2027 budget revenue chapter and Cushman & Wakefield's Northern Virginia office report. It covers space started, under construction and completed, and the median time from building permit to final permit.",
   files: [
     "loudoun_county_data_center_submarkets.csv",
     "loudoun_county_data_centers_by_election_district_sep_2026.pdf",
@@ -34,12 +34,6 @@ export const sample: Sample = {
     { label: "Loudoun County, Data Centers in Loudoun County fact sheet, 2026", kind: "pdf" },
     { label: "Loudoun County FY 2027 Adopted Budget, General Fund Revenue", kind: "pdf" },
     { label: "Cushman & Wakefield Northern Virginia Office MarketBeat, Q3 2026", kind: "pdf" },
-  ],
-  questions: [
-    "Where in Loudoun is the most data center space under construction?",
-    "How much data center space was started in 2025 compared with 2019?",
-    "Which areas have more data center space under construction than built?",
-    "How much does the county collect in computer equipment taxes from data centers?",
   ],
   accent: "#1769ff",
   theme: "inkwash",
@@ -65,7 +59,7 @@ export const story: Story = {
   id: "loudoun-county",
   kicker: "East · Loudoun County, Virginia · 5 data center areas · 2019 to 2026",
   headline: "Loudoun has six times as much data center space under construction as in 2019",
-  dek: "Data center space under construction in Loudoun County rose from 2.6 million square feet in mid-2019 to 15.9 million in September 2026, spread across 50 buildings, after builders started a record 9.8 million square feet in 2025. Completions have not kept pace: the county still finishes about 3 million square feet a year, and the median building now takes 21 months from building permit to final permit, up from 10. Quarterly figures rebuilt from county permit records, read with the county's data center and budget reports.",
+  dek: "Data center space under construction in Loudoun County rose from 2.6 million square feet in mid-2019 to 15.9 million in September 2026, in 50 buildings. Building permits were issued for 9.8 million square feet in 2025, the most of any year in the series. Completions were about 3 million square feet a year. The median building completed from 2024 to September 2026 took 21 months from building permit to final permit, up from 10. Quarterly figures rebuilt from county permit records, with the county's data center and budget reports.",
   dataThrough: "September 2026",
   readMinutes: 6,
   highlights: [
@@ -76,29 +70,29 @@ export const story: Story = {
   ],
   sections: [
     {
-      heading: "A record pipeline",
+      heading: "Data center space under construction, 2019 to 2026",
       blocks: [
-        { kind: "p", text: "Loudoun County had 2.6 million square feet of data center space under construction in the third quarter of 2019, in 15 buildings. By the first quarter of 2026 it had 16.1 million square feet in 51 buildings, and on September 1, 2026, 15.9 million in 50. The jump came in 2025, when building permits were issued for 9.8 million square feet of data center space, more than in 2019 and 2020 combined." },
+        { kind: "p", text: "Loudoun County had 2.6 million square feet of data center space under construction in the third quarter of 2019, in 15 buildings. By the first quarter of 2026 it had 16.1 million square feet in 51 buildings, and on September 1, 2026, 15.9 million in 50. In 2025 building permits were issued for 9.8 million square feet of data center space, more than in 2019 and 2020 combined." },
         { kind: "quote", text: "In 2025, the County issued building permits for 9.8 million square feet of data center space.", source: "Loudoun County, FY 2027 Adopted Budget, General Fund Revenue" },
-        { kind: "p", text: "Completions have stayed flat. Buildings with a final permit added 3.97 million square feet of data center space in 2019 and 3.31 million in 2025, though the 2025 total came from 9 buildings rather than 21: the average completed building grew from about 189,000 to 368,000 square feet. Built space across the five areas rose from 14.3 million square feet at the end of the first quarter of 2019 to 38.9 million in September 2026." },
+        { kind: "p", text: "Buildings with a final permit added 3.97 million square feet of data center space in 2019 and 3.31 million in 2025. The 2019 total came from 21 buildings and the 2025 total from 9. The average completed building grew from about 189,000 to 368,000 square feet. Built space across the five areas rose from 14.3 million square feet at the end of the first quarter of 2019 to 38.9 million in September 2026." },
         { kind: "chart" },
       ],
     },
     {
-      heading: "Buildings take twice as long to finish",
+      heading: "Time from building permit to final permit",
       blocks: [
-        { kind: "p", text: "The county's permit records show the gap. Data centers completed from 2019 to 2021 took a median 9.9 months from building permit to final permit. For the 28 completed from 2024 to September 2026, the median was 21.0 months. Of the 50 buildings still under construction on September 1, 2026, nine had held their permits for more than two years and four for more than three." },
-        { kind: "p", text: "The county's budget office now weighs power supply when it forecasts data center taxes, which follow the computer equipment installed inside the buildings." },
+        { kind: "p", text: "Data centers completed from 2019 to 2021 took a median 9.9 months from building permit to final permit. For the 28 completed from 2024 to September 2026, the median was 21.0 months. Of the 50 buildings still under construction on September 1, 2026, nine had held their permits for more than two years and four for more than three." },
+        { kind: "p", text: "Data center taxes are levied on the computer equipment inside the buildings. The county's budget office includes the availability of electricity in its data center tax forecast." },
         { kind: "quote", text: "More recently, the model has also been adapted to reflect potentially changing market conditions and issues such as the availability of electricity.", source: "Loudoun County, FY 2027 Adopted Budget, General Fund Revenue" },
-        { kind: "p", text: "More is coming. The county's September 2026 table lists 114 data center buildings totaling 33,837,043 square feet approved but not yet issued a building permit, and 54 buildings totaling 20,959,734 square feet still in the legislative process. In 2025 the Board of Supervisors ended by-right approval of most new data centers." },
+        { kind: "p", text: "The county's September 2026 table lists 114 data center buildings totaling 33,837,043 square feet approved but not yet issued a building permit, and 54 buildings totaling 20,959,734 square feet still in the legislative process. In 2025 the Board of Supervisors ended by-right approval of most new data centers." },
         { kind: "quote", text: "In Phase 1 of the project, the Board of Supervisors ends by-right development of most data centers, meaning that future proposed data centers must go through a legislative review process including public input.", source: "Loudoun County, Data Centers in Loudoun County fact sheet, 2026" },
       ],
     },
     {
-      heading: "Construction moves south and west",
+      heading: "Built and under construction by area",
       blocks: [
-        { kind: "p", text: "Ashburn's Route 28 district, at the center of what is known as Data Center Alley, still has the most built space, 15.5 million square feet, but only 2.9 million under construction. Sterling, also inside the Route 28 district, has 0.6 million square feet under construction and has added no finished space in the past year. The new building is to the west and south: Ashburn outside the Route 28 district has 5.3 million square feet under construction in 15 buildings, and the Dulles area, around Arcola and Brambleton, has 4.8 million in 16." },
-        { kind: "p", text: "In Dulles and Leesburg the pipeline is about as large as what already stands. Dulles had 5.5 million square feet built and 4.8 million under construction in September 2026; it had 1.0 million built at the start of 2019. Leesburg had no finished data center space in early 2019 and had 2.2 million square feet built and 2.3 million under construction by September 2026." },
+        { kind: "p", text: "Ashburn's Route 28 district, at the center of what is known as Data Center Alley, has the most built space, 15.5 million square feet, and 2.9 million under construction. Sterling, also inside the Route 28 district, has 0.6 million square feet under construction and has added no finished space in the past year. Ashburn outside the Route 28 district has 5.3 million square feet under construction in 15 buildings, and the Dulles area, around Arcola and Brambleton, has 4.8 million in 16." },
+        { kind: "p", text: "Dulles had 5.5 million square feet built and 4.8 million under construction in September 2026; it had 1.0 million built at the start of 2019. Leesburg had no finished data center space in early 2019 and had 2.2 million square feet built and 2.3 million under construction by September 2026." },
         {
           kind: "ranks",
           title: "Growth in built data center space, 3Q 2025 to 3Q 2026",
@@ -116,12 +110,12 @@ export const story: Story = {
       ],
     },
     {
-      heading: "What the buildings pay",
+      heading: "Data center tax revenue",
       blocks: [
         { kind: "p", text: "Loudoun taxes the computer equipment inside its data centers as business personal property. The FY 2027 adopted budget shows computer equipment taxes from data centers of $581.6 million in FY 2023, $684.8 million in FY 2024 and $699.8 million in FY 2025, and budgets $879.1 million for FY 2027. Starting with that budget, real property taxes on data center land and buildings are shown separately, at $417.7 million." },
         { kind: "quote", text: "The FY 2027 adopted budget projects data center revenue at $1.3 billion, representing 40% of the total budget.", source: "Loudoun County, Data Centers in Loudoun County fact sheet, 2026" },
         { kind: "quote", text: "In TY 2025, commercial/industrial property (including multi-family apartments) gained 30.50 percent; 26.36 percentage points of their 2025 values resulted from revaluation, reflecting the ongoing growth in demand for properties, especially data centers", source: "Loudoun County, FY 2027 Adopted Budget, General Fund Revenue" },
-        { kind: "p", text: "Office space is a small market by comparison. Cushman & Wakefield counts 5,513,299 square feet of office space in Loudoun County, 13.4% vacant in the third quarter of 2026, against 23.6% across Northern Virginia, with an average asking rent of $28.87 a square foot, full service." },
+        { kind: "p", text: "Cushman & Wakefield counts 5,513,299 square feet of office space in Loudoun County, 13.4% vacant in the third quarter of 2026, against 23.6% across Northern Virginia, with an average asking rent of $28.87 a square foot, full service." },
       ],
     },
   ],
@@ -130,18 +124,12 @@ export const story: Story = {
   lineLabel: "Under construction, million sf",
   barLabel: "Buildings delivered",
   unit: "M",
-  explore: [
-    "Move the timeline from 2024 to 2026 and watch space under construction pile up in Dulles and Ashburn",
-    "Ask which area has more data center space under construction than built",
-    "Compare Sterling's construction since 2022 with Leesburg's",
-    "Ask how much the county budgets from data center computer equipment taxes",
-  ],
   sources: [
-    { label: "Loudoun County Department of Planning and Zoning, data center building layer (Data Center Dashboard)", detail: "249 data center buildings built or under construction on September 1, 2026, with square footage, building permit issue and final dates and location. Quarterly space under construction, built, delivered and started was rebuilt from these dates for five areas: the Ashburn planning subarea inside and outside the Route 28 tax district, and the Sterling, Dulles and Leesburg planning subareas. The layer's square footage sums to 54.8 million, below the 58.3 million in the county's own table, so area figures understate the county total. Three older buildings without permit dates are counted from their year built" },
+    { label: "Loudoun County Department of Planning and Zoning, data center building layer (Data Center Dashboard)", detail: "249 data center buildings built or under construction on September 1, 2026, with square footage, building permit issue and final dates and location. Quarterly space under construction, built, delivered and started was rebuilt from these dates for five areas: the Ashburn planning subarea inside and outside the Route 28 tax district, and the Sterling, Dulles and Leesburg planning subareas. The layer's square footage sums to 54.8 million, below the 58.3 million in the county's own table, so area figures sum to less than the county total. Three older buildings without permit dates are counted from their year built" },
     { label: "Loudoun County, Data Center Buildings and Square Footage by Election District and Status, September 1, 2026", detail: "Built, under construction, approved and proposed data center buildings and square footage by election district" },
     { label: "Loudoun County, Data Centers in Loudoun County fact sheet, 2026", detail: "Timeline of data center policy and the FY 2027 data center revenue estimate" },
     { label: "Loudoun County FY 2027 Adopted Budget, General Fund Revenue", detail: "Computer equipment taxes from data centers, data center real property taxes, assessed value growth and 2025 data center building permits" },
-    { label: "Cushman & Wakefield, Northern Virginia Office MarketBeat, Q3 2026", detail: "Office inventory, vacancy and asking rent for Loudoun County as a single market. No free quarterly data center vacancy or megawatt series by Loudoun submarket was available, and the county's building records carry square footage, not power capacity" },
+    { label: "Cushman & Wakefield, Northern Virginia Office MarketBeat, Q3 2026", detail: "Office inventory, vacancy and asking rent for Loudoun County as a single market. The county's building records give square footage and do not include power capacity" },
     { label: "Calculations", detail: "County totals are sums of the five areas, and permit-to-final times are medians over completed buildings, computed for this story" },
   ],
 };

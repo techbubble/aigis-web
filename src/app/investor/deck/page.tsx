@@ -13,9 +13,9 @@ export default function DeckPage() {
       <div className="text-xs font-medium uppercase tracking-[0.2em]" style={{ color: sectionColor("Deck") }}>
         Deck
       </div>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">The pitch</h1>
+      <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">Investor deck</h1>
       <p className="mt-4 max-w-2xl text-lg text-mist">
-        {pdf ? "The slides, and the narrated page they were built from." : "The pitch lives as a narrated page: five chapters, each with one animated figure that makes its point. Arrow keys move between chapters."}
+        {pdf ? "The slides as a PDF, and a narrated version of the pitch on the web." : "The pitch is a narrated web page in five chapters, each with one animated figure. Use the arrow keys to move between chapters."}
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href="/about" className="rounded-full bg-glow px-6 py-3 text-sm font-semibold text-ink hover:opacity-90">

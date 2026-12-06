@@ -81,57 +81,20 @@ const photo = (id) => path.join(ROOT, "public", "samples", id, "photo.jpg");
 
 // The hero globe for the site preview: the mark drawn large, mid-spin, with
 // ghost ovals trailing each axis, a few event markers and the purple dot.
-function heroGlobe() {
-  const ghosts = [0.86, 0.66, 0.46]
-    .map((mx, i) => `<ellipse cx="16" cy="16" rx="${(14 * mx).toFixed(2)}" ry="14" stroke="${BLUE}" stroke-width="0.22" opacity="${(0.12 + i * 0.07).toFixed(2)}"/>`)
-    .join("");
-  const lat = [0.1, 0.2]
-    .map((my, i) => `<ellipse cx="16" cy="16" rx="14" ry="${(14 * my).toFixed(2)}" stroke="${PURPLE}" stroke-width="0.22" opacity="${(0.14 + i * 0.08).toFixed(2)}"/>`)
-    .join("");
-  const markers = [
-    [9.2, 19.6, "#06b6d4"],
-    [12.4, 8.6, "#f59e0b"],
-    [23.4, 20.8, "#10b981"],
-    [17.6, 24.6, "#f43f5e"],
-  ]
-    .map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${c}" opacity="0.18"/><circle cx="${x}" cy="${y}" r="0.75" fill="${c}"/>`)
-    .join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="100%" height="100%" fill="none">
-<defs>
-<radialGradient id="sph" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#ffffff"/><stop offset="0.65" stop-color="#eef4ff"/><stop offset="1" stop-color="#dfe9ff"/></radialGradient>
-<radialGradient id="halo"><stop offset="0" stop-color="${PURPLE}" stop-opacity="0.38"/><stop offset="1" stop-color="${PURPLE}" stop-opacity="0"/></radialGradient>
-</defs>
-<circle cx="16" cy="16" r="14" fill="url(#sph)"/>
-${ghosts}${lat}
-<circle cx="16" cy="16" r="14" stroke="${BLUE}" stroke-width="0.55"/>
-<ellipse cx="16" cy="16" rx="${(14 * 0.27).toFixed(2)}" ry="14" stroke="${BLUE}" stroke-width="0.38"/>
-<ellipse cx="16" cy="16" rx="14" ry="${(14 * 0.3).toFixed(2)}" stroke="${BLUE}" stroke-width="0.38"/>
-${markers}
-<circle cx="21" cy="11" r="6" fill="url(#halo)"/>
-<circle cx="21" cy="11" r="3" fill="${PURPLE}"/>
-<circle cx="20.1" cy="10.1" r="0.9" fill="#ffffff" opacity="0.45"/>
-</svg>`;
-}
-
 const svgUrl = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 const topics = [...new Set(["Bay Area", ...SAMPLES.map((s) => s.topic)])].filter((t) => SAMPLES.some((s) => s.topic === t));
 const firstOf = (t) => SAMPLES.find((s) => s.topic === t && storyById(s.id));
 
 async function homeHtml() {
-  const cards = [
-    { id: firstOf("Bay Area")?.id, x: 676, y: 64, r: -6 },
-    { id: firstOf("National")?.id, x: 1000, y: 356, r: 5 },
-  ];
-  const cardHtml = (
-    await Promise.all(
-      cards
-        .filter((c) => c.id)
-        .map(async (c) => {
-          const s = SAMPLES.find((x) => x.id === c.id);
-          return `<div class="card" style="left:${c.x}px;top:${c.y}px;transform:rotate(${c.r}deg)"><img src="${await dataUrl(photo(c.id))}"><span>${esc(s.topic)}</span></div>`;
-        }),
-    )
-  ).join("");
+  // The landing page's animation, held at one moment: the block of
+  // buildings, and the app window with the map and briefing in front of it.
+  const hero = (await readFile(path.join(ROOT, "public", "workflow-hero.svg"), "utf8")).replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "")
+    // Leave out the dashed flow lines and the figures in flight.
+    .replace(/<path d="M [^"]*" stroke="[^"]*" stroke-width="2" stroke-dasharray[^]*?<\/path>/g, "")
+    .replace(/<ellipse [^>]*fill="url\(#glow\)"\/>/g, "")
+    .replace(/ style="filter:[^"]*"/g, "")
+    .replace(/<g opacity="0"><animate attributeName="opacity"[^>]*\/>\s*<circle r="6"[^]*?<\/g>/g, "");
+  const crop = (vb, w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}" font-family="Geist, sans-serif">${hero}</svg>`;
   const count = SAMPLES.filter((s) => storyById(s.id)).length;
   return `<!doctype html><html><head>${FONTS}<style>${BASE}
 body{background:#fff;position:relative;color:#0f172a}
@@ -141,27 +104,26 @@ body{background:#fff;position:relative;color:#0f172a}
 .brand{display:flex;align-items:center;gap:16px}
 .brand img{width:58px;height:58px}
 .brand b{font-size:32px;font-weight:600;letter-spacing:.2em}
-h1{margin-top:66px;font-size:112px;line-height:.98;font-weight:600;letter-spacing:-.035em}
+h1{margin-top:52px;font-size:66px;max-width:620px;line-height:.98;font-weight:600;letter-spacing:-.035em}
 h1 em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em;background:linear-gradient(100deg,${BLUE},${PURPLE});-webkit-background-clip:text;color:transparent;padding-right:12px}
-p{margin-top:28px;font-size:29px;line-height:1.35;color:#475569;width:560px}
+p{margin-top:22px;font-size:27px;line-height:1.35;color:#475569;width:560px}
 .foot{margin-top:auto;display:flex;align-items:center;gap:10px}
 .chip{white-space:nowrap;font-size:17px;font-weight:600;padding:7px 14px;border-radius:999px;border:1.5px solid #dde2e8;background:#fff;color:#0f172a}
 .chip.n{background:${BLUE};border-color:${BLUE};color:#fff}
-.globe{position:absolute;left:688px;top:79px;width:472px;height:472px;filter:drop-shadow(0 30px 50px rgba(23,105,255,.22))}
-.card{position:absolute;width:188px;height:122px;border-radius:16px;overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px -12px rgba(15,23,42,.42)}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
-.card span{position:absolute;left:10px;bottom:9px;font-size:15px;font-weight:600;color:#fff;background:rgba(15,23,42,.6);padding:4px 10px;border-radius:999px}
+.city{position:absolute;left:668px;top:6px}
+.app{position:absolute;left:792px;top:298px;line-height:0}
+.app::before{content:"";position:absolute;left:11px;top:11px;width:357px;height:292px;border-radius:15px;box-shadow:0 18px 40px -10px rgba(15,23,42,.22)}
 </style></head><body>
 <div class="glow" style="left:820px;top:-120px;width:460px;height:460px;background:rgba(139,61,255,.20)"></div>
 <div class="glow" style="left:560px;top:330px;width:480px;height:420px;background:rgba(23,105,255,.16)"></div>
 <div class="grid"></div>
-<div class="globe"><img src="${svgUrl(heroGlobe())}" width="472" height="472"></div>
-${cardHtml}
+<div class="city">${crop("425 70 370 300", 450, 365)}</div>
+<div class="app">${crop("800 52 400 330", 380, 314)}</div>
 <div class="left">
 <div class="brand"><img src="${svgUrl(mark())}"><b>TELLIGIS</b></div>
-<h1>Maps that <em>think.</em></h1>
-<p>Surfaces the insights hidden in commercial real estate data, on a map.</p>
-<div class="foot"><span class="chip n">${count} stories</span>${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+<h1>Geographic intelligence for <em>commercial real estate</em></h1>
+<p>Market reports and data on a timeline map, with a briefing for any area and period.</p>
+<div class="foot"><span class="chip n">${count} reports</span>${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
 </div>
 </body></html>`;
 }
@@ -194,12 +156,12 @@ h1{margin-top:20px;font-size:${size}px;line-height:1.04;font-weight:600;letter-s
 <img class="bg" src="${await dataUrl(photo(s.id))}">
 <div class="shade"></div><div class="shade2"></div>
 <div class="wrap">
-<div class="brand"><img src="${svgUrl(mark({ stroke: "#ffffff", dot: "#a98bff", faint: 0.75 }))}"><b>TELLIGIS</b><i>Gallery</i></div>
+<div class="brand"><img src="${svgUrl(mark({ stroke: "#ffffff", dot: "#a98bff", faint: 0.75 }))}"><b>TELLIGIS</b><i>Market Reports</i></div>
 <span class="chip">${esc(s.topic)}</span>
 <h1>${esc(story.headline)}</h1>
 <div class="stats">${stats}</div>
 </div>
-<div class="url">View the story on the map</div>
+<div class="url">Open the map</div>
 </body></html>`;
 }
 
@@ -208,6 +170,8 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, dev
 async function shoot(html, out) {
   await page.setContent(html, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
+  // Hold any SMIL animation at a fixed moment, so the image is the same every run.
+  await page.evaluate(() => document.querySelectorAll("svg").forEach((el) => { el.pauseAnimations?.(); el.setCurrentTime?.(7.4); }));
   const buf = await page.screenshot({ type: "png" });
   await sharp(buf).jpeg({ quality: 86, mozjpeg: true }).toFile(out);
 }
