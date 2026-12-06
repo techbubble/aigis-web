@@ -11,6 +11,18 @@ export const OPENING_EVENTS = 20;
 // alternating sides until it does.
 const MONTH = 30.4375 * 86400000;
 export function halfWindow(range: [number, number], events: { t: number }[] = []): [number, number] {
+  // With enough events, open on the latter half of where the story's events
+  // actually are: a handful of old facts quoted from a report must not drag
+  // the window back decades, and the half before it is there to compare with.
+  if (events.length >= 40) {
+    const ts = events.map((e) => e.t).sort((a, b) => a - b);
+    // Forecasts quoted from reports sit in the future; the window ends at the
+    // latest event that has happened.
+    const past = ts.filter((t) => t <= Date.now());
+    const lo = ts[Math.floor(ts.length * 0.05)],
+      hi = past.length ? past[past.length - 1] : ts[ts.length - 1];
+    if (hi - lo > 2 * MONTH) return [lo + (hi - lo) / 2, Math.min(range[1], hi + MONTH / 30)];
+  }
   const span = Math.max(1, range[1] - range[0]);
   const w = Math.max(span / 2, MONTH);
   const mid = range[0] + span / 2;
@@ -120,4 +132,25 @@ export function bboxOf(list: { lat: number; lng: number }[]): [number, number, n
     d += 0.05;
   }
   return [a, b, c, d];
+}
+
+// Where most of a story happens: the bounding box of its core, leaving out
+// the few events geocoded far from the rest (a statewide figure placed at
+// the middle of California, a national one at the middle of the country),
+// which would otherwise pull the opening view out to a state or the world.
+// Falls back to everything when there is no clear core.
+export function coreBbox(list: { lat: number; lng: number }[]): [number, number, number, number] | null {
+  if (list.length < 8) return bboxOf(list);
+  const med = (xs: number[]) => {
+    const s = [...xs].sort((a, b) => a - b);
+    return s[s.length >> 1];
+  };
+  const lat0 = med(list.map((e) => e.lat)),
+    lng0 = med(list.map((e) => e.lng));
+  const k = Math.cos((lat0 * Math.PI) / 180);
+  const dist = (e: { lat: number; lng: number }) => Math.hypot((e.lng - lng0) * k, e.lat - lat0);
+  const ds = list.map(dist).sort((a, b) => a - b);
+  const limit = Math.max(ds[Math.floor(ds.length * 0.8)] * 3, 0.02);
+  const core = list.filter((e) => dist(e) <= limit);
+  return core.length >= list.length * 0.85 ? bboxOf(core) : bboxOf(list);
 }

@@ -137,7 +137,9 @@ export type Dataset = {
   marker?: MarkerStyle;
   // The camera viewers open on: saved from Studio with "Save current view as default".
   view?: MapCamera;
-  // Ownership. Single user today; shaped for real accounts later.
+  // Ownership: the organization the story belongs to, and who created it.
+  // Gallery stories and stories from before organizations have no org.
+  org?: string;
   owner?: string;
   editors?: string[];
   savedAt?: string;

@@ -1,12 +1,12 @@
 import { Logo } from "@/components/Logo";
 import { LandingNav } from "@/components/LandingNav";
 import { GalleryGrid } from "@/components/GalleryGrid";
-import { currentUser } from "@/lib/auth";
+import { clientSession, getSession } from "@/lib/tenancy";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const user = await currentUser();
+  const user = clientSession(await getSession());
   return (
     <main className="flex-1 overflow-x-hidden">
       {/* Hero */}
@@ -19,7 +19,7 @@ export default async function Home() {
             <Logo size={56} spin />
             <span className="text-2xl font-semibold tracking-[0.2em] md:text-3xl">TELLIGIS</span>
           </div>
-          <LandingNav user={user && { email: user.email, name: user.name }} />
+          <LandingNav user={user} />
         </header>
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 pt-8 md:pt-14">
@@ -28,9 +28,9 @@ export default async function Home() {
               Maps that <span className="font-serif-display font-normal italic text-glow">think.</span>
             </h1>
             <p className="mx-auto mt-7 max-w-none text-xl leading-relaxed text-mist md:text-2xl">
-              Telligis surfaces the insights hidden in your information. Drop in research, reports and spreadsheets: it puts
-              every located, dated fact on a timeline map, finds the turns, clusters and contradictions no one has
-              connected yet, and explains what they mean for whatever place and time you select.
+              Telligis surfaces the insights hidden in commercial real estate information. Drop in market data, research and reports: it
+              puts every located, dated fact on a timeline map, finds the turns, clusters and contradictions no one has
+              connected yet, and explains what they mean for whatever submarket and period you select.
             </p>
           </div>
           {/* The pipeline, animated: documents in, extraction in the middle, events landing on the globe. */}
@@ -45,7 +45,7 @@ export default async function Home() {
       <section id="gallery" className="mx-auto max-w-7xl scroll-mt-6 px-6 pb-24 pt-8">
         <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Gallery</h2>
         <p className="mt-3 text-lg text-mist md:text-xl">
-          Stories we built from public government data and reports. Open one to explore the map and ask it questions.
+          Commercial real estate stories we built from public data and market reports, nationwide and county by county. Open one to explore the map and ask it questions.
         </p>
         <GalleryGrid />
       </section>

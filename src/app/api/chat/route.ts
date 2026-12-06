@@ -9,6 +9,9 @@ import { describeWindow, windowStats } from "@/lib/analysis/window";
 import { inBounds } from "@/components/explorer-state";
 import { research, type ResearchNote } from "@/lib/ai/research";
 import type { ContextTopic } from "@/lib/types";
+import { canView, getSession } from "@/lib/tenancy";
+import { hasFeature } from "@/lib/plans";
+import { viewGrants } from "@/lib/views";
 
 export const maxDuration = 120;
 export const dynamic = "force-dynamic";
@@ -46,12 +49,15 @@ ${inline.length ? `All events (id|date|category|place|title|value):\n${inline.ma
 }
 
 export async function POST(req: Request) {
-  const { messages, datasetId, window, bbox, contexts }: { messages: UIMessage[]; datasetId: string; window?: [number, number] | null; bbox?: number[] | null; contexts?: string[] } = await req.json();
+  const { messages, datasetId, window, bbox, contexts, via }: { messages: UIMessage[]; datasetId: string; window?: [number, number] | null; bbox?: number[] | null; contexts?: string[]; via?: string } = await req.json();
   const ds = await loadDataset(datasetId);
   if (!ds) return Response.json({ error: "Dataset not found" }, { status: 404 });
+  const session = await getSession().catch(() => null);
+  if (!canView(ds, session) && !(await viewGrants(via, ds.id))) return Response.json({ error: "Dataset not found" }, { status: 404 });
   const win: [number, number] | null = Array.isArray(window) && window.length === 2 && window.every((n) => typeof n === "number") ? [window[0], window[1]] : null;
   const box: [number, number, number, number] | null = Array.isArray(bbox) && bbox.length === 4 && bbox.every((n) => typeof n === "number") ? [bbox[0], bbox[1], bbox[2], bbox[3]] : null;
-  const enabled = new Set(contexts ?? []);
+  // Outside research is a Pro feature.
+  const enabled = new Set(hasFeature(session?.org?.plan, "research") ? contexts ?? [] : []);
   const topics = (ds.contexts ?? []).filter((t) => enabled.has(t.id));
 
   const result = streamText({

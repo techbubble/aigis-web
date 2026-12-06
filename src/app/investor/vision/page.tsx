@@ -25,6 +25,8 @@ export default function VisionPage() {
           <li><b>Surface what is new.</b> A deterministic pattern engine scores bursts, hotspots and outliers. A discovery pass then reads the whole set for turning points, divergences, leaders and laggards, and connections between what the documents claimed and what the numbers did.</li>
           <li><b>Brief the window.</b> Whatever region the map shows and whatever span the timeline selects, Telligis computes the statistics and writes a briefing: a verdict, findings as cards ranked by priority, each with its dates, its places and the number that proves it.</li>
           <li><b>Go deeper.</b> At ingest Telligis proposes the outside sources that would explain the data: a rate series, a jobs index, a weather record. Switch one on and the briefing researches it live, with citations.</li>
+          <li><b>Share the exact view.</b> A link opens on the same map, the same window and the same briefing the sender read, with a preview drawn from that view. It turns live the moment the reader explores.</li>
+          <li><b>Annotate.</b> Signed-in readers pin Post-it notes to a place and a span of time. Notes travel with shared links, and the briefing tests them against the numbers: the reader&apos;s hunch, confirmed or contradicted.</li>
           <li><b>Ask.</b> A conversation that answers with evidence and moves the map to show it. Secondary by design: the product surfaces the insight before the question is asked.</li>
         </ul>
       </Section>
@@ -34,16 +36,16 @@ export default function VisionPage() {
       </Section>
 
       <Section title="Who it is for">
-        <p>Geospatial analytics is roughly a hundred-billion-dollar market growing eleven to thirteen percent a year, nearly all of it sold to trained GIS users. Telligis moves the starting line to anyone with a folder of documents and a question that begins with where and when: housing and mortgage analysts, insurers, supply chain teams, public health, newsrooms, researchers, policy staff.</p>
-        <p>The first wedge is financial and economic research. The public gallery shows it on {SAMPLES.length} stories built from government data and reports across AI, housing, energy and trade: Freddie Mac and FHFA house prices, EIA power data, Census trade flows, state AI legislation. Each turns thousands of readings and a handful of reports into one intelligent map. Every analyst desk that reads these sources is a seat.</p>
+        <p>Geospatial analytics is roughly a hundred-billion-dollar market growing eleven to thirteen percent a year, nearly all of it sold to trained GIS users. Telligis moves the starting line to anyone with a folder of documents and a question that begins with where and when: brokers and leasing teams, investment and asset managers, REITs, lenders and CMBS analysts, developers, appraisers, corporate real estate teams.</p>
+        <p>The wedge is commercial real estate, where the money is: office, industrial, R&amp;D, life science and data centers. The public gallery shows it on {SAMPLES.length} stories built from public data and market reports, nationwide and county by county: submarket vacancy, rents and absorption from quarterly brokerage reports, bank exposure from FDIC call reports, assessor rolls. Each turns thousands of readings and a handful of reports into one intelligent map. Every brokerage, fund, lender and REIT desk that reads these reports is a seat.</p>
       </Section>
 
       <Section title="Where it goes">
         <ul>
-          <li><b>Teams.</b> Shared stories, standing sources, scheduled re-ingest, alerts when a window&apos;s briefing changes.</li>
+          <li><b>Teams.</b> Shared notes and views across a desk, standing sources, scheduled re-ingest, alerts when a window&apos;s briefing changes.</li>
           <li><b>Connectors.</b> Email, drives, data rooms and feeds, so documents arrive on their own.</li>
-          <li><b>Verticals.</b> The gallery&apos;s four topics first, AI, housing, energy and trade, then insurance, logistics and public health, each with its own proposed outside sources.</li>
-          <li><b>The model of the world.</b> Every story adds located, dated facts and the relationships between them. That accumulating map is the moat.</li>
+          <li><b>County by county.</b> Eleven counties are built: Santa Clara, San Mateo, San Francisco, Alameda, Manhattan, Middlesex, Loudoun, Los Angeles, King, Dallas and Maricopa. Next: Cook, Harris, Travis, Fulton, Miami-Dade, Mecklenburg and Denver. Each county joins submarket vacancy, rents and absorption, assessor rolls and local reports into one refreshed dataset no one else maintains.</li>
+          <li><b>The moat.</b> Two things accumulate that nobody else has: a refreshed, joined dataset for every high-value county, and the notes and shared views a customer&apos;s team pins onto it. The first is costly to rebuild; the second cannot be copied at all.</li>
         </ul>
       </Section>
 

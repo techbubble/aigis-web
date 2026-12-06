@@ -38,6 +38,11 @@ export function Briefing({
   filter,
   contexts,
   onContexts,
+  initial,
+  frozen = false,
+  onBrief,
+  via = null,
+  researchAllowed = false,
   children,
 }: {
   dataset: Dataset;
@@ -47,19 +52,30 @@ export function Briefing({
   filter: Filter;
   contexts: ContextTopic[];
   onContexts: (ids: string[]) => void;
+  // A shared link's briefing, shown as the sharer read it.
+  initial?: { brief: Brief; sources: BriefSource[] } | null;
+  // While a shared view is untouched, nothing is re-analyzed.
+  frozen?: boolean;
+  // The finished, signed briefing for the current view (null while there is
+  // none), so the view can be shared with it.
+  onBrief?: (b: { brief: Brief; sources: BriefSource[]; sig: string } | null) => void;
+  // The shared link the reader came through, which grants access to the story.
+  via?: string | null;
+  // Outside research is part of Pro.
+  researchAllowed?: boolean;
   // Rendered under the analysis, inside the same tab.
   children?: ReactNode;
 }) {
   const [tab, setTab] = useState<"analysis" | "research">("analysis");
-  const [brief, setBrief] = useState<PartialBrief | null>(null);
-  const [sources, setSources] = useState<BriefSource[]>([]);
+  const [brief, setBrief] = useState<PartialBrief | null>(initial?.brief ?? null);
+  const [sources, setSources] = useState<BriefSource[]>(initial?.sources ?? []);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // The window, region and context set the current briefing was written for.
   const [writtenFor, setWrittenFor] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
 
-  const enabled = useMemo(() => contexts.filter((t) => t.enabled).map((t) => t.id), [contexts]);
+  const enabled = useMemo(() => (researchAllowed ? contexts.filter((t) => t.enabled).map((t) => t.id) : []), [contexts, researchAllowed]);
   // Bounds rounded so a sub-pixel drift does not count as a new region.
   const bb = useMemo(() => (viewBounds ? (viewBounds.map((v) => Math.round(v * 100) / 100) as [number, number, number, number]) : null), [viewBounds]);
   const events = useMemo(() => {
@@ -69,7 +85,14 @@ export function Briefing({
   }, [dataset, bb, filter.categories, filter.placeContains]);
   const stats = useMemo(() => windowStats(dataset, win[0], win[1], events, bb), [dataset, win, events, bb]);
   const key = `${win[0]}:${win[1]}:${bb?.join(",") ?? ""}:${filter.categories?.join(",") ?? ""}:${filter.placeContains ?? ""}:${enabled.join(",")}`;
-  const stale = writtenFor !== null && writtenFor !== key;
+  // A shared briefing counts as written for the view it was shared from.
+  const [seedKey] = useState(() => (initial ? key : null));
+  const written = writtenFor ?? seedKey;
+  const stale = written !== null && written !== key;
+  const onBriefRef = useRef(onBrief);
+  useEffect(() => {
+    onBriefRef.current = onBrief;
+  }, [onBrief]);
 
   const analyze = async () => {
     abort.current?.abort();
@@ -84,10 +107,11 @@ export function Briefing({
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ datasetId: dataset.id, from: win[0], to: win[1], bbox: bb, filter: { categories: filter.categories, placeContains: filter.placeContains }, contexts: enabled }),
+        body: JSON.stringify({ datasetId: dataset.id, from: win[0], to: win[1], bbox: bb, filter: { categories: filter.categories, placeContains: filter.placeContains }, contexts: enabled, via }),
         signal: ac.signal,
       });
       if (!res.ok || !res.body) throw new Error((await res.json().catch(() => ({ error: `HTTP ${res.status}` }))).error);
+      let got: BriefSource[] = [];
       const reader = res.body.getReader();
       const dec = new TextDecoder();
       let buf = "";
@@ -99,9 +123,13 @@ export function Briefing({
         buf = lines.pop() ?? "";
         for (const l of lines) {
           if (!l.trim()) continue;
-          const msg = JSON.parse(l) as { sources?: BriefSource[]; brief?: PartialBrief; error?: string };
-          if (msg.sources) setSources(msg.sources);
+          const msg = JSON.parse(l) as { sources?: BriefSource[]; brief?: PartialBrief; sig?: string; error?: string };
+          if (msg.sources) {
+            setSources(msg.sources);
+            got = msg.sources;
+          }
           if (msg.brief) setBrief(msg.brief);
+          if (msg.brief && msg.sig) onBriefRef.current?.({ brief: msg.brief as Brief, sources: got, sig: msg.sig });
           if (msg.error) setError(msg.error);
         }
       }
@@ -117,6 +145,8 @@ export function Briefing({
   const first = useRef(true);
   const empty = stats.count === 0;
   useEffect(() => {
+    if (frozen || key === written) return;
+    onBriefRef.current?.(null);
     if (empty) {
       // Nothing in view: drop the old briefing rather than leave it standing
       // over a region and window it does not describe.
@@ -132,7 +162,7 @@ export function Briefing({
     first.current = false;
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, empty]);
+  }, [key, empty, frozen]);
 
   const toggle = (id: string) => onContexts(enabled.includes(id) ? enabled.filter((x) => x !== id) : [...enabled, id]);
   const v = stats.values;
@@ -161,11 +191,17 @@ export function Briefing({
           Pick what Telligis should look up on the web for the dates and places on the map. Each selection adds cited findings to the analysis.
           {contexts.length === 0 ? " No research topics were proposed for this story." : ""}
         </div>
+        {!researchAllowed && contexts.length > 0 && (
+          <a href="/pricing" className="flex items-center justify-between gap-3 rounded-xl border border-glow/40 bg-glow/5 px-3.5 py-3 text-xs text-fog hover:bg-glow/10">
+            <span>Live, cited outside research is part of Pro.</span>
+            <span className="shrink-0 font-semibold text-glow">See Pro</span>
+          </a>
+        )}
         <div className="space-y-1.5">
           {contexts.map((t) => {
             const on = enabled.includes(t.id);
             return (
-              <button key={t.id} onClick={() => toggle(t.id)} aria-pressed={on} className={`tile flex w-full items-start gap-3 rounded-xl p-3.5 text-left transition ${on ? "" : "opacity-80 hover:opacity-100"}`} style={{ "--tint": on ? "var(--glow)" : "var(--ink-3)" } as React.CSSProperties}>
+              <button key={t.id} disabled={!researchAllowed} onClick={() => toggle(t.id)} aria-pressed={on} className={`tile disabled:cursor-not-allowed disabled:opacity-50 flex w-full items-start gap-3 rounded-xl p-3.5 text-left transition ${on ? "" : "opacity-80 hover:opacity-100"}`} style={{ "--tint": on ? "var(--glow)" : "var(--ink-3)" } as React.CSSProperties}>
                 <span className={`mt-0.5 flex h-4 w-7 shrink-0 items-center rounded-full p-0.5 transition ${on ? "bg-glow" : "bg-line"}`}>
                   <span className={`h-3 w-3 rounded-full bg-ink transition ${on ? "translate-x-3" : ""}`} />
                 </span>

@@ -1,17 +1,32 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { listDatasets, loadDataset } from "@/lib/store";
+import { listDatasets, listStories, loadDataset } from "@/lib/store";
 import { Explorer } from "@/components/Explorer";
 import { sampleById } from "@/lib/samples";
-import { canEdit, currentUser } from "@/lib/auth";
+import { canEdit, canView, clientSession, getSession } from "@/lib/tenancy";
+import type { SharedView } from "@/lib/share-types";
 
 // Shared loader for /studio/[id] and /view/[id].
-export async function ExplorerPage({ id, mode }: { id: string; mode: "studio" | "view" }) {
+export async function ExplorerPage({ id, mode, shared = null }: { id: string; mode: "studio" | "view"; shared?: SharedView | null }) {
   const ds = await loadDataset(id);
   if (!ds) notFound();
-  const user = await currentUser();
-  if (mode === "studio" && !user) redirect(`/signin?next=${encodeURIComponent(`/studio/${id}`)}`);
-  const editable = canEdit(ds, user);
+  const session = await getSession();
+  if (mode === "studio" && !session?.org) redirect(`/signin?next=${encodeURIComponent(`/studio/${id}`)}`);
+  // A story is open to its organization, or to anyone holding a shared link.
+  if (!shared && !canView(ds, session)) {
+    return (
+      <main className="flex flex-1 items-center justify-center p-10 text-center">
+        <div>
+          <h1 className="text-xl font-semibold">This story is private to its organization</h1>
+          <p className="mt-2 text-mist">Sign in with an account in that organization, or ask someone there for a shared link.</p>
+          <Link href={`/signin?next=${encodeURIComponent(`/view/${id}`)}`} className="mt-6 inline-block text-glow">
+            Sign in
+          </Link>
+        </div>
+      </main>
+    );
+  }
+  const editable = canEdit(ds, session);
   if (mode === "studio" && !editable) {
     return (
       <main className="flex flex-1 items-center justify-center p-10 text-center">
@@ -40,8 +55,7 @@ export async function ExplorerPage({ id, mode }: { id: string; mode: "studio" | 
       </main>
     );
   }
-  const all = await listDatasets();
-  const library = all.filter((d) => canEdit(d, user) && !d.id.startsWith("sample-"));
+  const library = await storyLibrary(session);
   return (
     <Explorer
       dataset={ds}
@@ -49,8 +63,18 @@ export async function ExplorerPage({ id, mode }: { id: string; mode: "studio" | 
       defaultTheme={ds.theme || sample?.theme || "arctic"}
       mode={mode}
       editable={editable}
-      user={user && { email: user.email, name: user.name }}
+      user={clientSession(session)}
       library={library}
+      shared={shared}
     />
   );
+}
+
+// The stories the story switcher lists: the organization's, plus, for the
+// Telligis admin, stories from before organizations.
+export async function storyLibrary(session: Awaited<ReturnType<typeof getSession>>) {
+  const own = session?.org ? await listStories(session.org.id) : [];
+  if (!session?.superAdmin) return own;
+  const legacy = (await listDatasets()).filter((d) => !d.org && !d.id.startsWith("sample-"));
+  return [...own, ...legacy];
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { currentUser } from "@/lib/auth";
+import { getSession } from "@/lib/tenancy";
 import { Logo } from "@/components/Logo";
 import { SignIn } from "@/components/SignIn";
 
@@ -13,7 +13,8 @@ function safeNext(raw: string | undefined): string {
 
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const next = safeNext((await searchParams).next);
-  if (await currentUser()) redirect(next);
+  const session = await getSession();
+  if (session?.org) redirect(next);
   return (
     <main className="relative flex flex-1 flex-col">
       <div className="absolute inset-0 grid-bg" />
@@ -24,7 +25,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         </Link>
       </header>
       <div className="relative z-10 flex flex-1 items-center justify-center px-6 pb-24">
-        <SignIn next={next} />
+        <SignIn next={next} setupFor={session ? session.user.email : null} />
       </div>
     </main>
   );

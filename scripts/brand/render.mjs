@@ -114,13 +114,13 @@ ${markers}
 }
 
 const svgUrl = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
-const topics = [...new Set(["AI", ...SAMPLES.map((s) => s.topic)])].filter((t) => SAMPLES.some((s) => s.topic === t));
+const topics = [...new Set(["Bay Area", ...SAMPLES.map((s) => s.topic)])].filter((t) => SAMPLES.some((s) => s.topic === t));
 const firstOf = (t) => SAMPLES.find((s) => s.topic === t && storyById(s.id));
 
 async function homeHtml() {
   const cards = [
-    { id: firstOf("AI")?.id, x: 676, y: 64, r: -6 },
-    { id: firstOf("Energy")?.id, x: 1000, y: 356, r: 5 },
+    { id: firstOf("Bay Area")?.id, x: 676, y: 64, r: -6 },
+    { id: firstOf("National")?.id, x: 1000, y: 356, r: 5 },
   ];
   const cardHtml = (
     await Promise.all(
@@ -145,7 +145,7 @@ h1{margin-top:66px;font-size:112px;line-height:.98;font-weight:600;letter-spacin
 h1 em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em;background:linear-gradient(100deg,${BLUE},${PURPLE});-webkit-background-clip:text;color:transparent;padding-right:12px}
 p{margin-top:28px;font-size:29px;line-height:1.35;color:#475569;width:560px}
 .foot{margin-top:auto;display:flex;align-items:center;gap:10px}
-.chip{font-size:19px;font-weight:600;padding:8px 16px;border-radius:999px;border:1.5px solid #dde2e8;background:#fff;color:#0f172a}
+.chip{white-space:nowrap;font-size:17px;font-weight:600;padding:7px 14px;border-radius:999px;border:1.5px solid #dde2e8;background:#fff;color:#0f172a}
 .chip.n{background:${BLUE};border-color:${BLUE};color:#fff}
 .globe{position:absolute;left:688px;top:79px;width:472px;height:472px;filter:drop-shadow(0 30px 50px rgba(23,105,255,.22))}
 .card{position:absolute;width:188px;height:122px;border-radius:16px;overflow:hidden;border:4px solid #fff;box-shadow:0 18px 40px -12px rgba(15,23,42,.42)}
@@ -160,7 +160,7 @@ ${cardHtml}
 <div class="left">
 <div class="brand"><img src="${svgUrl(mark())}"><b>TELLIGIS</b></div>
 <h1>Maps that <em>think.</em></h1>
-<p>Surfaces the insights hidden in your data and reports, on a map.</p>
+<p>Surfaces the insights hidden in commercial real estate data, on a map.</p>
 <div class="foot"><span class="chip n">${count} stories</span>${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
 </div>
 </body></html>`;

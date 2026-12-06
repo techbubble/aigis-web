@@ -16,7 +16,7 @@ export async function sendMail(to: string, subject: string, text: string, opts: 
     host,
     port,
     secure: port === 465,
-    auth: user ? { user, pass: process.env.SMTP_PASS } : undefined,
+    auth: user ? { user, pass: process.env.SMTP_PASSWORD ?? process.env.SMTP_PASS } : undefined,
   });
   const from = process.env.SMTP_FROM ?? user;
   try {

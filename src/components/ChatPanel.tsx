@@ -5,6 +5,7 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls, type UIMessage } from "ai";
 import type { FocusMapInputT } from "@/lib/ai/tools";
 import type { ContextTopic, Dataset } from "@/lib/types";
+import type { Brief, BriefSource } from "@/lib/ai/brief";
 import { Briefing } from "./Briefing";
 import { Markdown } from "./Markdown";
 import type { Filter } from "./explorer-state";
@@ -22,6 +23,12 @@ export function ChatPanel({
   onFocus,
   handleRef,
   onBusy,
+  briefInitial,
+  briefFrozen,
+  onBrief,
+  briefKey,
+  via = null,
+  researchAllowed = false,
 }: {
   dataset: Dataset;
   window: [number, number];
@@ -34,6 +41,15 @@ export function ChatPanel({
   handleRef: React.MutableRefObject<ChatHandle | null>;
   // Reports when an answer is in flight, for the ask bar's Stop button.
   onBusy?: (busy: boolean) => void;
+  // Shared-link briefing pass-through (see Briefing).
+  briefInitial?: { brief: Brief; sources: BriefSource[] } | null;
+  briefFrozen?: boolean;
+  onBrief?: (b: { brief: Brief; sources: BriefSource[]; sig: string } | null) => void;
+  // Changing it starts the briefing over, from briefInitial.
+  briefKey?: number;
+  // The shared link the reader came through; it grants access to the story.
+  via?: string | null;
+  researchAllowed?: boolean;
 }) {
   const datasetId = dataset.id;
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -54,7 +70,7 @@ export function ChatPanel({
     transport: new DefaultChatTransport({
       api: "/api/chat",
       prepareSendMessagesRequest: ({ messages, id }) => ({
-        body: { id, messages, datasetId, window: viewRef.current.win, bbox: viewRef.current.viewBounds, contexts: viewRef.current.contexts.filter((t) => t.enabled).map((t) => t.id) },
+        body: { id, messages, datasetId, window: viewRef.current.win, bbox: viewRef.current.viewBounds, contexts: viewRef.current.contexts.filter((t) => t.enabled).map((t) => t.id), via },
       }),
     }),
     sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithToolCalls,
@@ -92,7 +108,7 @@ export function ChatPanel({
   return (
     <div className="flex h-full flex-col">
       <div className="scroll-thin flex-1 space-y-4 overflow-auto px-4 pb-20 pt-4 md:pb-4">
-        <Briefing dataset={dataset} window={win} viewBounds={viewBounds} filter={filter} contexts={contexts} onContexts={onContexts} />
+        <Briefing key={briefKey} dataset={dataset} window={win} viewBounds={viewBounds} filter={filter} contexts={contexts} onContexts={onContexts} initial={briefInitial} frozen={briefFrozen} onBrief={onBrief} via={via} researchAllowed={researchAllowed} />
         {messages.length === 0 && (
           <div className="text-sm text-mist">
             <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-dim">Follow up</div>

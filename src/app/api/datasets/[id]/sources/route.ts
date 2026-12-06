@@ -1,7 +1,7 @@
 import { readMultipart, runIngest } from "@/lib/ingest/pipeline";
 import { ndjsonStream } from "@/lib/ndjson";
 import { loadDataset, saveDataset } from "@/lib/store";
-import { canEdit, currentUser } from "@/lib/auth";
+import { canEdit, getSession } from "@/lib/tenancy";
 import { deleteMedia } from "@/lib/media";
 import { detectInsights, summarize } from "@/lib/analysis/insights";
 
@@ -14,7 +14,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   const { id } = await ctx.params;
   const ds = await loadDataset(id);
   if (!ds) return Response.json({ error: "Not found" }, { status: 404 });
-  const user = await currentUser();
+  const user = await getSession();
   if (!user) return Response.json({ error: "Sign in" }, { status: 401 });
   if (!canEdit(ds, user)) return Response.json({ error: "Not allowed" }, { status: 403 });
   const form = await req.formData();
@@ -29,7 +29,7 @@ export async function DELETE(req: Request, ctx: { params: Promise<{ id: string }
   const { id } = await ctx.params;
   const ds = await loadDataset(id);
   if (!ds) return Response.json({ error: "Not found" }, { status: 404 });
-  const user = await currentUser();
+  const user = await getSession();
   if (!user) return Response.json({ error: "Sign in" }, { status: 401 });
   if (!canEdit(ds, user)) return Response.json({ error: "Not allowed" }, { status: 403 });
   const name = new URL(req.url).searchParams.get("name") ?? "";

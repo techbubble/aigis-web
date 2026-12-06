@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { LandingNav } from "@/components/LandingNav";
 import { InvestorTabs } from "@/components/investor/InvestorTabs";
-import { currentUser } from "@/lib/auth";
+import { clientSession, getSession } from "@/lib/tenancy";
 
 export const metadata: Metadata = {
   title: "Telligis for investors",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 // Linked from the nav, kept out of search indexes. Same header and footer as
 // the rest of the site, plus the folder's section tabs.
 export default async function InvestorsLayout({ children }: { children: React.ReactNode }) {
-  const user = await currentUser();
+  const user = clientSession(await getSession());
   return (
     <main className="flex-1 overflow-x-hidden">
       <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
@@ -21,7 +21,7 @@ export default async function InvestorsLayout({ children }: { children: React.Re
           <Logo size={56} />
           <span className="text-2xl font-semibold tracking-[0.2em] md:text-3xl">TELLIGIS</span>
         </Link>
-        <LandingNav user={user && { email: user.email, name: user.name }} />
+        <LandingNav user={user} />
       </header>
       <InvestorTabs />
       {children}

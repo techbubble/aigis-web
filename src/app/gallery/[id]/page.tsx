@@ -8,7 +8,7 @@ import { storyById, type Block, type Rank } from "@/lib/stories";
 import { Logo } from "@/components/Logo";
 import { LandingNav } from "@/components/LandingNav";
 import { SeriesChart } from "@/components/story/SeriesChart";
-import { currentUser } from "@/lib/auth";
+import { clientSession, getSession } from "@/lib/tenancy";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +31,7 @@ export default async function StoryLanding({ params }: { params: Promise<{ id: s
   const story = storyById(id);
   const sample = sampleById(id);
   if (!story || !sample) notFound();
-  const user = await currentUser();
+  const user = clientSession(await getSession());
   const href = `/view/sample-${id}`;
 
   return (
@@ -47,7 +47,7 @@ export default async function StoryLanding({ params }: { params: Promise<{ id: s
             <Logo size={56} />
             <span className="text-2xl font-semibold tracking-[0.2em] md:text-3xl">TELLIGIS</span>
           </Link>
-          <LandingNav user={user && { email: user.email, name: user.name }} />
+          <LandingNav user={user} />
         </header>
 
         <div className="mx-auto max-w-7xl px-6 pb-32 pt-10 md:pb-40 md:pt-16">

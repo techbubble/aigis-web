@@ -14,9 +14,12 @@ const CODE_MS = 10 * 60 * 1000;
 // all. They belong to the admin address.
 const LEGACY_OWNER = "owner";
 const admin = () => (process.env.AUTH_ADMIN_EMAIL ?? "").trim().toLowerCase();
+// The Telligis operator: sets plans and seats in /admin, owns legacy stories
+// and edits the gallery.
+export const isSuperAdmin = (email: string | null | undefined) => !!email && !!admin() && email === admin();
 
 function secret(): string {
-  const s = process.env.AUTH_SECRET || process.env.SMTP_PASS;
+  const s = process.env.AUTH_SECRET || process.env.SMTP_PASSWORD || process.env.SMTP_PASS;
   if (!s) throw new Error("AUTH_SECRET is not set");
   return s;
 }
@@ -39,6 +42,17 @@ function open<T>(token: string): T | null {
   } catch {
     return null;
   }
+}
+
+// Server-written content handed to the browser and back, such as a briefing
+// someone shares: the signature proves Telligis wrote it, unaltered.
+export function signData(purpose: string, data: string): string {
+  return mac(`${purpose}|${data}`);
+}
+export function verifyData(purpose: string, data: string, sig: unknown): boolean {
+  if (typeof sig !== "string") return false;
+  const want = signData(purpose, data);
+  return want.length === sig.length && timingSafeEqual(Buffer.from(want), Buffer.from(sig));
 }
 
 export function normalizeEmail(raw: unknown): string | null {

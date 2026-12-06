@@ -12,8 +12,8 @@ const REPO = process.cwd();
 const OUT = process.argv[2] ?? path.join(here, "deck.pptx");
 const { SAMPLES } = await import(path.join(REPO, "src/lib/samples.ts"));
 
-const TOPIC_COLOR = { AI: "8B3DFF", Housing: "1769FF", Energy: "FF8A00", Trade: "10B981" };
-const TOPICS = ["AI", "Housing", "Energy", "Trade"].filter((t) => SAMPLES.some((s) => s.topic === t));
+const TOPIC_COLOR = { "Bay Area": "8B3DFF", East: "E11D48", West: "0891B2", "Sun Belt": "EA580C", National: "1769FF" };
+const TOPICS = ["Bay Area", "East", "West", "Sun Belt", "National"].filter((t) => SAMPLES.some((s) => s.topic === t));
 const N = SAMPLES.length;
 const photo = (s) => path.join(REPO, "public", s.cover.replace(/^\//, ""));
 
@@ -61,7 +61,7 @@ function badge(slide, x, y, label, color, d = 0.5) {
   s.addImage({ path: path.join(here, "logo.png"), x: MX, y: 0.6, w: 0.6, h: 0.6, altText: "Telligis logo" });
   T(s, "TELLIGIS", { x: MX + 0.75, y: 0.68, w: 3, h: 0.45, fontSize: 22, bold: true, charSpacing: 6 });
   T(s, [{ text: "Maps that ", options: { bold: true } }, { text: "think.", options: { fontFace: SERIF, italic: true, color: BLUE } }], { x: MX, y: 1.75, w: 6.2, h: 2.1, fontSize: 60, valign: "bottom" });
-  T(s, "Surfaces the insights hidden in your data and reports.", { x: MX, y: 4.05, w: 5.6, h: 0.9, fontSize: 20, color: MIST });
+  T(s, "Surfaces the insights hidden in commercial real estate data and reports.", { x: MX, y: 4.05, w: 5.6, h: 0.9, fontSize: 20, color: MIST });
   T(s, "Investor deck  ·  December 2026", { x: MX, y: 5.2, w: 5, h: 0.3, fontSize: 12, color: DIM, charSpacing: 1 });
   T(s, "Telligis  ·  telligis.com", { x: MX, y: H - 0.5, w: 4, h: 0.26, fontSize: 9, color: DIM });
   // Mosaic of gallery photos, one per topic first.
@@ -139,15 +139,15 @@ function badge(slide, x, y, label, color, d = 0.5) {
 // 5. Gallery (proof)
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 4, "Proof", VIOLET, `${N} stories, built in public`, "A public gallery of stories built from government data and reports. Each is a landing page, an article and a live map.");
-  const cw = (W - 2 * MX - 3 * 0.3) / 4;
+  header(s, 4, "Proof", VIOLET, `${N} stories, built in public`, "A public gallery of commercial real estate stories built from public data and market reports. Each is a landing page, an article and a live map.");
+  const cw = (W - 2 * MX - (TOPICS.length - 1) * 0.3) / TOPICS.length;
   TOPICS.forEach((t, i) => {
     const items = SAMPLES.filter((x) => x.topic === t);
     const x = MX + i * (cw + 0.3), y = 2.45;
     card(s, x, y, cw, 4.0);
     s.addImage({ path: photo(items[0]), x: x + 0.12, y: y + 0.12, w: cw - 0.24, h: 1.45, sizing: { type: "cover", w: cw - 0.24, h: 1.45 }, altText: items[0].title });
     T(s, [{ text: t, options: { bold: true, color: TOPIC_COLOR[t] } }, { text: `   ${items.length} ${items.length === 1 ? "story" : "stories"}`, options: { color: DIM } }], { x: x + 0.3, y: y + 1.75, w: cw - 0.6, h: 0.35, fontSize: 14 });
-    T(s, items.slice(0, 6).map((it, k) => ({ text: it.title, options: { breakLine: k < Math.min(items.length, 6) - 1, paraSpaceAfter: 4 } })), { x: x + 0.3, y: y + 2.2, w: cw - 0.6, h: 1.65, fontSize: 12, color: MIST, valign: "top" });
+    T(s, items.slice(0, 6).map((it, k) => ({ text: t === "National" ? it.title : it.title.replace(/ Commercial Real Estate$/, ""), options: { breakLine: k < Math.min(items.length, 6) - 1, paraSpaceAfter: 4 } })), { x: x + 0.3, y: y + 2.2, w: cw - 0.6, h: 1.65, fontSize: 12, color: MIST, valign: "top" });
   });
 }
 
@@ -195,10 +195,10 @@ function badge(slide, x, y, label, color, d = 0.5) {
 // 8. Moat
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 7, "Moat", VIOLET, "The map gets smarter with every upload", "Four things that compound and that a feature cannot copy.");
+  header(s, 7, "Moat", VIOLET, "Every county and every note compounds", "Four things that accumulate and that a feature cannot copy.");
   const items = [
-    ["The accumulating world model", "Every story adds located, dated facts and the relationships between them. A new document lands on what is already known, so the hundredth customer's map is better than the first's."],
-    ["The source library", "Outside sources proposed at ingest (rates, jobs, permits, weather) are shared across customers in a vertical. Each new story improves the proposals for the next."],
+    ["County data, joined and refreshed", "Each high-value county gets submarket vacancy, rents and absorption, assessor rolls and local reports in one refreshed dataset. Eleven counties built, from Santa Clara to Loudoun; each one is costly for anyone else to rebuild."],
+    ["The team's own knowledge", "Signed-in users pin notes to places and periods and share exact views of the map. The notes live on Telligis and feed every briefing, so the map grows into the team's memory."],
     ["Trust by construction", "Numbers are computed, findings carry their evidence and citations, and every event traces to a quote in a file. Analysts can check, so they can rely."],
     ["Cost structure", "Under a dollar to ingest a story, cents to serve it, no per-seat licensing in the stack. Pricing can undercut GIS by an order of magnitude at software margins."],
   ];
@@ -220,13 +220,13 @@ function badge(slide, x, y, label, color, d = 0.5) {
     T(s, v, { x: x + 0.25, y: y + 0.25, w: 2.1, h: 0.75, fontSize: 36, bold: true, color: BLUE });
     T(s, l, { x: x + 0.25, y: y + 1.05, w: 2.1, h: 0.5, fontSize: 12, color: MIST, valign: "top" });
   });
-  T(s, "Start with the desks that read public research every month, the same sources the gallery is built from. Expand to the industries whose reports look the same: located, dated, and unread.", { x: MX, y: 4.5, w: 5.2, h: 1.6, fontSize: 15, color: MIST, valign: "top" });
+  T(s, "Start with the desks that read commercial market reports every quarter, the same sources the gallery is built from. Every high-value county adds buyers who already pay for local data.", { x: MX, y: 4.5, w: 5.2, h: 1.6, fontSize: 15, color: MIST, valign: "top" });
   const segs = [
-    ["Housing and mortgage research", "Freddie Mac, Fannie Mae, FHFA, bank and brokerage desks. First wedge."],
-    ["Energy and infrastructure", "Utilities, developers and analysts tracking load, queues and prices."],
-    ["Trade and supply chain", "Ports, border crossings and tariff exposure across geographies."],
-    ["Insurance and reinsurance", "Claims, catastrophe and exposure reports by region and period."],
-    ["Public policy and newsrooms", "Legislation, program spending and investigations that live in documents."],
+    ["Brokerages and leasing teams", "Submarket reads for pitches, tenant rep and listings. First wedge."],
+    ["Investment managers and REITs", "Acquisition, underwriting and asset management across markets and property types."],
+    ["Lenders and CMBS analysts", "Watching vacancy, rents and distress against loan books by market."],
+    ["Developers and data center operators", "Site selection across supply, absorption, power and pipeline."],
+    ["Appraisers and corporate real estate", "Valuation evidence and portfolio decisions by place and period."],
   ];
   segs.forEach(([t, b], i) => {
     const y = 2.45 + i * 0.83;
@@ -240,9 +240,9 @@ function badge(slide, x, y, label, color, d = 0.5) {
   const s = pres.addSlide({ masterName: "CONTENT" });
   header(s, 9, "Go-to-market", "10B981", "Public data first, then the desks that read it", "Self-serve in, enterprise up. The gallery does the selling.");
   const cols = [
-    ["NOW", "Show, with public data", `A public gallery of ${N} stories built from EIA, Census, FHFA, BLS and other open sources, across ${TOPICS.join(", ").replace(/, ([^,]*)$/, " and $1")}. Each is a landing page analysts find when they search the source by name. Studio is free to try with your own files.`, BLUE],
-    ["NEXT", "Land the research desk", "Direct sales to housing, energy and trade research teams at lenders, utilities, brokerages and data vendors. Standing sources, scheduled re-ingest and alerts turn a story into a workflow.", VIOLET],
-    ["THEN", "Expand by vertical", "Insurance, logistics, public health. Each vertical ships with its own proposed outside sources and a public gallery topic. Partnerships with the publishers whose reports we read.", "FF8A00"],
+    ["NOW", "Show, with public data", `A public gallery of ${N} commercial real estate stories built from brokerage market reports, FDIC call reports and county records, nationwide and county by county. Each is a landing page analysts find when they search the market by name. Studio is free to try with your own files.`, BLUE],
+    ["NEXT", "Land the research desk", "Direct sales to research teams at brokerages, funds, REITs and lenders. Shared views, team notes, standing sources and alerts turn a story into a workflow.", VIOLET],
+    ["THEN", "Expand county by county", "Eleven counties now, from Manhattan and Loudoun to Santa Clara and Maricopa; next Cook, Harris, Travis, Fulton, Miami-Dade, Mecklenburg and Denver. Each county is a refreshed dataset and a set of public stories. Partnerships with the brokerages and assessors whose reports we read.", "FF8A00"],
   ];
   const cw = (W - 2 * MX - 2 * 0.5) / 3;
   cols.forEach(([k, t, b, c], i) => {
@@ -258,14 +258,13 @@ function badge(slide, x, y, label, color, d = 0.5) {
 // 11. Revenue
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
-  header(s, 10, "Revenue", "FF8A00", "Seats for the desk, usage for the research", "Software margins on a cost base measured in cents.");
+  header(s, 10, "Revenue", "FF8A00", "A team subscription, priced per desk", "Organizations subscribe; seats grow with the team. Software margins on a cost base measured in cents.");
   const head = ["Tier", "Who and what", "Model", "Includes"].map((c) => ({ text: c, options: { bold: true, color: DIM, fontSize: 12 } }));
   const rows = [
-    ["Free", "The public gallery and a personal Studio: a few stories, data-only briefings", "No charge", "View, build, share"],
-    ["Pro", "Individual analysts and researchers", "Per seat, monthly", "Unlimited stories, outside research"],
-    ["Team", "Research desks and newsrooms", "Per seat, annual", "Shared stories, standing sources, alerts"],
-    ["Enterprise", "Lenders, insurers, utilities, agencies", "Platform fee plus seats", "Connectors, SSO, private models, SLAs"],
-    ["Research usage", "Any tier, metered", "Per research call", "Live citations from outside sources"],
+    ["Free", "A first look: the gallery and up to 3 stories from your own files, up to 3 seats", "No charge", "Briefings, answers, shared links"],
+    ["Pro", "Brokerage, fund and lender teams", "$499 a month, 5 seats included", "Notes, map design, live research, unlimited stories"],
+    ["Extra seats", "Pro teams that grow", "$99 per seat per month", "Same features for every seat"],
+    ["Enterprise", "Large brokerages, REITs, lenders", "Platform fee plus seats", "SSO, data room connectors, private models, SLAs"],
   ].map((r) => r.map((v, j) => ({ text: v, options: { bold: j === 0, color: j === 0 ? INK : MIST, fontSize: 13 } })));
   s.addTable([head, ...rows], { x: MX, y: 2.4, w: W - 2 * MX, colW: [2.0, 5.0, 2.4, 2.73], rowH: 0.55, fontFace: FONT, border: { type: "solid", color: LINE, pt: 0.75 }, valign: "middle", margin: [0.04, 0.12, 0.04, 0.12] });
   T(s, "Unit economics: a story costs under a dollar to ingest and cents to serve; a research-backed briefing costs a few cents. Seat pricing well below one GIS license leaves software margins intact.", { x: MX, y: 5.95, w: W - 2 * MX, h: 0.6, fontSize: 14, color: MIST });

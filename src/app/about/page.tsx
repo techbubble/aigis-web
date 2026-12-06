@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { About } from "@/components/about/About";
-import { currentUser } from "@/lib/auth";
+import { clientSession, getSession } from "@/lib/tenancy";
 
 export const dynamic = "force-dynamic";
 
@@ -10,6 +10,6 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const user = await currentUser();
-  return <About user={user && { email: user.email, name: user.name }} />;
+  const user = clientSession(await getSession());
+  return <About user={user} />;
 }

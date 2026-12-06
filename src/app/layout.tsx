@@ -8,7 +8,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
-const description = "Telligis surfaces new insights from data and reports: what changed, where, and why, on a timeline map. Explore the gallery or bring your own documents.";
+const description = "Telligis surfaces new insights from commercial real estate data and reports: what changed, where, and why, on a timeline map. Explore the gallery or bring your own documents.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://telligis.com"),

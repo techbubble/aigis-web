@@ -97,6 +97,12 @@ export function MapView({
   onCamera,
   defaultView,
   viewKey,
+  initialBounds,
+  onUserMove,
+  onMapClick,
+  placing = false,
+  locked = false,
+  children,
 }: {
   events: GeoEvent[];
   color: string;
@@ -123,9 +129,27 @@ export function MapView({
   // Where the camera was last left on this story is remembered per browser
   // under this key and restored on the next visit.
   viewKey?: string;
+  // A shared link's region: wins over any remembered or default camera.
+  initialBounds?: [number, number, number, number] | null;
+  // Called when the reader starts moving the map themselves.
+  onUserMove?: () => void;
+  // Gets first say on a click; returns true when it handled it (placing a note).
+  onMapClick?: (at: { lng: number; lat: number }) => boolean;
+  // Crosshair cursor while a note waits to be placed.
+  placing?: boolean;
+  // Pan, keyboard and double-click zoom off, while a note is being edited.
+  locked?: boolean;
+  // Overlays positioned on the map, such as notes.
+  children?: React.ReactNode;
 }) {
   const mapRef = useRef<MapRef>(null);
-  const [savedView] = useState(() => readView(viewKey));
+  // A remembered camera is only trusted if it still looks at the story: an
+  // old view from before a fix, or one left far away, is dropped.
+  const [savedView] = useState(() => {
+    const v = readView(viewKey);
+    return v && bounds && !lookingAt(v, bounds) ? null : v;
+  });
+  const opensOnFit = !initialBounds && !savedView && !defaultView && Boolean(bounds);
   const reportBounds = () => {
     const m = mapRef.current?.getMap();
     if (!m) return;
@@ -252,7 +276,15 @@ export function MapView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [boundsKey]);
 
+  useEffect(() => {
+    const c = mapRef.current?.getCanvas();
+    if (c) c.style.cursor = placing ? "crosshair" : "";
+  }, [placing]);
+
   const onClick = async (e: MapLayerMouseEvent) => {
+    // Clicks on notes and other markers are theirs, not the map's.
+    if ((e.originalEvent.target as HTMLElement | null)?.closest?.(".maplibregl-marker")) return;
+    if (onMapClick?.({ lng: e.lngLat.lng, lat: e.lngLat.lat })) return;
     const f = e.features?.[0];
     if (f?.properties?.point_count != null) {
       const map = mapRef.current?.getMap();
@@ -304,19 +336,30 @@ export function MapView({
       ref={setMapRef}
       mapLib={maplibregl}
       mapStyle={mapStyle}
-      initialViewState={savedView ?? defaultView ?? (bounds ? { bounds, fitBoundsOptions: { padding: { top: 90, bottom: insetBottom + 48, left: insetLeft + 80, right: insetRight + 80 }, maxZoom: 12 } } : { longitude: 0, latitude: 20, zoom: 1.5 })}
+      initialViewState={initialBounds ? { bounds: initialBounds } : savedView ?? defaultView ?? (bounds ? { bounds, fitBoundsOptions: { maxZoom: 12 } } : { longitude: 0, latitude: 20, zoom: 1.5 })}
       style={{ width: "100%", height: "100%" }}
       interactiveLayerIds={["spider-points", "events", "clusters"]}
+      dragPan={!locked}
+      keyboard={!locked}
+      doubleClickZoom={!locked}
       onClick={onClick}
-      onLoad={reportBounds}
+      onLoad={() => {
+        // Fixed paddings can exceed a phone's screen, where MapLibre gives up
+        // and shows the world; the fit here scales its padding to the screen.
+        if (opensOnFit && bounds) fitRef.current(bounds, 0, 12);
+        reportBounds();
+      }}
       onMoveEnd={reportBounds}
+      onMoveStart={(e) => {
+        if (e.originalEvent) onUserMove?.();
+      }}
       onMouseEnter={() => {
         const c = mapRef.current?.getCanvas();
-        if (c) c.style.cursor = "pointer";
+        if (c && !placing) c.style.cursor = "pointer";
       }}
       onMouseLeave={() => {
         const c = mapRef.current?.getCanvas();
-        if (c) c.style.cursor = "";
+        if (c) c.style.cursor = placing ? "crosshair" : "";
       }}
       attributionControl={false}
     >
@@ -438,6 +481,7 @@ export function MapView({
           </Source>
         </>
       )}
+      {children}
     </Map>
   );
 }
@@ -481,6 +525,17 @@ function FitAllControl({ onFit }: { onFit: () => void }) {
 }
 
 type SavedView = MapCamera;
+// True when a camera's center is on or near the story's region and it is
+// zoomed in about as far as that region needs.
+function lookingAt(v: SavedView, bb: [number, number, number, number]): boolean {
+  const [w, s, e, n] = bb;
+  const dx = Math.max(e - w, 0.05),
+    dy = Math.max(n - s, 0.05);
+  const near = v.longitude >= w - dx && v.longitude <= e + dx && v.latitude >= s - dy && v.latitude <= n + dy;
+  const fitZoom = Math.log2(360 / Math.max(dx, dy * 1.4));
+  return near && v.zoom >= fitZoom - 3;
+}
+
 function readView(key?: string): SavedView | null {
   if (!key || typeof window === "undefined") return null;
   try {

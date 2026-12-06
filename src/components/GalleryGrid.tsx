@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { SAMPLES } from "@/lib/samples";
 
-// AI first, then the rest in the order their first story appears.
-const TOPICS = [...new Set(["AI", ...SAMPLES.map((s) => s.topic)])].filter((t) => SAMPLES.some((s) => s.topic === t));
+// County stories first, then the rest in the order their first story appears.
+const TOPICS = [...new Set(["Bay Area", ...SAMPLES.map((s) => s.topic)])].filter((t) => SAMPLES.some((s) => s.topic === t));
 
 // Gallery story tiles, grouped by topic. Each opens the story's landing page.
 export function GalleryGrid() {

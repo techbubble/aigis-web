@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { DEFAULT_MARKER, type Dataset, type MapCamera, type MarkerStyle } from "@/lib/types";
 import type { FocusMapInputT } from "@/lib/ai/tools";
-import { applyFilter, bboxOf, EMPTY_FILTER, halfWindow, rangeOf, type Filter } from "./explorer-state";
+import { applyFilter, bboxOf, coreBbox, EMPTY_FILTER, halfWindow, rangeOf, type Filter } from "./explorer-state";
 import { defaultPeriod, type Period } from "@/lib/period";
 import { MapView } from "./MapView";
 import { Timeline } from "./Timeline";
@@ -18,6 +19,9 @@ import { buildStyle, isDarkTheme, themeById } from "@/lib/map/styles";
 import { LookOverlay } from "./LookOverlay";
 import { useClickOutside } from "@/lib/use-click-outside";
 import { AccountMenu, type SessionUser } from "./AccountMenu";
+import { NotesLayer } from "./Notes";
+import { noteVisible, type Note, type SharedView } from "@/lib/share-types";
+import type { Brief, BriefSource } from "@/lib/ai/brief";
 
 
 export function Explorer({
@@ -28,6 +32,7 @@ export function Explorer({
   editable,
   user = null,
   library = [],
+  shared = null,
 }: {
   dataset: Dataset;
   suggestions: string[];
@@ -36,9 +41,15 @@ export function Explorer({
   editable: boolean;
   user?: SessionUser;
   library?: LibraryItem[];
-  // Looks designed in Studio, alongside the built-ins.
+  // Opened from a shared link: the view to restore.
+  shared?: SharedView | null;
 }) {
   const studio = mode === "studio";
+  const router = useRouter();
+  // Plan features: notes, map design and outside research are Pro. The
+  // gallery's own stories (no organization) are designed by the Telligis admin.
+  const pro = user?.org?.plan === "pro";
+  const designAllowed = pro || !initial.org;
   // The dataset is held in state so the sources panel can swap in a fresh
   // copy after documents are added or removed.
   const [dataset, setDataset] = useState(initial);
@@ -46,12 +57,18 @@ export function Explorer({
   // and the first upload creates it.
   const isNew = !dataset.id;
   const hasEvents = dataset.events.length > 0;
-  const [filter, setFilter] = useState<Filter>(EMPTY_FILTER);
+  const [filter, setFilter] = useState<Filter>(() => (shared ? { ...EMPTY_FILTER, ...shared.filter } : EMPTY_FILTER));
+  // A shared view stays exactly as the sharer left it, briefing included,
+  // until the reader moves the map or the timeline.
+  const [pinned, setPinned] = useState(Boolean(shared));
+  const unpin = useCallback(() => setPinned(false), []);
+  const [briefKey, setBriefKey] = useState(0);
   // Outside context topics proposed at ingest. Toggles persist on the story
   // for people who can edit it; viewers' choices last for the visit.
-  const [contexts, setContexts] = useState(dataset.contexts ?? []);
+  const [contexts, setContexts] = useState(() => (shared ? (dataset.contexts ?? []).map((t) => ({ ...t, enabled: shared.contexts.includes(t.id) })) : dataset.contexts ?? []));
   const setEnabledContexts = useCallback(
     (ids: string[]) => {
+      setPinned(false);
       const on = new Set(ids);
       setContexts((cs) => cs.map((t) => ({ ...t, enabled: on.has(t.id) })));
       if (editable && dataset.id) void fetch(`/api/datasets/${dataset.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ contexts: ids }) });
@@ -62,10 +79,10 @@ export function Explorer({
   const range = useMemo(() => rangeOf(dataset, filter), [dataset, filter]);
   const span = range[1] - range[0];
 
-  const [period, setPeriod] = useState<Period>(() => defaultPeriod(span, events.length));
+  const [period, setPeriod] = useState<Period>(() => shared?.period ?? defaultPeriod(span, events.length));
   // The time window is the region the map shows.
   // Open on the middle half of the story.
-  const [rawWin, setWinRaw] = useState<[number, number]>(() => halfWindow(range, events));
+  const [rawWin, setWinRaw] = useState<[number, number]>(() => shared?.window ?? halfWindow(range, events));
   const setWin = useCallback((w: [number, number]) => setWinRaw(w), []);
   const win = useMemo<[number, number]>(() => {
     const MINW = 60000;
@@ -76,10 +93,12 @@ export function Explorer({
     return [from, from + w];
   }, [rawWin, range, span]);
   const [pFrom, pTo] = win;
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [highlight, setHighlight] = useState<Set<string> | null>(null);
-  const [caption, setCaption] = useState<string | null>(null);
-  const [bounds, setBounds] = useState<[number, number, number, number] | null>(() => dataset.summary.bbox);
+  const [selectedId, setSelectedId] = useState<string | null>(shared?.selectedId ?? null);
+  const [highlight, setHighlight] = useState<Set<string> | null>(() => (shared?.filter.eventIds ? new Set(shared.filter.eventIds) : null));
+  const [caption, setCaption] = useState<string | null>(shared?.caption ?? null);
+  // The opening frame: the core of the story, not its stray outliers.
+  const home = useMemo(() => coreBbox(dataset.events) ?? dataset.summary.bbox, [dataset.events, dataset.summary.bbox]);
+  const [bounds, setBounds] = useState<[number, number, number, number] | null>(home);
   const [boundsKey, setBoundsKey] = useState(0);
   const [panel, setPanel] = useState<"chat" | "look" | "stories" | "sources">(studio ? "sources" : "chat");
   // The panel is always open on wide screens. On phones it covers the map,
@@ -143,6 +162,80 @@ export function Explorer({
   // the map. The region in view, together with the window, is what the
   // intelligence is about; the map reports its bounds after every move.
   const [viewBounds, setViewBounds] = useState<[number, number, number, number] | null>(null);
+  // What the intelligence is about: the sharer's region while the view is pinned.
+  const briefBounds = pinned && shared ? shared.bbox : viewBounds;
+
+  // Back to the shared view after exploring away from it.
+  const restore = () => {
+    if (!shared) return;
+    setFilter({ ...EMPTY_FILTER, ...shared.filter });
+    setHighlight(shared.filter.eventIds ? new Set(shared.filter.eventIds) : null);
+    setCaption(shared.caption ?? null);
+    setSelectedId(shared.selectedId ?? null);
+    if (shared.period) setPeriod(shared.period);
+    setWinRaw(shared.window);
+    setContexts((cs) => cs.map((t) => ({ ...t, enabled: shared.contexts.includes(t.id) })));
+    setBounds(shared.bbox);
+    setBoundsKey((k) => k + 1);
+    setBriefKey((k) => k + 1);
+    setPinned(true);
+  };
+
+  // Sharing: the view as it stands, with the briefing if one is finished.
+  const lastBrief = useRef<{ brief: Brief; sources: BriefSource[]; sig: string } | null>(null);
+  const onBrief = useCallback((b: { brief: Brief; sources: BriefSource[]; sig: string } | null) => {
+    lastBrief.current = b;
+  }, []);
+  const [sharing, setSharing] = useState(false);
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  const shareRef = useRef<HTMLDivElement>(null);
+  useClickOutside(shareRef, Boolean(shareUrl), () => setShareUrl(null));
+
+  // The reader's own notes on this story, and the ones a shared link carried.
+  const [myNotes, setMyNotes] = useState<Note[]>([]);
+  const [notesReady, setNotesReady] = useState(false);
+  const [notesOn, setNotesOn] = useState(true);
+  const [placing, setPlacing] = useState(false);
+  const [openNote, setOpenNote] = useState<string | null>(null);
+  const userEmail = user?.email ?? null;
+  useEffect(() => {
+    if (!userEmail || !dataset.id || !pro) return;
+    let live = true;
+    fetch(`/api/notes?dataset=${encodeURIComponent(dataset.id)}`)
+      .then((r) => (r.ok ? r.json() : { notes: [] }))
+      .then((j: { notes?: Note[] }) => {
+        if (!live) return;
+        setMyNotes(j.notes ?? []);
+        setNotesReady(true);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [userEmail, dataset.id, pro]);
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const writeNotes = useCallback(
+    (next: Note[]) => {
+      setMyNotes(next);
+      if (saveTimer.current) clearTimeout(saveTimer.current);
+      saveTimer.current = setTimeout(() => {
+        void fetch("/api/notes", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ datasetId: dataset.id, notes: next }) });
+      }, 600);
+    },
+    [dataset.id],
+  );
+  const closeNote = () => {
+    const n = myNotes.find((x) => x.id === openNote);
+    if (n && !n.text.trim()) writeNotes(myNotes.filter((x) => x.id !== n.id));
+    setOpenNote(null);
+  };
+  useEffect(() => {
+    if (!placing) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPlacing(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [placing]);
 
   const selected = useMemo(() => (selectedId ? dataset.events.find((e) => e.id === selectedId) ?? null : null), [dataset, selectedId]);
 
@@ -157,6 +250,7 @@ export function Explorer({
         eventIds: f.eventIds && f.eventIds.length ? f.eventIds : null,
       };
       setFilter(nf);
+      setPinned(false);
       const ids = nf.eventIds ? new Set(nf.eventIds) : null;
       setHighlight(ids);
       setCaption(f.caption || null);
@@ -177,6 +271,7 @@ export function Explorer({
   );
 
   const reset = () => {
+    setPinned(false);
     setFilter(EMPTY_FILTER);
     setHighlight(null);
     setCaption(null);
@@ -184,7 +279,7 @@ export function Explorer({
     const tMin = dataset.summary.tMin ?? 0;
     const np = defaultPeriod((dataset.summary.tMax ?? tMin) - tMin, dataset.events.length);
     setPeriod(np);
-    setBounds(dataset.summary.bbox);
+    setBounds(home);
     setBoundsKey((k) => k + 1);
     setWin(halfWindow([tMin, dataset.summary.tMax ?? tMin + 1], dataset.events));
   };
@@ -194,6 +289,94 @@ export function Explorer({
     setMobileOpen(true);
     chatRef.current?.ask(q);
   };
+
+  const share = async () => {
+    if (!dataset.id || sharing) return;
+    setSharing(true);
+    setCopied(false);
+    try {
+      let path: string;
+      if (pinned && shared) path = `/s/${shared.id}`;
+      else {
+        if (!camera || !viewBounds) return;
+        const b = lastBrief.current;
+        const res = await fetch("/api/views", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            datasetId: dataset.id,
+            camera,
+            bbox: viewBounds,
+            window: win,
+            period,
+            selectedId,
+            filter,
+            caption,
+            contexts: contexts.filter((t) => t.enabled).map((t) => t.id),
+            via: shared?.id ?? null,
+            ...(b ? { brief: b.brief, sources: b.sources, sig: b.sig } : {}),
+          }),
+        });
+        if (!res.ok) throw new Error("share failed");
+        path = ((await res.json()) as { url: string }).url;
+      }
+      const url = `${window.location.origin}${path}`;
+      if (!wide && typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title: dataset.name, url });
+        } catch {
+          /* dismissed */
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+      } catch {
+        /* the popover's Copy button still works */
+      }
+      setShareUrl(url);
+    } catch {
+      setShareUrl("error");
+    } finally {
+      setSharing(false);
+    }
+  };
+
+  const startNote = () => {
+    setMenuOpen(false);
+    if (!user || !user.org) {
+      router.push(`/signin?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+      return;
+    }
+    if (!pro) {
+      router.push("/pricing");
+      return;
+    }
+    if (!notesReady) return;
+    setOpenNote(null);
+    setNotesOn(true);
+    setPlacing((v) => !v);
+    if (!wide) setMobileOpen(false);
+  };
+  const onMapClick = (at: { lng: number; lat: number }) => {
+    if (placing) {
+      const now = new Date().toISOString();
+      const n: Note = { id: crypto.randomUUID().replace(/-/g, "").slice(0, 12), lng: at.lng, lat: at.lat, from: pFrom, to: pTo, text: "", color: "yellow", createdAt: now, updatedAt: now };
+      writeNotes([...myNotes, n]);
+      setPlacing(false);
+      setOpenNote(n.id);
+      return true;
+    }
+    if (openNote) {
+      closeNote();
+      return true;
+    }
+    return false;
+  };
+  const mine = new Set(myNotes.map((n) => n.id));
+  const sharedNotes = (shared?.notes ?? []).filter((n) => !mine.has(n.id)).map((n) => ({ ...n, id: `s-${n.id}`, author: n.author ?? shared?.by ?? "Shared" }));
+  const shownNotes = notesOn ? [...myNotes, ...sharedNotes].filter((n) => n.id === openNote || noteVisible(n, pFrom, pTo)) : [];
+  const noteCount = myNotes.length + sharedNotes.length;
 
   const filtered = filter !== EMPTY_FILTER && (filter.timeRange || filter.categories || filter.placeContains || filter.eventIds);
 
@@ -247,7 +430,21 @@ export function Explorer({
           onCamera={setCamera}
           defaultView={dataset.view ?? null}
           viewKey={dataset.id || undefined}
-        />
+          initialBounds={shared?.bbox ?? null}
+          onUserMove={unpin}
+          onMapClick={onMapClick}
+          placing={placing}
+          locked={Boolean(openNote)}
+        >
+          <NotesLayer
+            notes={shownNotes}
+            openId={openNote}
+            window={win}
+            onOpen={(id) => (openNote && id !== openNote ? (closeNote(), setOpenNote(id)) : setOpenNote(id))}
+            onChange={(n) => writeNotes(myNotes.map((x) => (x.id === n.id ? n : x)))}
+            onDelete={(id) => (writeNotes(myNotes.filter((x) => x.id !== id)), setOpenNote(null))}
+          />
+        </MapView>
         <LookOverlay theme={theme} />
       </div>
 
@@ -317,6 +514,31 @@ export function Explorer({
               {saving ? "Saving" : "Save"}
             </button>
           )}
+          {!isNew && hasEvents && (
+            <span className="inline-flex items-center">
+              <button
+                onClick={startNote}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm ${placing ? "bg-amber-200 text-slate-900" : "text-mist hover:text-fog"}`}
+                title={!user ? "Sign in to keep notes" : pro ? "Pin a note to a place on the map" : "Notes are part of Pro"}
+              >
+                <NoteIcon /> {placing ? "Click the map" : "Note"}
+                {user && !pro && <span className="rounded-full bg-glow px-1.5 py-px text-[9px] font-bold uppercase tracking-wide text-ink">Pro</span>}
+              </button>
+              {noteCount > 0 && (
+                <button onClick={() => setNotesOn((v) => !v)} className="rounded-lg px-2 py-1.5 text-xs text-dim hover:text-fog" title={notesOn ? "Hide notes" : "Show notes"}>
+                  {notesOn ? "Hide" : "Show"} {noteCount}
+                </button>
+              )}
+            </span>
+          )}
+          {!isNew && (
+            <div ref={wide ? shareRef : undefined} className="relative">
+              <button onClick={share} disabled={sharing} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-fog hover:border-glow/50 disabled:opacity-60" title="Copy a link to exactly this view">
+                <ShareIcon /> {sharing ? "Sharing" : "Share"}
+              </button>
+              {wide && shareUrl && <SharePopover url={shareUrl} copied={copied} onCopied={() => setCopied(true)} />}
+            </div>
+          )}
           {modeToggle}
           <span className="ml-2">
             <AccountMenu user={user} compact />
@@ -361,6 +583,21 @@ export function Explorer({
               {t.label}
             </button>
           ))}
+          {!isNew && (
+            <button onClick={() => (setMenuOpen(false), void share())} className="w-full rounded-lg px-3 py-2 text-left text-sm text-mist hover:bg-ink-3 hover:text-fog">
+              Share this view
+            </button>
+          )}
+          {!isNew && hasEvents && (
+            <button onClick={startNote} className="w-full rounded-lg px-3 py-2 text-left text-sm text-mist hover:bg-ink-3 hover:text-fog">
+              {!user ? "Sign in to add notes" : pro ? "Add a note" : "Add a note (Pro)"}
+            </button>
+          )}
+          {noteCount > 0 && (
+            <button onClick={() => (setNotesOn((v) => !v), setMenuOpen(false))} className="w-full rounded-lg px-3 py-2 text-left text-sm text-mist hover:bg-ink-3 hover:text-fog">
+              {notesOn ? "Hide" : "Show"} notes ({noteCount})
+            </button>
+          )}
           {studio && dirty && (
             <button onClick={() => (save(), setMenuOpen(false))} disabled={saving} className="w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-glow">
               {saving ? "Saving" : "Save"}
@@ -393,10 +630,29 @@ export function Explorer({
         </div>
       )}
 
-      {/* Caption */}
-      {caption && (
-        <div className="pointer-events-none absolute left-1/2 top-[7rem] z-10 -translate-x-1/2 md:top-16">
-          <div className="rounded-full border border-glow/40 bg-ink/85 px-4 py-1.5 text-sm text-fog backdrop-blur">{caption}</div>
+      {/* Caption, the shared-view chip and the note hint, stacked under the bar */}
+      {(caption || shared || placing) && (
+        <div className={`pointer-events-none absolute top-[7rem] z-10 flex -translate-x-1/2 flex-col items-center gap-2 md:top-16 ${wide && panelOpen ? "left-[calc((100%-412px)/2)]" : "left-1/2"}`}>
+          {caption && <div className="rounded-full border border-glow/40 bg-ink/85 px-4 py-1.5 text-sm text-fog backdrop-blur">{caption}</div>}
+          {placing && <div className="rounded-full bg-amber-200 px-4 py-1.5 text-sm font-medium text-slate-900 shadow">Click the map where the note belongs · Esc to cancel</div>}
+          {shared &&
+            (pinned ? (
+              <div className="rounded-full border border-line bg-ink/90 px-4 py-1.5 text-xs text-mist shadow-sm backdrop-blur">
+                Shared view{shared.by ? ` from ${shared.by}` : ""} · move the map or timeline to explore
+              </div>
+            ) : (
+              <button onClick={restore} className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-glow/50 bg-ink/95 px-4 py-1.5 text-sm font-medium text-glow shadow-sm backdrop-blur hover:bg-glow/10">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                  <path d="M3 8a5 5 0 1 0 1.5-3.5M3 2.5V5h2.5" />
+                </svg>
+                Back to shared view
+              </button>
+            ))}
+        </div>
+      )}
+      {!wide && shareUrl && (
+        <div ref={shareRef} className="absolute inset-x-3 top-16 z-50">
+          <SharePopover url={shareUrl} copied={copied} onCopied={() => setCopied(true)} />
         </div>
       )}
 
@@ -432,13 +688,31 @@ export function Explorer({
         <div className="min-h-0 flex-1">
           {!isNew && (
             <div className={panel === "chat" ? "h-full" : "hidden"}>
-              <ChatPanel dataset={dataset} window={win} viewBounds={viewBounds} filter={filter} contexts={contexts} onContexts={setEnabledContexts} suggestions={suggestions} onFocus={focus} handleRef={chatRef} onBusy={setChatBusy} />
+              <ChatPanel
+                dataset={dataset}
+                window={win}
+                viewBounds={briefBounds}
+                filter={filter}
+                contexts={contexts}
+                onContexts={setEnabledContexts}
+                suggestions={suggestions}
+                onFocus={focus}
+                handleRef={chatRef}
+                onBusy={setChatBusy}
+                briefInitial={shared?.brief ? { brief: shared.brief, sources: shared.sources ?? [] } : null}
+                briefFrozen={pinned}
+                onBrief={onBrief}
+                briefKey={briefKey}
+                via={shared?.id ?? null}
+                researchAllowed={pro}
+              />
             </div>
           )}
           {(panel === "sources" || panel === "stories") && studio && (
             <SourcesPanel view={panel === "stories" ? "stories" : "general"} dataset={dataset} isNew={isNew} editable={editable} themeId={themeId} library={library} onChanged={setDataset} />
           )}
-          {panel === "look" && studio && (
+          {panel === "look" && studio && !designAllowed && <ProUpsell feature="Map design" detail="Choose the basemap look, marker shape and color, and the camera every viewer opens on." />}
+          {panel === "look" && studio && designAllowed && (
             <DesignPanel
               marker={marker}
               onMarker={setMarker}
@@ -468,8 +742,8 @@ export function Explorer({
           period={period}
           selectedId={selectedId}
           onSelect={(id) => setSelectedId(id)}
-          onWindow={setWin}
-          onPeriod={setPeriod}
+          onWindow={(w) => (setWin(w), unpin())}
+          onPeriod={(p) => (setPeriod(p), unpin())}
         />
       </div>
       )}
@@ -489,6 +763,61 @@ export function Explorer({
         <div className="pointer-events-none absolute inset-x-0 bottom-10 z-10 text-center text-sm text-mist">Open Sources from the menu to drop the files for this story.</div>
       )}
     </div>
+  );
+}
+
+function SharePopover({ url, copied, onCopied }: { url: string; copied: boolean; onCopied: () => void }) {
+  if (url === "error") {
+    return <div className="absolute right-0 top-full z-50 mt-2 w-72 rounded-xl border border-line bg-ink p-3 text-sm text-mist shadow-2xl max-md:static max-md:w-auto">Could not create the link. Try again.</div>;
+  }
+  return (
+    <div className="absolute right-0 top-full z-50 mt-2 w-[340px] rounded-xl border border-line bg-ink p-3 shadow-2xl max-md:static max-md:w-auto">
+      <div className="text-sm font-semibold text-fog">{copied ? "Link copied" : "Link to this view"}</div>
+      <p className="mt-1 text-xs leading-relaxed text-mist">Opens on this map, this time window and this briefing. It updates live once they explore.</p>
+      <div className="mt-2.5 flex items-center gap-2">
+        <input readOnly value={url} onFocus={(e) => e.currentTarget.select()} className="min-w-0 flex-1 rounded-lg border border-line bg-ink-2 px-2.5 py-1.5 font-mono text-[11px] text-fog outline-none" />
+        <button
+          onClick={() => void navigator.clipboard.writeText(url).then(onCopied, () => {})}
+          className="shrink-0 rounded-lg bg-glow px-3 py-1.5 text-xs font-semibold text-ink hover:opacity-90"
+        >
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function ProUpsell({ feature, detail }: { feature: string; detail: string }) {
+  return (
+    <div className="p-5">
+      <div className="rounded-2xl border border-glow/40 bg-glow/5 p-5">
+        <div className="flex items-center gap-2">
+          <span className="rounded-full bg-glow px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink">Pro</span>
+          <span className="text-base font-semibold text-fog">{feature}</span>
+        </div>
+        <p className="mt-2 text-sm leading-relaxed text-mist">{detail}</p>
+        <Link href="/pricing" className="mt-4 inline-block rounded-full bg-glow px-4 py-2 text-sm font-semibold text-ink hover:opacity-90">
+          See plans
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function ShareIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <path d="M8 2v8M5 5l3-3 3 3M3 9v4h10V9" />
+    </svg>
+  );
+}
+
+function NoteIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <path d="M3 2.5h10v7l-3.5 4H3z" />
+      <path d="M9.5 13.5v-4h3.5" />
+    </svg>
   );
 }
 

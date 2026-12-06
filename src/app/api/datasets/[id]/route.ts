@@ -1,15 +1,20 @@
 import { deleteDataset, loadDataset, saveDataset } from "@/lib/store";
 import { themeById } from "@/lib/map/styles";
-import { canEdit, currentUser } from "@/lib/auth";
+import { canEdit, canView, getSession } from "@/lib/tenancy";
+import { hasFeature } from "@/lib/plans";
+import { viewGrants } from "@/lib/views";
 import { SHAPE_IDS } from "@/lib/markers";
 import { DEFAULT_MARKER, type MarkerShape } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }) {
+// GET /api/datasets/:id[?via=<shared view id>]  -> the story, for its
+// organization, or for anyone holding a shared link to it.
+export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
   const ds = await loadDataset(id);
   if (!ds) return Response.json({ error: "Not found" }, { status: 404 });
+  if (!canView(ds, await getSession()) && !(await viewGrants(new URL(req.url).searchParams.get("via"), ds.id))) return Response.json({ error: "Not found" }, { status: 404 });
   return Response.json(ds);
 }
 
@@ -18,10 +23,13 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
   const { id } = await ctx.params;
   const ds = await loadDataset(id);
   if (!ds) return Response.json({ error: "Not found" }, { status: 404 });
-  const user = await currentUser();
+  const user = await getSession();
   if (!user) return Response.json({ error: "Sign in" }, { status: 401 });
   if (!canEdit(ds, user)) return Response.json({ error: "Not allowed" }, { status: 403 });
   const body = (await req.json().catch(() => ({}))) as { theme?: unknown; marker?: unknown; name?: unknown; subtitle?: unknown; contexts?: unknown; view?: unknown };
+  // Map design (theme, markers, default view) is a Pro feature; the gallery's own stories are edited by the Telligis admin.
+  const design = body.theme !== undefined || body.marker !== undefined || body.view !== undefined;
+  if (design && ds.org && !hasFeature(user.org?.plan, "design")) return Response.json({ error: "Map design is part of Pro.", code: "pro" }, { status: 403 });
   if (typeof body.theme === "string" && themeById(body.theme).id === body.theme) ds.theme = body.theme;
   if (body.marker && typeof body.marker === "object") {
     const m = body.marker as { shape?: unknown; color?: unknown; sizeByValue?: unknown; glow?: unknown; trail?: unknown };
@@ -49,7 +57,7 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
       ds.view = { longitude: v.longitude as number, latitude: v.latitude as number, zoom: v.zoom as number };
     }
   }
-  if (!ds.owner) ds.owner = user.id;
+  if (!ds.owner) ds.owner = user.user.id;
   ds.savedAt = new Date().toISOString();
   await saveDataset(ds);
   return Response.json({ ok: true, name: ds.name, subtitle: ds.subtitle ?? null, theme: ds.theme ?? null, marker: ds.marker ?? null, contexts: ds.contexts ?? [], view: ds.view ?? null, savedAt: ds.savedAt });
@@ -58,7 +66,7 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
 export async function DELETE(_req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
   const ds = await loadDataset(id);
-  const user = await currentUser();
+  const user = await getSession();
   if (!user) return Response.json({ error: "Sign in" }, { status: 401 });
   if (ds && !canEdit(ds, user)) return Response.json({ error: "Not allowed" }, { status: 403 });
   await deleteDataset(id);

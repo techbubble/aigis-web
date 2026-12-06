@@ -21,7 +21,7 @@ const GEO_CONCURRENCY = 3;
 // name as an existing source replaces it, everything else is appended, and
 // the summary and findings are recomputed over the whole set.
 export async function runIngest(
-  opts: { id?: string; name: string; subtitle?: string; files: InputFile[]; docDate?: string; theme?: string; owner?: string; into?: Dataset },
+  opts: { id?: string; name: string; subtitle?: string; files: InputFile[]; docDate?: string; theme?: string; owner?: string; org?: string; into?: Dataset },
   emit: (p: IngestProgress) => void,
 ): Promise<Dataset> {
   const id = opts.into?.id ?? opts.id ?? nanoid(10);
@@ -242,7 +242,7 @@ export async function runIngest(
 
   const ds: Dataset = into
     ? { ...into, sources: allSources, events: allEvents, summary, insights, contexts, discoveries, savedAt: new Date().toISOString() }
-    : { id, name: opts.name, subtitle: opts.subtitle, createdAt: new Date().toISOString(), sources, events, summary, insights, contexts, discoveries, theme: opts.theme, owner: opts.owner };
+    : { id, name: opts.name, subtitle: opts.subtitle, createdAt: new Date().toISOString(), sources, events, summary, insights, contexts, discoveries, theme: opts.theme, owner: opts.owner, org: opts.org };
   await saveDataset(ds);
   emit({ type: "done", datasetId: id, summary });
   return ds;

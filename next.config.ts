@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
     "/api/datasets/[id]": ["./public/samples/**/dataset.json"],
     "/api/chat": ["./public/samples/**/dataset.json"],
     "/api/samples/[id]": ["./public/samples/**/dataset.json"],
+    "/api/analyze": ["./public/samples/**/dataset.json"],
+    "/api/views": ["./public/samples/**/dataset.json"],
+    "/view/[id]": ["./public/samples/**/dataset.json"],
+    "/s/[id]": ["./public/samples/**/dataset.json"],
+    "/s/[id]/image": ["./public/samples/**/dataset.json", "./assets/fonts/*.ttf"],
   },
 };
 
