@@ -1,5 +1,6 @@
 import { verifyData } from "@/lib/auth";
-import { canView, getSession } from "@/lib/tenancy";
+import { canView, getSession, orgPlan } from "@/lib/tenancy";
+import { hasFeature } from "@/lib/plans";
 import { loadDataset } from "@/lib/store";
 import { loadNotes } from "@/lib/notes";
 import { newViewId, saveView, viewGrants } from "@/lib/views";
@@ -32,6 +33,9 @@ export async function POST(req: Request) {
   // Anyone who can see the story may share it; so may someone exploring a
   // shared link to it.
   if (!canView(ds, session) && !(await viewGrants(typeof b.via === "string" ? b.via : null, ds.id))) return Response.json({ error: "Story not found" }, { status: 404 });
+  // Links to an organization's own stories are part of Pro; the public
+  // market reports can be shared by anyone.
+  if (!ds.public && ds.org && !session?.superAdmin && !hasFeature(await orgPlan(ds.org), "share")) return Response.json({ error: "Sharing your stories is part of Pro.", code: "pro" }, { status: 403 });
   const user = session?.user ?? null;
 
   const brief = b.brief as Brief | undefined;

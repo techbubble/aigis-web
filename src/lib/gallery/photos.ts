@@ -16,4 +16,12 @@ export const PHOTOS: Record<string, number> = {
   "manhattan": 14491907,
   "middlesex-county": 16361673,
   "king-county": 28209643,
+  "orange-county": 7109805,
+  "travis-county": 18583619,
+  "miami-dade-county": 4118101,
+  "san-diego-county": 18353678,
+  "cook-county": 167200,
+  "harris-county": 29781715,
+  "fulton-county": 5063779,
+  "washington-dc": 6610685,
 };

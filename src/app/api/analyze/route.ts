@@ -1,11 +1,11 @@
 import { Output, streamText } from "ai";
 import { MODELS } from "@/lib/ai/models";
-import { BriefSchema, type BriefSource } from "@/lib/ai/brief";
+import { BriefSchema, briefSystem, type BriefSource } from "@/lib/ai/brief";
 import { research, researchQuestion, type ResearchNote } from "@/lib/ai/research";
 import { describeForNarrative, windowStats } from "@/lib/analysis/window";
 import { loadDataset } from "@/lib/store";
 import { signData } from "@/lib/auth";
-import { canView, getSession } from "@/lib/tenancy";
+import { canView, getSession, viewerOf } from "@/lib/tenancy";
 import { hasFeature } from "@/lib/plans";
 import { viewGrants } from "@/lib/views";
 import { loadNotes } from "@/lib/notes";
@@ -27,10 +27,11 @@ const day = (t: number) => new Date(t).toISOString().slice(0, 10);
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { datasetId?: string; from?: number; to?: number; bbox?: number[] | null; filter?: Partial<Filter>; contexts?: string[]; via?: string } | null;
   if (!body?.datasetId || typeof body.from !== "number" || typeof body.to !== "number") return Response.json({ error: "datasetId, from and to required" }, { status: 400 });
-  const ds = await loadDataset(body.datasetId);
-  if (!ds) return Response.json({ error: "Dataset not found" }, { status: 404 });
   const session = await getSession().catch(() => null);
-  if (!canView(ds, session) && !(await viewGrants(body.via, ds.id))) return Response.json({ error: "Dataset not found" }, { status: 404 });
+  const grant = await viewGrants(body.via, body.datasetId);
+  const ds = await loadDataset(body.datasetId, viewerOf(session, grant));
+  if (!ds) return Response.json({ error: "Dataset not found" }, { status: 404 });
+  if (!canView(ds, session) && !grant) return Response.json({ error: "Dataset not found" }, { status: 404 });
   const pro = hasFeature(session?.org?.plan, "research");
 
   const filter: Filter = { ...EMPTY_FILTER, ...(body.filter ?? {}), timeRange: null };
@@ -71,13 +72,7 @@ export async function POST(req: Request) {
     })
     .join("\n\n");
 
-  const system = `You are a commercial real estate research analyst writing for brokers, investors and lenders. The reader has selected a time window on a map of "${ds.name}"${bbox ? " and is looking at one area of it" : ""}. Write what happened in that area during that window.
-
-The data below gives, for each place and metric (vacancy, asking rent, absorption, construction and so on), where it stood when the window opened, where it ended, and its high and low inside the window, followed by statements from market reports dated in the window.
-
-Write a headline and a narrative of three or four paragraphs. The first paragraph states the main development across the area with its figures. The next paragraphs cover how the places differed: which submarkets moved most in each direction, by how much, and between which dates; how property types compared; and what the reports state about leasing, sales, construction and the reasons they give. Use the actual readings (percentages, dollars per square foot, square feet), with place names and dates. Medians describe the typical place. Never mention events, data points, counts of records or the dataset itself. A cause may be stated only when a report in the data states it; attribute it to that report. ${notesText ? "Where research notes are given, use their facts and cite them inline as [n]. " : ""}${mineText ? "The reader's own notes are given; where the data confirms or contradicts a note, say which, briefly. " : ""}
-
-Write dates as quarters (3Q 2026) or months (September 2026), never as numeric dates. Never write that something is not stated or not known. The headline must agree with the narrative's figures. Describe movement only with figures: no words such as sharply, significantly, notably, dramatically, comparatively, contained, strong, weak, healthy, improved or deteriorated. Rules: every figure must come from the data or the notes. No speculation, opinions, adjectives of judgment, recommendations, suggestions or questions. No lists, headings or markdown. American spelling. No preamble.`;
+  const system = briefSystem({ name: ds.name, area: !!bbox, notes: !!notesText, mine: !!mineText });
 
   const prompt = `Area and window data:\n${describeForNarrative(events, body.from, body.to)}${mineText ? `\n\nThe reader's notes:\n${mineText}` : ""}${notesText ? `\n\nResearch notes from outside sources (${topics.map((t) => t.label).join("; ")}):\n${notesText}` : ""}`;
 

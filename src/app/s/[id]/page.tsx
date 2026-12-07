@@ -13,7 +13,7 @@ const month = (t: number) => new Date(t).toLocaleDateString("en-US", { month: "s
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const view = await loadView(id);
-  const ds = view && (await loadDataset(view.datasetId));
+  const ds = view && (await loadDataset(view.datasetId, { email: null, orgId: null, superuser: false, grant: true }));
   if (!view || !ds) return {};
   const title = view.brief?.headline ? `${view.brief.headline} · ${ds.name}` : `${ds.name} · Telligis`;
   const lead = typeof view.brief?.narrative === "string" ? view.brief.narrative.split(/\n\s*\n/)[0].replace(/\[\d+\]/g, "").trim() : "";

@@ -3,11 +3,14 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { Dataset, IngestProgress, SourceFile } from "@/lib/types";
+import type { Dataset, IngestProgress, SourceFile, Visibility } from "@/lib/types";
 import { preparePhotos } from "@/lib/client-photos";
+import { PublishPanel } from "./PublishPanel";
 
 type Job = { title: string; log: string[]; pct: number; error?: string };
 export type LibraryItem = { id: string; name: string; count: number; savedAt?: string };
+
+const VIS_LABEL: Record<Visibility, string> = { private: "Only the person who added it", organization: "Organization", public: "Everyone (public)" };
 
 const ACCEPT = ".pdf,.csv,.tsv,.xlsx,.xls,.txt,.md,.json,.geojson,.html,.png,.jpg,.jpeg,.webp";
 
@@ -21,6 +24,10 @@ export function SourcesPanel({
   themeId,
   library,
   onChanged,
+  superUser = false,
+  me = null,
+  share = false,
+  canAdd = false,
 }: {
   // "general": title and sources. "stories": the user's story list.
   view: "general" | "stories";
@@ -30,6 +37,12 @@ export function SourcesPanel({
   themeId: string;
   library: LibraryItem[];
   onChanged: (ds: Dataset) => void;
+  superUser?: boolean;
+  me?: string | null;
+  // Pro: documents can be shared with the organization.
+  share?: boolean;
+  // Solo and Pro: files can be added.
+  canAdd?: boolean;
 }) {
   const router = useRouter();
   const [job, setJob] = useState<Job | null>(null);
@@ -60,6 +73,27 @@ export function SourcesPanel({
   const [removing, setRemoving] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const busy = !!job && !job.error && job.pct < 100;
+  // Who new documents are visible to. A gallery story (no organization) takes public ones.
+  const [vis, setVis] = useState<Visibility>(dataset.public && !dataset.org ? "public" : share ? "organization" : "private");
+  const visOptions: { v: Visibility; label: string }[] = [
+    { v: "private", label: "Only me" },
+    ...((dataset.org || isNew) && share ? [{ v: "organization" as const, label: "My organization" }] : []),
+    ...(superUser ? [{ v: "public" as const, label: "Everyone (public)" }] : []),
+  ];
+  const setDocVisibility = async (src: SourceFile, v: Visibility) => {
+    const res = await fetch(`/api/documents/${src.docId}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ visibility: v }) });
+    if (res.ok) await reload();
+    else setJob({ title: src.name, log: [], pct: 0, error: ((await res.json().catch(() => ({}))) as { error?: string }).error ?? "Could not change who can see it" });
+  };
+  const [building, setBuilding] = useState(false);
+  const buildFromOrg = async () => {
+    setBuilding(true);
+    const res = await fetch("/api/datasets/rule", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: name.trim() || "Organization documents" }) });
+    const j = (await res.json().catch(() => ({}))) as { id?: string; error?: string };
+    setBuilding(false);
+    if (j.id) router.push(`/studio/${j.id}`);
+    else setJob({ title: "Organization documents", log: [], pct: 0, error: j.error ?? "Could not create the story" });
+  };
 
   const perSource = new Map<string, number>();
   for (const e of dataset.events) perSource.set(e.sourceFile, (perSource.get(e.sourceFile) ?? 0) + 1);
@@ -109,6 +143,7 @@ export function SourcesPanel({
     const fd = new FormData();
     const { files: prepared, meta } = await preparePhotos(files);
     for (const f of prepared) fd.append("files", f);
+    fd.set("visibility", vis);
     if (Object.keys(meta).length) fd.set("meta", JSON.stringify(meta));
     setJob({ title, log: ["Uploading"], pct: 1 });
     if (isNew) {
@@ -126,7 +161,8 @@ export function SourcesPanel({
     setRemoving(src.name);
     setConfirm(null);
     try {
-      const res = await fetch(`/api/datasets/${dataset.id}/sources?name=${encodeURIComponent(src.name)}`, { method: "DELETE" });
+      const q = src.docId ? `doc=${encodeURIComponent(src.docId)}` : `name=${encodeURIComponent(src.name)}`;
+      const res = await fetch(`/api/datasets/${dataset.id}/sources?${q}`, { method: "DELETE" });
       if (res.ok) await reload();
     } finally {
       setRemoving(null);
@@ -207,6 +243,8 @@ export function SourcesPanel({
         </div>
       </div>
 
+      {superUser && !isNew && editable && <PublishPanel dataset={dataset} onChanged={onChanged} />}
+
       <div>
         <div className="text-xs font-medium uppercase tracking-[0.2em] text-dim">Sources</div>
         <p className="mt-1 text-xs leading-relaxed text-mist">
@@ -214,8 +252,36 @@ export function SourcesPanel({
         </p>
       </div>
 
+      {dataset.rule === "organization" && (
+        <p className="rounded-lg bg-ink-2/60 px-3 py-2 text-[11px] leading-relaxed text-mist">
+          Every organization document is in this story. Documents anyone in the organization adds appear here the next time it is opened.
+        </p>
+      )}
+      {editable && canAdd && visOptions.length > 1 && (
+        <label className="flex items-center justify-between gap-2 text-[11px] text-mist">
+          New documents are visible to
+          <select value={vis} onChange={(e) => setVis(e.target.value as Visibility)} className="rounded border border-line bg-ink px-1.5 py-1 text-[11px] text-fog">
+            {visOptions.map((o) => (
+              <option key={o.v} value={o.v}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+
+      {editable && !canAdd && (
+        <div className="rounded-xl border border-line px-3 py-3">
+          <div className="text-sm font-medium text-fog">Build stories from your own files</div>
+          <p className="mt-0.5 text-[11px] leading-relaxed text-mist">Free includes the public market reports. Solo adds up to three private stories of your own; Pro adds unlimited stories shared with your team.</p>
+          <a href="/pricing" className="mt-2 inline-block rounded-lg bg-glow px-3 py-1.5 text-xs font-semibold text-ink hover:opacity-90">
+            See plans
+          </a>
+        </div>
+      )}
+
       {/* Drop zone */}
-      {editable && (
+      {editable && canAdd && (
         <div
           onDragOver={(e) => {
             e.preventDefault();
@@ -291,6 +357,16 @@ export function SourcesPanel({
         </div>
       )}
 
+      {isNew && editable && share && (
+        <div className="rounded-xl border border-line px-3 py-3">
+          <div className="text-sm font-medium text-fog">Or use every organization document</div>
+          <p className="mt-0.5 text-[11px] leading-relaxed text-mist">A story of all the documents your organization can see, gathered each time it is opened, so new documents appear on their own.</p>
+          <button onClick={() => void buildFromOrg()} disabled={building || busy} className="mt-2 rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-fog hover:bg-ink-2 disabled:opacity-50">
+            {building ? "Creating" : "Create the story"}
+          </button>
+        </div>
+      )}
+
       {/* Existing documents */}
       {dataset.sources.length > 0 && (
         <ul className="space-y-1.5">
@@ -298,7 +374,7 @@ export function SourcesPanel({
             const n = perSource.get(src.name) ?? 0;
             const asking = confirm === src.name;
             return (
-              <li key={src.name} className="rounded-xl border border-line bg-ink-2/60 px-3 py-2">
+              <li key={src.docId ?? src.name} className="rounded-xl border border-line bg-ink-2/60 px-3 py-2">
                 <div className="flex items-center gap-3">
                   <KindIcon kind={src.kind} />
                   <div className="min-w-0 flex-1">
@@ -306,6 +382,22 @@ export function SourcesPanel({
                     <div className="text-[11px] text-dim">
                       {kindLabel(src)} · {n} event{n === 1 ? "" : "s"}
                     </div>
+                    {src.docId && editable && visOptions.length > 1 ? (
+                      <select
+                        value={src.visibility ?? "organization"}
+                        onChange={(e) => void setDocVisibility(src, e.target.value as Visibility)}
+                        aria-label={`Who can see ${src.name}`}
+                        className="mt-1 rounded border border-line bg-ink px-1.5 py-0.5 text-[11px] text-mist"
+                      >
+                        {[...visOptions.filter((o) => o.v !== "private" || src.uploadedBy === me), ...(visOptions.some((o) => o.v === src.visibility) ? [] : [{ v: src.visibility ?? "organization", label: VIS_LABEL[src.visibility ?? "organization"] }])].map((o) => (
+                          <option key={o.v} value={o.v}>
+                            {o.label}
+                          </option>
+                        ))}
+                      </select>
+                    ) : src.visibility ? (
+                      <div className="mt-0.5 text-[11px] text-dim">{src.visibility === "private" && src.uploadedBy === me ? "Only you" : VIS_LABEL[src.visibility]}</div>
+                    ) : null}
                   </div>
                   {editable && !asking && (
                     <button
@@ -320,7 +412,7 @@ export function SourcesPanel({
                 {asking && (
                   <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-ink px-2.5 py-2 text-[11px]">
                     <span className="text-mist">
-                      Remove this document and its {n} event{n === 1 ? "" : "s"}?
+                      Delete this document and its {n} event{n === 1 ? "" : "s"} from every story?
                     </span>
                     <span className="flex shrink-0 gap-1">
                       <button onClick={() => remove(src)} className="rounded bg-red-500/90 px-2 py-1 font-medium text-white hover:bg-red-500">
@@ -393,7 +485,7 @@ export function SourcesPanel({
                         {current && <span className="ml-1.5 text-[10px] uppercase tracking-wider text-glow">open</span>}
                       </div>
                       <div className="text-[11px] text-dim">
-                        {d.count} events{d.savedAt ? ` · saved ${new Date(d.savedAt).toLocaleDateString()}` : ""}
+                        {d.count ? `${d.count} events` : "Public story"}{d.savedAt ? ` · saved ${new Date(d.savedAt).toLocaleDateString()}` : ""}
                       </div>
                     </div>
                     <span className="flex shrink-0 items-center gap-0.5">

@@ -34,7 +34,7 @@ const files = await Promise.all(
 
 const { runIngest } = await import("../../src/lib/ingest/pipeline");
 const started = Date.now();
-const ds = await runIngest({ id: `sample-${id}`, name, subtitle, files, theme }, (p) => {
+const ds = await runIngest({ id: `sample-${id}`, name, subtitle, files, theme, embed: true }, (p) => {
   if (p.type === "status") console.log(`[${Math.round((Date.now() - started) / 1000)}s] ${p.message}`);
 });
 for (const k of ["owner", "editors", "savedAt"] as const) delete (ds as Record<string, unknown>)[k];

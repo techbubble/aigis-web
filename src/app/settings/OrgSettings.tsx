@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { INDUSTRIES } from "@/lib/plans";
+import { INDUSTRIES, PLANS, type Plan } from "@/lib/plans";
 import type { InviteRow, MemberRow, Role } from "@/lib/tenancy";
 
 // The organization: its name and industry, its plan and seats, and its people.
@@ -18,7 +18,7 @@ export function OrgSettings({
 }: {
   me: string;
   admin: boolean;
-  org: { name: string; industry: string; plan: "free" | "pro" };
+  org: { name: string; industry: string; plan: Plan };
   seatLimit: number;
   initialMembers: MemberRow[];
   initialInvites: InviteRow[];
@@ -72,15 +72,15 @@ export function OrgSettings({
           <div>
             <div className="flex items-center gap-2">
               <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide ${org.plan === "pro" ? "bg-glow text-ink" : "border border-line text-mist"}`}>{org.plan}</span>
-              <span className="text-lg font-semibold">{org.plan === "pro" ? "Pro plan" : "Free plan"}</span>
+              <span className="text-lg font-semibold">{PLANS[org.plan].name} plan</span>
             </div>
             <p className="mt-1.5 text-sm text-mist">
               {used} of {seatLimit} seats in use, counting pending invitations.
             </p>
           </div>
-          {org.plan === "free" ? (
+          {org.plan !== "pro" ? (
             <Link href="/pricing" className="rounded-full bg-glow px-5 py-2.5 text-sm font-semibold text-ink hover:opacity-90">
-              Upgrade to Pro
+              {org.plan === "free" ? "See plans" : "Upgrade to Pro"}
             </Link>
           ) : (
             <Link href="/pricing" className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-fog hover:border-fog">

@@ -2,30 +2,48 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { clientSession, getSession } from "@/lib/tenancy";
-import { PLANS, PRICE } from "@/lib/plans";
+import { PLANS, PRICE, type Plan } from "@/lib/plans";
 import { UpgradeButton } from "./UpgradeButton";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Pricing · Telligis", description: "Telligis Free, Pro and Enterprise plans. Pro adds notes, map design, outside research and unlimited stories. Enterprise adds seats, custom features and integration." };
+export const metadata: Metadata = { title: "Pricing · Telligis", description: "Telligis Free, Solo, Pro and Enterprise plans. Free includes the public market reports. Solo is one person with private stories of their own. Pro adds your team, sharing, notes, map design, outside research and unlimited stories." };
 
-const ROWS: { label: string; free: string | boolean; pro: string | boolean; ent?: string | boolean }[] = [
-  { label: "Public market reports", free: true, pro: true },
-  { label: "Briefings and answers on your own data", free: true, pro: true },
-  { label: "Shared links to an exact view", free: true, pro: true },
-  { label: "Your own stories", free: `Up to ${PLANS.free.stories}`, pro: "Unlimited", ent: "Unlimited" },
-  { label: "Seats", free: `Up to ${PLANS.free.seats}`, pro: `${PLANS.pro.seats} included, more at $${PRICE.extraSeatMonthly} each`, ent: "As many as you need" },
-  { label: "Notes on the map, private or shared with your team", free: false, pro: true },
-  { label: "Notes included in briefings", free: false, pro: true },
-  { label: "Map design: basemaps, markers, default views", free: false, pro: true },
-  { label: "Outside research, cited in briefings and answers", free: false, pro: true },
-  { label: "Custom features", free: false, pro: false, ent: true },
-  { label: "Integration with your systems and data", free: false, pro: false, ent: true },
-  { label: "Contract and invoicing terms", free: false, pro: false, ent: true },
+type Cell = string | boolean;
+const ROWS: { label: string; free: Cell; solo: Cell; pro: Cell; ent?: Cell }[] = [
+  { label: "Public market reports", free: true, solo: true, pro: true },
+  { label: "Shared links to an exact view", free: "Public market reports", solo: "Public market reports", pro: "Any story", ent: "Any story" },
+  { label: "Your own stories", free: false, solo: `Up to ${PLANS.solo.stories}, private to you`, pro: "Unlimited", ent: "Unlimited" },
+  { label: "Briefings and answers on your own data", free: false, solo: true, pro: true },
+  { label: "Documents and stories shared with your team", free: false, solo: false, pro: true },
+  { label: "Seats", free: `${PLANS.free.seats}`, solo: `${PLANS.solo.seats}`, pro: `${PLANS.pro.seats} included, more at $${PRICE.extraSeatMonthly} each`, ent: "As many as you need" },
+  { label: "Notes on the map, private or shared with your team", free: false, solo: false, pro: true },
+  { label: "Notes included in briefings", free: false, solo: false, pro: true },
+  { label: "Map design: basemaps, markers, default views", free: false, solo: false, pro: true },
+  { label: "Outside research, cited in briefings and answers", free: false, solo: false, pro: true },
+  { label: "Custom features", free: false, solo: false, pro: false, ent: true },
+  { label: "Integration with your systems and data", free: false, solo: false, pro: false, ent: true },
+  { label: "Contract and invoicing terms", free: false, solo: false, pro: false, ent: true },
 ];
+
+const lower = (v: string) => v.charAt(0).toLowerCase() + v.slice(1);
+// What a plan adds over the one before it.
+const adds = (r: (typeof ROWS)[number], k: "free" | "solo" | "pro" | "ent", prev?: "free" | "solo" | "pro") => {
+  const v = k === "ent" ? r.ent ?? r.pro : r[k];
+  if (!v) return false;
+  if (!prev) return true;
+  const p = r[prev];
+  return !p || (typeof v === "string" && v !== p);
+};
+const item = (r: (typeof ROWS)[number], k: "free" | "solo" | "pro" | "ent") => {
+  const v = k === "ent" ? r.ent ?? r.pro : r[k];
+  return typeof v === "string" ? `${r.label}: ${lower(v)}` : r.label;
+};
 
 export default async function PricingPage() {
   const s = await getSession();
-  const state = !s ? "signed-out" : !s.org ? "no-org" : s.org.plan === "pro" ? "pro" : s.role === "admin" ? "admin" : "member";
+  const state = !s ? "signed-out" : !s.org ? "no-org" : s.role === "admin" ? "admin" : "member";
+  const current: Plan | null = s?.org?.plan ?? null;
+  const card = "flex flex-col rounded-3xl border border-line bg-ink p-8 shadow-[0_1px_2px_rgba(15,23,42,0.06)]";
   return (
     <main className="flex-1 overflow-x-hidden">
       <div className="relative">
@@ -34,33 +52,55 @@ export default async function PricingPage() {
         <section className="relative z-10 mx-auto max-w-6xl px-6 pb-10 pt-8 text-center md:pt-14">
           <h1 className="text-balance text-4xl font-semibold tracking-tight md:text-6xl">Pricing</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mist md:text-xl">
-            Free includes the public market reports and up to {PLANS.free.stories} stories of your own. Pro adds notes, map design, outside research and unlimited stories. Enterprise adds seats, custom features and integration.
+            Free includes the public market reports. Solo is one person with up to {PLANS.solo.stories} private stories of their own. Pro adds your team, sharing, notes, map design, outside research and unlimited stories.
           </p>
         </section>
       </div>
 
-      <section className="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-2 lg:grid-cols-3">
-        <div className="flex flex-col rounded-3xl border border-line bg-ink p-8 shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
+      <section className="mx-auto grid max-w-7xl gap-6 px-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className={card}>
           <div className="text-sm font-semibold uppercase tracking-[0.2em] text-dim">Free</div>
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-5xl font-semibold tracking-tight">$0</span>
           </div>
-          <p className="mt-3 text-base text-mist">Public market reports, and up to {PLANS.free.stories} stories from your own files for up to {PLANS.free.seats} people.</p>
+          <p className="mt-3 text-base text-mist">The public market reports, with briefings and answers on each.</p>
           <ul className="mt-6 space-y-2.5 text-[15px] text-fog">
-            {ROWS.filter((r) => r.free).map((r) => (
+            {ROWS.filter((r) => adds(r, "free")).map((r) => (
               <li key={r.label} className="flex gap-2.5">
-                <Check /> <span>{typeof r.free === "string" ? `${r.label}: ${r.free.toLowerCase()}` : r.label}</span>
+                <Check /> <span>{item(r, "free")}</span>
               </li>
             ))}
           </ul>
           <div className="mt-auto pt-8">
             {state === "signed-out" || state === "no-org" ? (
-              <Link href="/signin?next=%2Fstudio" className="inline-flex w-full justify-center rounded-full border border-fog/60 px-6 py-3 text-base font-semibold text-fog hover:bg-fog/5">
+              <Link href="/signin?next=%2F" className="inline-flex w-full justify-center rounded-full border border-fog/60 px-6 py-3 text-base font-semibold text-fog hover:bg-fog/5">
                 Start free
               </Link>
             ) : (
-              <div className="w-full rounded-full border border-line px-6 py-3 text-center text-sm text-mist">{state === "pro" ? "Included in Pro" : "Your current plan"}</div>
+              <div className="w-full rounded-full border border-line px-6 py-3 text-center text-sm text-mist">{current === "free" ? "Your current plan" : `Included in ${PLANS[current ?? "free"].name}`}</div>
             )}
+          </div>
+        </div>
+
+        <div className={card}>
+          <div className="text-sm font-semibold uppercase tracking-[0.2em] text-dim">Solo</div>
+          <div className="mt-4 flex items-baseline gap-2">
+            <span className="text-5xl font-semibold tracking-tight">${PRICE.soloMonthly}</span>
+            <span className="text-mist">per month</span>
+          </div>
+          <p className="mt-3 text-base text-mist">One person, with up to {PLANS.solo.stories} private stories built from their own files.</p>
+          <ul className="mt-6 space-y-2.5 text-[15px] text-fog">
+            <li className="flex gap-2.5">
+              <Check /> <span>Everything in Free</span>
+            </li>
+            {ROWS.filter((r) => adds(r, "solo", "free") && r.label !== "Seats").map((r) => (
+              <li key={r.label} className="flex gap-2.5">
+                <Check /> <span>{item(r, "solo")}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto pt-8">
+            <UpgradeButton plan="solo" state={state} current={current} />
           </div>
         </div>
 
@@ -76,20 +116,20 @@ export default async function PricingPage() {
           </p>
           <ul className="mt-6 space-y-2.5 text-[15px] text-fog">
             <li className="flex gap-2.5">
-              <Check /> <span>Everything in Free</span>
+              <Check /> <span>Everything in Solo</span>
             </li>
-            {ROWS.filter((r) => r.pro && (!r.free || (typeof r.pro === "string" && r.pro !== r.free))).map((r) => (
+            {ROWS.filter((r) => adds(r, "pro", "solo") && r.label !== "Seats").map((r) => (
               <li key={r.label} className="flex gap-2.5">
-                <Check /> <span>{typeof r.pro === "string" ? `${r.label}: ${r.pro.charAt(0).toLowerCase()}${r.pro.slice(1)}` : r.label}</span>
+                <Check /> <span>{item(r, "pro")}</span>
               </li>
             ))}
           </ul>
           <div className="mt-auto pt-8">
-            <UpgradeButton state={state} />
+            <UpgradeButton plan="pro" state={state} current={current} />
           </div>
         </div>
 
-        <div className="flex flex-col rounded-3xl border border-line bg-ink p-8 shadow-[0_1px_2px_rgba(15,23,42,0.06)] md:col-span-2 lg:col-span-1">
+        <div className={card}>
           <div className="text-sm font-semibold uppercase tracking-[0.2em] text-dim">Enterprise</div>
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-5xl font-semibold tracking-tight">Custom</span>
@@ -99,9 +139,9 @@ export default async function PricingPage() {
             <li className="flex gap-2.5">
               <Check /> <span>Everything in Pro</span>
             </li>
-            {ROWS.filter((r) => (r.ent && !r.pro) || (typeof r.ent === "string" && r.ent !== r.pro)).map((r) => (
+            {ROWS.filter((r) => adds(r, "ent", "pro")).map((r) => (
               <li key={r.label} className="flex gap-2.5">
-                <Check /> <span>{typeof r.ent === "string" ? `${r.label}: ${r.ent.charAt(0).toLowerCase()}${r.ent.slice(1)}` : r.label}</span>
+                <Check /> <span>{item(r, "ent")}</span>
               </li>
             ))}
           </ul>
@@ -113,16 +153,17 @@ export default async function PricingPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pt-16">
+      <section className="mx-auto max-w-7xl px-6 pt-16">
         <h2 className="text-2xl font-semibold tracking-tight">Compare plans</h2>
-        <div className="mt-5 overflow-hidden rounded-2xl border border-line">
-          <table className="w-full text-left text-[15px]">
+        <div className="mt-5 overflow-x-auto rounded-2xl border border-line">
+          <table className="w-full min-w-[760px] text-left text-[15px]">
             <thead className="bg-ink-2 text-xs uppercase tracking-[0.14em] text-dim">
               <tr>
                 <th className="px-5 py-3 font-semibold">Feature</th>
-                <th className="w-40 px-5 py-3 font-semibold">Free</th>
-                <th className="w-56 px-5 py-3 font-semibold text-glow">Pro</th>
-                <th className="w-48 px-5 py-3 font-semibold">Enterprise</th>
+                <th className="w-36 px-5 py-3 font-semibold">Free</th>
+                <th className="w-44 px-5 py-3 font-semibold">Solo</th>
+                <th className="w-52 px-5 py-3 font-semibold text-glow">Pro</th>
+                <th className="w-44 px-5 py-3 font-semibold">Enterprise</th>
               </tr>
             </thead>
             <tbody>
@@ -130,6 +171,7 @@ export default async function PricingPage() {
                 <tr key={r.label} className="border-t border-line">
                   <td className="px-5 py-3 text-fog">{r.label}</td>
                   <td className="px-5 py-3 text-mist">{cell(r.free)}</td>
+                  <td className="px-5 py-3 text-mist">{cell(r.solo)}</td>
                   <td className="px-5 py-3 text-fog">{cell(r.pro)}</td>
                   <td className="px-5 py-3 text-fog">{cell(r.ent ?? r.pro)}</td>
                 </tr>
@@ -139,9 +181,9 @@ export default async function PricingPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-24 pt-10">
+      <section className="mx-auto max-w-7xl px-6 pb-24 pt-10">
         <p className="text-sm leading-relaxed text-mist">
-          Seats are per organization. The first person to sign up becomes its admin and invites the others. For more seats, custom features or integration,{" "}
+          Seats are per organization. The first person to sign up becomes its admin and, on Pro, invites the others. For more seats, custom features or integration,{" "}
           <Link href="/contact?topic=Enterprise" className="text-glow underline decoration-glow/40 underline-offset-2">
             contact us
           </Link>{" "}
@@ -156,7 +198,7 @@ export default async function PricingPage() {
   );
 }
 
-function cell(v: string | boolean) {
+function cell(v: Cell) {
   if (v === true) return <Check />;
   if (v === false) return <span className="text-dim">Not included</span>;
   return v;

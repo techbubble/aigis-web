@@ -38,7 +38,7 @@ export default function VisionPage() {
       <Section title="Who it is for">
         <p>Telligis sells to commercial real estate organizations. Target customers are brokers and leasing teams, investment and asset managers, REITs, lenders and CMBS analysts, developers, appraisers and corporate real estate teams.</p>
         <p>Telligis covers office, industrial, R&amp;D, life science and retail property. Telligis publishes {SAMPLES.length} market reports built from public data and market reports, nationwide and by county. Sources include quarterly brokerage reports for submarket vacancy, rents and absorption, FDIC call reports for bank exposure, and county assessor rolls. Each story combines thousands of readings and several reports on one map.</p>
-        <p>Organizations sign up on the Free plan, with the public market reports and up to 3 stories from their own files for up to 3 seats. Pro is $499 a month with 5 seats, plus $99 per extra seat per month, and adds notes, map design, live research and unlimited stories.</p>
+        <p>Everyone starts on the Free plan, with the public market reports. Solo is $49 a month for one person with up to 3 private stories from their own files. Pro is $499 a month with 5 seats, plus $99 per extra seat per month, and adds sharing with the team, notes, map design, live research and unlimited stories.</p>
       </Section>
 
       <Section title="Plan">

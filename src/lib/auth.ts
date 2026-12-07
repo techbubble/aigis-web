@@ -13,10 +13,19 @@ const CODE_MS = 10 * 60 * 1000;
 // Stories saved before accounts existed carry owner "owner" or no owner at
 // all. They belong to the admin address.
 const LEGACY_OWNER = "owner";
-const admin = () => (process.env.AUTH_ADMIN_EMAIL ?? "").trim().toLowerCase();
-// The Telligis operator: sets plans and seats in /admin, owns legacy stories
-// and edits the gallery.
-export const isSuperAdmin = (email: string | null | undefined) => !!email && !!admin() && email === admin();
+// Superusers run Telligis: plans and seats in /admin, outreach, and every
+// public story, which they edit like their own. SUPERUSER_EMAILS is a comma
+// separated list; the first address also owns stories from before
+// organizations. AUTH_ADMIN_EMAIL is read when the list is not set.
+export function superusers(): string[] {
+  const raw = process.env.SUPERUSER_EMAILS ?? process.env.AUTH_ADMIN_EMAIL ?? "";
+  return raw
+    .split(/[,\s]+/)
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+}
+const admin = () => superusers()[0] ?? "";
+export const isSuperAdmin = (email: string | null | undefined) => !!email && superusers().includes(email.toLowerCase());
 
 function secret(): string {
   const s = process.env.AUTH_SECRET || process.env.SMTP_PASSWORD || process.env.SMTP_PASS;

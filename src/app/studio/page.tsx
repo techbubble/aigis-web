@@ -3,6 +3,7 @@ import type { Dataset } from "@/lib/types";
 import { redirect } from "next/navigation";
 import { clientSession, getSession } from "@/lib/tenancy";
 import { storyLibrary } from "@/components/ExplorerPage";
+import { hasFeature } from "@/lib/plans";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,8 @@ export const dynamic = "force-dynamic";
 export default async function StudioPage() {
   const session = await getSession();
   if (!session?.org) redirect("/signin?next=%2Fstudio");
+  // Free reads the public market reports; building stories starts at Solo.
+  if (!session.superAdmin && !hasFeature(session.org.plan, "stories")) redirect("/pricing");
   const library = await storyLibrary(session);
   const blank: Dataset = {
     id: "",

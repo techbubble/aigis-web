@@ -106,7 +106,14 @@ export type SourceFile = {
   chunks?: number;
   // Rows or extracted events from this file that did not make it onto the map.
   dropped?: { noTime: number; noLocation: number; lowConfidence: number };
+  // The library document behind this file: who may see it and who added it.
+  docId?: string;
+  visibility?: Visibility;
+  uploadedBy?: string;
 };
+
+// Who may see a document: the person who added it, their organization, or everyone.
+export type Visibility = "private" | "organization" | "public";
 
 export type DatasetSummary = {
   count: number;
@@ -145,6 +152,22 @@ export type Dataset = {
   savedAt?: string;
   // Position in the owner's list of stories (lower first).
   position?: number;
+  // Listed in Market Reports and open to everyone. Superusers edit public
+  // stories like their own; the listing card uses the fields below.
+  public?: boolean;
+  region?: string;
+  blurb?: string;
+  cover?: string;
+  // Stories made of library documents: events and sources are gathered from
+  // the documents each time the story is opened, not stored with it. With
+  // rule "organization" the documents are every organization and public
+  // document of the story's organization. discoveryKey names the set of
+  // documents the discoveries were written over.
+  composed?: boolean;
+  rule?: "organization";
+  discoveryKey?: string;
+  // Set when loaded: the documents changed since the discoveries were written.
+  stale?: boolean;
 };
 
 export type MarkerShape = "pin" | "dot" | "ring" | "diamond" | "square" | "star";

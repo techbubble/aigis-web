@@ -1,6 +1,7 @@
 import { Logo } from "@/components/Logo";
 import { LandingNav } from "@/components/LandingNav";
 import { GalleryGrid } from "@/components/GalleryGrid";
+import { listPublicStories } from "@/lib/store";
 import { clientSession, getSession } from "@/lib/tenancy";
 
 export const dynamic = "force-dynamic";
@@ -46,7 +47,7 @@ export default async function Home() {
         <p className="mt-3 text-lg text-mist md:text-xl">
           Commercial real estate reports built from public data and brokerage research, national and by county. Each opens as a map with a timeline, a briefing and a question box.
         </p>
-        <GalleryGrid />
+        <GalleryGrid stories={await listPublicStories()} />
       </section>
 
       <footer className="border-t border-line">

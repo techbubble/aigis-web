@@ -21,6 +21,14 @@ const QUERIES = {
   "manhattan": "lower manhattan skyscrapers blue sky city hall park",
   "middlesex-county": "mit great dome cambridge massachusetts sunny",
   "king-county": "seattle skyline space needle mount rainier sunny",
+  "orange-county": "irvine california office buildings palm trees blue sky",
+  "travis-county": "austin texas skyline lady bird lake sunny",
+  "miami-dade-county": "downtown miami skyline biscayne bay blue sky",
+  "san-diego-county": "downtown san diego aerial petco park sunrise",
+  "cook-county": "chicago river downtown skyscrapers blue sky",
+  "harris-county": "houston downtown skyline blue sky daytime",
+  "fulton-county": "atlanta skyline bank of america plaza blue sky",
+  "washington-dc": "us capitol dome blue sky sunny",
 };
 
 const key = process.env.PEXELS_API_KEY;

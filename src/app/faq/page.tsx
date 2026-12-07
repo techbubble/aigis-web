@@ -70,7 +70,7 @@ const GROUPS: Group[] = [
     items: [
       qa(
         "Who can see my stories?",
-        "Stories belong to an organization. Every member can open them. Admins can edit all of them; members can edit the stories they created. People outside the organization can open a story only through a shared link.",
+        "Stories belong to an organization. Every member can open them. Admins can edit all of them; members can edit the stories they created. People outside the organization can open a story only through a shared link. Links to your own stories are part of Pro.",
       ),
       qa(
         "What does a shared link show?",
@@ -91,25 +91,29 @@ const GROUPS: Group[] = [
     items: [
       qa(
         "How do organizations and seats work?",
-        "The first person from a company to sign up names the organization and becomes its admin. Admins invite people by email, set them as admin or member, and remove them. An email address belongs to one organization. Each member and each pending invitation uses a seat.",
+        "The first person from a company to sign up names the organization and becomes its admin. On Pro, admins invite people by email, set them as admin or member, and remove them. An email address belongs to one organization. Each member and each pending invitation uses a seat.",
       ),
       qa(
         "What is included in Free?",
-        `Public market reports, briefings and answers on your own data, shared links, up to ${PLANS.free.stories} stories of your own and up to ${PLANS.free.seats} seats.`,
+        "The public market reports, with briefings, answers and shared links to them, for one person.",
+      ),
+      qa(
+        "What does Solo add?",
+        `Up to ${PLANS.solo.stories} stories built from your own files, with briefings and answers on them, for one person. Solo stories are private: they cannot be shared. Solo is $${PRICE.soloMonthly} a month.`,
       ),
       qa(
         "What does Pro add?",
-        `Unlimited stories, notes on the map, map design, outside research, and ${PLANS.pro.seats} seats. Pro is $${PRICE.proMonthly} a month. Extra seats are $${PRICE.extraSeatMonthly} each per month.`,
+        `Unlimited stories, shared links to them, documents and stories shared with your team, notes on the map, map design, outside research, and ${PLANS.pro.seats} seats. Pro is $${PRICE.proMonthly} a month. Extra seats are $${PRICE.extraSeatMonthly} each per month.`,
       ),
       qa(
         "How do we upgrade?",
-        "An admin clicks Upgrade to Pro on the pricing page. Pro is turned on for the organization and invoiced directly.",
+        "An admin chooses Solo or Pro on the pricing page. The plan is turned on for the organization and invoiced directly.",
         <>
-          An admin clicks Upgrade to Pro on the{" "}
+          An admin chooses Solo or Pro on the{" "}
           <Link href="/pricing" className="text-glow underline decoration-glow/40 underline-offset-2">
             pricing page
           </Link>
-          . Pro is turned on for the organization and invoiced directly.
+          . The plan is turned on for the organization and invoiced directly.
         </>,
       ),
       qa(

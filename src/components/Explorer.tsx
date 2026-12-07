@@ -48,6 +48,10 @@ export function Explorer({
   // gallery's own stories (no organization) are designed by the Telligis admin.
   const pro = user?.org?.plan === "pro";
   const designAllowed = pro || !initial.org;
+  // Links to an organization's own stories are part of Pro; the public
+  // market reports, and views opened from a link, can be shared by anyone.
+  const canShare = !!initial.public || !initial.org || !!shared || pro || !!user?.superAdmin;
+  const canAddFiles = !!user?.superAdmin || user?.org?.plan === "solo" || pro;
   // The dataset is held in state so the sources panel can swap in a fresh
   // copy after documents are added or removed.
   const [dataset, setDataset] = useState(initial);
@@ -290,6 +294,10 @@ export function Explorer({
 
   const share = async () => {
     if (!dataset.id || sharing) return;
+    if (!canShare) {
+      router.push("/pricing");
+      return;
+    }
     setSharing(true);
     setCopied(false);
     try {
@@ -531,8 +539,9 @@ export function Explorer({
           )}
           {!isNew && (
             <div ref={wide ? shareRef : undefined} className="relative">
-              <button onClick={share} disabled={sharing} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-fog hover:border-glow/50 disabled:opacity-60" title="Copy a link to exactly this view">
+              <button onClick={share} disabled={sharing} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-fog hover:border-glow/50 disabled:opacity-60" title={canShare ? "Copy a link to exactly this view" : "Sharing your stories is part of Pro"}>
                 <ShareIcon /> {sharing ? "Sharing" : "Share"}
+                {!canShare && <span className="rounded-full bg-glow px-1.5 py-px text-[9px] font-bold uppercase tracking-wide text-ink">Pro</span>}
               </button>
               {wide && shareUrl && <SharePopover url={shareUrl} copied={copied} onCopied={() => setCopied(true)} />}
             </div>
@@ -583,7 +592,7 @@ export function Explorer({
           ))}
           {!isNew && (
             <button onClick={() => (setMenuOpen(false), void share())} className="w-full rounded-lg px-3 py-2 text-left text-sm text-mist hover:bg-ink-3 hover:text-fog">
-              Share this view
+              {canShare ? "Share this view" : "Share this view (Pro)"}
             </button>
           )}
           {!isNew && hasEvents && (
@@ -706,7 +715,7 @@ export function Explorer({
             </div>
           )}
           {(panel === "sources" || panel === "stories") && studio && (
-            <SourcesPanel view={panel === "stories" ? "stories" : "general"} dataset={dataset} isNew={isNew} editable={editable} themeId={themeId} library={library} onChanged={setDataset} />
+            <SourcesPanel view={panel === "stories" ? "stories" : "general"} dataset={dataset} isNew={isNew} editable={editable} themeId={themeId} library={library} onChanged={setDataset} superUser={!!user?.superAdmin} me={user?.email ?? null} share={pro || !!user?.superAdmin} canAdd={canAddFiles} />
           )}
           {panel === "look" && studio && !designAllowed && <ProUpsell feature="Map design" detail="Basemap, marker shape and color, and the view every reader opens on." />}
           {panel === "look" && studio && designAllowed && (

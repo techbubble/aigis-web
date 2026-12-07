@@ -1,10 +1,11 @@
 import { nanoid } from "nanoid";
-import type { Dataset, ExtractedEvent, GeoEvent, IngestProgress, SourceFile, TableMapping } from "../types";
+import type { Dataset, ExtractedEvent, GeoEvent, IngestProgress, SourceFile, TableMapping, Visibility } from "../types";
 import { chunkText, parseFile, type ParsedSource, type Row } from "./parse";
 import { extractFromImage, extractFromText, inferTableMapping } from "./extract";
 import { geocode, geocodeMany, mapLimit } from "../geo/geocode";
 import { detectInsights, summarize } from "../analysis/insights";
-import { saveDataset } from "../store";
+import { loadDataset, saveDataset } from "../store";
+import { attachDocs, createDocument, deleteDocument, docKey, getDocument, sourceOf } from "../documents";
 import { deleteMedia } from "../media";
 import { processPhoto, type PhotoMeta } from "./photos";
 import { proposeContexts } from "../ai/contexts";
@@ -21,9 +22,14 @@ const GEO_CONCURRENCY = 3;
 // name as an existing source replaces it, everything else is appended, and
 // the summary and findings are recomputed over the whole set.
 export async function runIngest(
-  opts: { id?: string; name: string; subtitle?: string; files: InputFile[]; docDate?: string; theme?: string; owner?: string; org?: string; into?: Dataset },
+  opts: { id?: string; name: string; subtitle?: string; files: InputFile[]; docDate?: string; theme?: string; owner?: string; org?: string; into?: Dataset; visibility?: Visibility; uploader?: string; embed?: boolean },
   emit: (p: IngestProgress) => void,
 ): Promise<Dataset> {
+  // A story still holding its own events moves them into the document library first.
+  if (opts.into && !opts.into.composed && !opts.embed) {
+    await saveDataset(opts.into);
+    opts = { ...opts, into: (await loadDataset(opts.into.id)) ?? opts.into };
+  }
   const id = opts.into?.id ?? opts.id ?? nanoid(10);
   const sources: SourceFile[] = [];
   const drafts: { e: ExtractedEvent; sourceFile: string; fromRow?: { lat: number | null; lng: number | null }; media?: EventMedia; eventId?: string }[] = [];
@@ -194,14 +200,34 @@ export async function runIngest(
     });
   }
   for (const s of sources) s.dropped = droppedBy[s.name] ?? { noTime: 0, noLocation: 0, lowConfidence: 0 };
+  const into = opts.into;
+
+  // Each new file becomes a library document. One with the name of a file
+  // already in the story replaces it everywhere.
+  if (!opts.embed) {
+    const replacedDocs = (into?.sources ?? []).filter((x) => x.docId && sources.some((n) => n.name === x.name));
+    for (const r of replacedDocs) {
+      const d = await getDocument(r.docId!);
+      if (d) await deleteDocument(d);
+    }
+    const org = opts.org ?? into?.org ?? null;
+    const visibility = opts.visibility ?? (org ? "organization" : "private");
+    const created: string[] = [];
+    for (let i = 0; i < sources.length; i++) {
+      const doc = await createDocument({ orgId: org, uploadedBy: opts.uploader ?? opts.owner ?? "", source: sources[i], visibility, events: events.filter((e) => e.sourceFile === sources[i].name), mediaKey: id });
+      sources[i] = sourceOf(doc);
+      created.push(doc.id);
+    }
+    if (!into?.rule) await attachDocs(id, created);
+  }
+
   let allEvents = events,
     allSources = sources,
     allDropped = dropped;
-  const into = opts.into;
   if (into) {
     const replaced = new Set(sources.map((s) => s.name));
     const gone = into.events.filter((e) => replaced.has(e.sourceFile) && e.media);
-    if (gone.length) await deleteMedia(into.id, gone.flatMap((e) => [e.media!.thumb, e.media!.full]));
+    if (opts.embed && gone.length) await deleteMedia(into.id, gone.flatMap((e) => [e.media!.thumb, e.media!.full]));
     allEvents = [...into.events.filter((e) => !replaced.has(e.sourceFile)), ...events];
     allSources = [...into.sources.filter((s) => !replaced.has(s.name)), ...sources];
     // Kept sources carry their own counts; replaced ones are recounted.
@@ -240,10 +266,11 @@ export async function runIngest(
     }
   }
 
+  const composed = opts.embed ? {} : { composed: true, discoveryKey: docKey(allSources.map((x) => x.docId ?? "")) };
   const ds: Dataset = into
-    ? { ...into, sources: allSources, events: allEvents, summary, insights, contexts, discoveries, savedAt: new Date().toISOString() }
-    : { id, name: opts.name, subtitle: opts.subtitle, createdAt: new Date().toISOString(), sources, events, summary, insights, contexts, discoveries, theme: opts.theme, owner: opts.owner, org: opts.org };
-  await saveDataset(ds);
+    ? { ...into, ...composed, sources: allSources, events: allEvents, summary, insights, contexts, discoveries, savedAt: new Date().toISOString() }
+    : { id, name: opts.name, subtitle: opts.subtitle, createdAt: new Date().toISOString(), sources, events, summary, insights, contexts, discoveries, theme: opts.theme, owner: opts.owner, org: opts.org, ...composed };
+  await saveDataset(ds, { embed: opts.embed });
   emit({ type: "done", datasetId: id, summary });
   return ds;
 }
@@ -329,7 +356,9 @@ function rowToEvent(row: Row, m: TableMapping): { event: ExtractedEvent; lat: nu
   };
 }
 
-export function readMultipart(form: FormData): { name: string; subtitle?: string; files: Promise<InputFile>[]; docDate?: string; theme?: string } {
+export function readMultipart(form: FormData): { name: string; subtitle?: string; files: Promise<InputFile>[]; docDate?: string; theme?: string; visibility?: Visibility } {
+  const vis = String(form.get("visibility") ?? "");
+  const visibility = vis === "private" || vis === "organization" || vis === "public" ? (vis as Visibility) : undefined;
   const name = String(form.get("name") ?? "Untitled dataset");
   const subtitle = form.get("subtitle") ? String(form.get("subtitle")).slice(0, 200) : undefined;
   const docDate = form.get("docDate") ? String(form.get("docDate")) : undefined;
@@ -343,7 +372,7 @@ export function readMultipart(form: FormData): { name: string; subtitle?: string
     .getAll("files")
     .filter((f): f is File => f instanceof File)
     .map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()), mediaType: f.type, meta: metas[f.name] }));
-  return { name, subtitle, files, docDate, theme };
+  return { name, subtitle, files, docDate, theme, visibility };
 }
 
 // A JPEG with EXIF (capture time or GPS) is a photo. Scans and screenshots rarely carry either.

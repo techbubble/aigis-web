@@ -9,6 +9,7 @@ import { Logo } from "@/components/Logo";
 import { LandingNav } from "@/components/LandingNav";
 import { SeriesChart } from "@/components/story/SeriesChart";
 import { clientSession, getSession } from "@/lib/tenancy";
+import { listPublicStories } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +32,10 @@ export default async function StoryLanding({ params }: { params: Promise<{ id: s
   const story = storyById(id);
   const sample = sampleById(id);
   if (!story || !sample) notFound();
-  const user = clientSession(await getSession());
+  const session = await getSession();
+  // An unpublished or deleted gallery story is gone for everyone but superusers.
+  if (!session?.superAdmin && !(await listPublicStories()).some((p) => p.id === `sample-${id}`)) notFound();
+  const user = clientSession(session);
   const href = `/view/sample-${id}`;
 
   return (

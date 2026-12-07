@@ -10,7 +10,8 @@ const useBlob = !!process.env.BLOB_READ_WRITE_TOKEN || (!!process.env.BLOB_STORE
 const MEDIA_DIR = path.join(process.cwd(), ".data", "media");
 
 export async function saveMedia(datasetId: string, name: string, bytes: Uint8Array, contentType = "image/jpeg"): Promise<string> {
-  if (datasetId.startsWith("sample-")) {
+  // Gallery stories built by the sample script (no Blob) ship their photos in the repo.
+  if (datasetId.startsWith("sample-") && !useBlob) {
     const dir = path.join(process.cwd(), "public", "samples", datasetId.slice(7), "media");
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(path.join(dir, name), bytes);

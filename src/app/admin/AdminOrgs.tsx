@@ -39,6 +39,7 @@ export function AdminOrgs({ initial }: { initial: Row[] }) {
               <td className="px-4 py-3">
                 <select value={r.plan} onChange={(e) => void patch(r.id, { plan: e.target.value })} className="rounded-lg border border-line bg-ink px-2 py-1">
                   <option value="free">Free</option>
+                  <option value="solo">Solo</option>
                   <option value="pro">Pro</option>
                 </select>
               </td>

@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import type { Plan } from "@/lib/plans";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
 export type SessionUser = {
   email: string;
   name: string;
-  org?: { name: string; plan: "free" | "pro" } | null;
+  org?: { name: string; plan: Plan } | null;
   role?: "admin" | "member" | null;
   superAdmin?: boolean;
 } | null;
@@ -54,17 +55,19 @@ export function AccountMenu({ user, compact = false }: { user: SessionUser; comp
                 </div>
               )}
             </div>
-            <Link href="/studio" onClick={() => setOpen(false)} className="block rounded-lg px-2.5 py-2 text-fog hover:bg-ink-3" role="menuitem">
-              New story
-            </Link>
+            {(user.superAdmin || user.org?.plan !== "free") && (
+              <Link href="/studio" onClick={() => setOpen(false)} className="block rounded-lg px-2.5 py-2 text-fog hover:bg-ink-3" role="menuitem">
+                New story
+              </Link>
+            )}
             {user.org && (
               <Link href="/settings" onClick={() => setOpen(false)} className="block rounded-lg px-2.5 py-2 text-fog hover:bg-ink-3" role="menuitem">
                 Organization and members
               </Link>
             )}
-            {user.org?.plan === "free" && (
+            {user.org && user.org.plan !== "pro" && (
               <Link href="/pricing" onClick={() => setOpen(false)} className="block rounded-lg px-2.5 py-2 font-medium text-glow hover:bg-ink-3" role="menuitem">
-                Upgrade to Pro
+                {user.org.plan === "free" ? "Upgrade to build stories" : "Upgrade to Pro"}
               </Link>
             )}
             {user.superAdmin && (

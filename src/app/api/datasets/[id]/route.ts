@@ -1,6 +1,6 @@
 import { deleteDataset, loadDataset, saveDataset } from "@/lib/store";
 import { themeById } from "@/lib/map/styles";
-import { canEdit, canView, getSession } from "@/lib/tenancy";
+import { canEdit, canView, getSession, viewerOf } from "@/lib/tenancy";
 import { hasFeature } from "@/lib/plans";
 import { viewGrants } from "@/lib/views";
 import { SHAPE_IDS } from "@/lib/markers";
@@ -12,13 +12,16 @@ export const dynamic = "force-dynamic";
 // organization, or for anyone holding a shared link to it.
 export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
-  const ds = await loadDataset(id);
+  const session = await getSession();
+  const grant = await viewGrants(new URL(req.url).searchParams.get("via"), id);
+  const ds = await loadDataset(id, viewerOf(session, grant));
   if (!ds) return Response.json({ error: "Not found" }, { status: 404 });
-  if (!canView(ds, await getSession()) && !(await viewGrants(new URL(req.url).searchParams.get("via"), ds.id))) return Response.json({ error: "Not found" }, { status: 404 });
+  if (!canView(ds, session) && !grant) return Response.json({ error: "Not found" }, { status: 404 });
   return Response.json(ds);
 }
 
-// PATCH /api/datasets/:id  { theme?, marker?, name?, subtitle?, contexts? }  -> Studio save. Owner or editors only.
+// PATCH /api/datasets/:id  { theme?, marker?, name?, subtitle?, contexts?, view?, public?, region?, blurb? }
+// -> Studio save. Editors only; public, region and blurb (the Market Reports card) superusers only.
 export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
   const ds = await loadDataset(id);
@@ -26,10 +29,16 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
   const user = await getSession();
   if (!user) return Response.json({ error: "Sign in" }, { status: 401 });
   if (!canEdit(ds, user)) return Response.json({ error: "Not allowed" }, { status: 403 });
-  const body = (await req.json().catch(() => ({}))) as { theme?: unknown; marker?: unknown; name?: unknown; subtitle?: unknown; contexts?: unknown; view?: unknown };
+  const body = (await req.json().catch(() => ({}))) as { theme?: unknown; marker?: unknown; name?: unknown; subtitle?: unknown; contexts?: unknown; view?: unknown; public?: unknown; region?: unknown; blurb?: unknown };
+  // Publishing to Market Reports and its card are for superusers.
+  const listing = body.public !== undefined || body.region !== undefined || body.blurb !== undefined;
+  if (listing && !user.superAdmin) return Response.json({ error: "Not allowed" }, { status: 403 });
+  if (typeof body.public === "boolean") ds.public = body.public;
+  if (typeof body.region === "string") ds.region = body.region.trim().slice(0, 40) || undefined;
+  if (typeof body.blurb === "string") ds.blurb = body.blurb.trim().slice(0, 600) || undefined;
   // Map design (theme, markers, default view) is a Pro feature; the gallery's own stories are edited by the Telligis admin.
   const design = body.theme !== undefined || body.marker !== undefined || body.view !== undefined;
-  if (design && ds.org && !hasFeature(user.org?.plan, "design")) return Response.json({ error: "Map design is part of Pro.", code: "pro" }, { status: 403 });
+  if (design && ds.org && !user.superAdmin && !hasFeature(user.org?.plan, "design")) return Response.json({ error: "Map design is part of Pro.", code: "pro" }, { status: 403 });
   if (typeof body.theme === "string" && themeById(body.theme).id === body.theme) ds.theme = body.theme;
   if (body.marker && typeof body.marker === "object") {
     const m = body.marker as { shape?: unknown; color?: unknown; sizeByValue?: unknown; glow?: unknown; trail?: unknown };
@@ -60,7 +69,7 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
   if (!ds.owner) ds.owner = user.user.id;
   ds.savedAt = new Date().toISOString();
   await saveDataset(ds);
-  return Response.json({ ok: true, name: ds.name, subtitle: ds.subtitle ?? null, theme: ds.theme ?? null, marker: ds.marker ?? null, contexts: ds.contexts ?? [], view: ds.view ?? null, savedAt: ds.savedAt });
+  return Response.json({ ok: true, name: ds.name, subtitle: ds.subtitle ?? null, theme: ds.theme ?? null, marker: ds.marker ?? null, contexts: ds.contexts ?? [], view: ds.view ?? null, public: !!ds.public, region: ds.region ?? null, blurb: ds.blurb ?? null, cover: ds.cover ?? null, savedAt: ds.savedAt });
 }
 
 export async function DELETE(_req: Request, ctx: { params: Promise<{ id: string }> }) {

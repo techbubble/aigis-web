@@ -2,7 +2,7 @@ import { cache } from "react";
 import { randomBytes } from "node:crypto";
 import { sql } from "./db";
 import { currentUser, isOwner, isSuperAdmin, type User } from "./auth";
-import { PLANS, seatLimit, type Plan } from "./plans";
+import { PLANS, seatLimit, toPlan, type Plan } from "./plans";
 import type { Dataset } from "./types";
 
 export type Role = "admin" | "member";
@@ -13,7 +13,7 @@ const toOrg = (r: Record<string, unknown>): Org => ({
   id: String(r.org_id ?? r.id),
   name: String(r.org_name ?? r.name),
   industry: String(r.industry),
-  plan: r.plan === "pro" ? "pro" : "free",
+  plan: toPlan(r.plan),
   extraSeats: Number(r.extra_seats ?? 0),
   createdAt: new Date(r.created_at as string).toISOString(),
 });
@@ -29,11 +29,11 @@ export const getSession = cache(async (): Promise<Session | null> => {
   return { user: { ...user, name }, role: r ? (r.role as Role) : null, org: r ? toOrg(r) : null, superAdmin: isSuperAdmin(user.email) };
 });
 
-// Gallery stories are public. A story with an organization is visible to
+// Public stories are open to everyone. A story with an organization is visible to
 // that organization (and to anyone holding a shared link, checked apart).
 // Stories from before organizations follow the old owner rule.
-export function canView(ds: Pick<Dataset, "id" | "org" | "owner">, s: Session | null): boolean {
-  if (ds.id.startsWith("sample-")) return true;
+export function canView(ds: Pick<Dataset, "id" | "org" | "owner" | "public">, s: Session | null): boolean {
+  if (ds.public) return true;
   if (s?.superAdmin) return true;
   if (!ds.org) return isOwner(ds.owner, s?.user ?? null);
   return !!s?.org && s.org.id === ds.org;
@@ -41,8 +41,10 @@ export function canView(ds: Pick<Dataset, "id" | "org" | "owner">, s: Session | 
 
 // Admins edit every story of their organization; members edit the ones
 // they created or were added to.
-export function canEdit(ds: Pick<Dataset, "id" | "org" | "owner" | "editors">, s: Session | null): boolean {
+export function canEdit(ds: Pick<Dataset, "id" | "org" | "owner" | "editors" | "public">, s: Session | null): boolean {
   if (!s) return false;
+  // Superusers edit every public story and every story without an organization.
+  if (s.superAdmin && (ds.public || !ds.org)) return true;
   if (!ds.org) return isOwner(ds.owner, s.user) || (ds.editors ?? []).includes(s.user.id);
   if (!s.org || s.org.id !== ds.org) return false;
   return s.role === "admin" || ds.owner === s.user.id || (ds.editors ?? []).includes(s.user.id);
@@ -103,7 +105,7 @@ export async function invite(org: Org, email: string, role: Role, by: string): P
   if (member) return member.org_id === org.id ? "Already a member." : "That address already belongs to another organization.";
   const pending = (await sql`select org_id from invitations where email = ${email}`)[0];
   if (pending && pending.org_id !== org.id) return "That address has a pending invitation from another organization.";
-  if (!pending && (await seatsUsed(org.id)) >= seatsFor(org)) return `All ${seatsFor(org)} seats are in use. ${org.plan === "free" ? "Upgrade to Pro for more seats." : "Add seats to invite more people."}`;
+  if (!pending && (await seatsUsed(org.id)) >= seatsFor(org)) return `All ${seatsFor(org)} seats are in use. ${org.plan === "pro" ? "Add seats to invite more people." : "Upgrade to Pro to invite your team."}`;
   await sql`insert into invitations (email, org_id, role, invited_by) values (${email}, ${org.id}, ${role}, ${by})
     on conflict (email) do update set role = excluded.role, invited_by = excluded.invited_by, created_at = now()`;
   return null;
@@ -144,6 +146,10 @@ export function storyLimit(org: Org | null): number {
   return PLANS[org?.plan ?? "free"].stories;
 }
 
+export async function orgPlan(orgId: string): Promise<Plan> {
+  return toPlan((await sql`select plan from organizations where id = ${orgId}`)[0]?.plan);
+}
+
 // For the Telligis operator.
 export async function listOrgs(): Promise<(Org & { members: number; stories: number })[]> {
   const rows = await sql`select o.*, (select count(*) from members m where m.org_id = o.id) as members, (select count(*) from stories s where s.org_id = o.id) as stories from organizations o order by o.created_at desc`;
@@ -154,4 +160,10 @@ export async function listOrgs(): Promise<(Org & { members: number; stories: num
 export type ClientSession = { email: string; name: string; org: { name: string; plan: Plan } | null; role: Role | null; superAdmin: boolean } | null;
 export function clientSession(s: Session | null): ClientSession {
   return s ? { email: s.user.email, name: s.user.name, org: s.org ? { name: s.org.name, plan: s.org.plan } : null, role: s.role, superAdmin: s.superAdmin } : null;
+}
+
+// The reader of a story, for choosing which documents' events they see.
+// `grant`: they hold a shared link to it.
+export function viewerOf(s: Session | null, grant = false): import("./documents").Viewer {
+  return { email: s?.user.email ?? null, orgId: s?.org?.id ?? null, superuser: !!s?.superAdmin, grant };
 }

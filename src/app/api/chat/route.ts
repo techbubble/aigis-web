@@ -9,7 +9,7 @@ import { describeForNarrative } from "@/lib/analysis/window";
 import { inBounds } from "@/components/explorer-state";
 import { research, type ResearchNote } from "@/lib/ai/research";
 import type { ContextTopic } from "@/lib/types";
-import { canView, getSession } from "@/lib/tenancy";
+import { canView, getSession, viewerOf } from "@/lib/tenancy";
 import { hasFeature } from "@/lib/plans";
 import { viewGrants } from "@/lib/views";
 
@@ -50,10 +50,11 @@ ${inline.length ? `All events (id|date|category|place|title|value):\n${inline.ma
 
 export async function POST(req: Request) {
   const { messages, datasetId, window, bbox, contexts, via }: { messages: UIMessage[]; datasetId: string; window?: [number, number] | null; bbox?: number[] | null; contexts?: string[]; via?: string } = await req.json();
-  const ds = await loadDataset(datasetId);
-  if (!ds) return Response.json({ error: "Dataset not found" }, { status: 404 });
   const session = await getSession().catch(() => null);
-  if (!canView(ds, session) && !(await viewGrants(via, ds.id))) return Response.json({ error: "Dataset not found" }, { status: 404 });
+  const grant = await viewGrants(via, datasetId);
+  const ds = await loadDataset(datasetId, viewerOf(session, grant));
+  if (!ds) return Response.json({ error: "Dataset not found" }, { status: 404 });
+  if (!canView(ds, session) && !grant) return Response.json({ error: "Dataset not found" }, { status: 404 });
   const win: [number, number] | null = Array.isArray(window) && window.length === 2 && window.every((n) => typeof n === "number") ? [window[0], window[1]] : null;
   const box: [number, number, number, number] | null = Array.isArray(bbox) && bbox.length === 4 && bbox.every((n) => typeof n === "number") ? [bbox[0], bbox[1], bbox[2], bbox[3]] : null;
   // Outside research is a Pro feature.
