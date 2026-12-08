@@ -273,7 +273,7 @@ export function SourcesPanel({
       {editable && !canAdd && (
         <div className="rounded-xl border border-line px-3 py-3">
           <div className="text-sm font-medium text-fog">Build stories from your own files</div>
-          <p className="mt-0.5 text-[11px] leading-relaxed text-mist">Free includes the public market reports. Solo adds up to three private stories of your own; Pro adds unlimited stories shared with your team.</p>
+          <p className="mt-0.5 text-[11px] leading-relaxed text-mist">Free includes the public loss reports. Solo adds up to three private stories of your own; Pro adds unlimited stories shared with your team.</p>
           <a href="/pricing" className="mt-2 inline-block rounded-lg bg-glow px-3 py-1.5 text-xs font-semibold text-ink hover:opacity-90">
             See plans
           </a>

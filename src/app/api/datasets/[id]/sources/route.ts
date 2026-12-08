@@ -17,7 +17,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   const user = await getSession();
   if (!user) return Response.json({ error: "Sign in" }, { status: 401 });
   if (!canEdit(ds, user)) return Response.json({ error: "Not allowed" }, { status: 403 });
-  if (!user.superAdmin && !hasFeature(user.org?.plan, "stories")) return Response.json({ error: "Free includes the public market reports. Upgrade to Solo or Pro to add your own files.", code: "upgrade" }, { status: 403 });
+  if (!user.superAdmin && !hasFeature(user.org?.plan, "stories")) return Response.json({ error: "Free includes the public loss reports. Upgrade to Solo or Pro to add your own files.", code: "upgrade" }, { status: 403 });
   const form = await req.formData();
   const { files, docDate, visibility } = readMultipart(form);
   if (!files.length) return Response.json({ error: "No files" }, { status: 400 });

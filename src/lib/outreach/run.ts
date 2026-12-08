@@ -126,37 +126,34 @@ function camera(bb: [number, number, number, number]) {
   return { longitude: (bb[0] + bb[2]) / 2, latitude: (bb[1] + bb[3]) / 2, zoom: Math.max(3, Math.min(13, Math.log2(360 / span) + 0.6)) };
 }
 
-// The last four quarters of the story, or all of it if shorter.
-function lastYear(ds: Dataset): [number, number] {
+// The last three years of the story, or all of it if shorter.
+function recentYears(ds: Dataset): [number, number] {
   // Outlooks dated in the future do not set the end of the window.
   const now = Date.now();
   const ts = ds.events.map((e) => e.t);
   const past = ts.filter((t) => t <= now);
   const max = past.length ? Math.max(...past) : Math.max(...ts), min = Math.min(...ts);
-  return [Math.max(min, max - 365.25 * 86_400_000), max];
+  return [Math.max(min, max - 3 * 365.25 * 86_400_000), max];
 }
 
 const greeting = (name: string) => (name.trim() ? `Hi ${name.trim().split(/\s+/)[0]},` : "Hello,");
-const quarter = (t: number) => {
-  const d = new Date(t);
-  return `${Math.floor(d.getUTCMonth() / 3) + 1}Q ${d.getUTCFullYear()}`;
-};
+const month = (t: number) => new Date(t).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
 export function draftFor(run: Run, email: string, link: string, brief: Brief, window: [number, number]): Draft {
   const person = run.data.profile.people.find((p) => p.email === email);
   const market = run.data.market || run.company;
   const fromSite = (run.data.docs ?? []).some((d) => d.origin === "site");
   return {
-    subject: `${market} commercial real estate, mapped`,
+    subject: `${market} property losses, mapped`,
     body: `${greeting(person?.name ?? "")}
 
-I built a map of ${market} commercial real estate from ${fromSite ? `${run.company}'s published market reports` : "public market reports"}. It opens on a briefing of ${quarter(window[0])} to ${quarter(window[1])}:
+I built a map of ${market} property losses and claims from ${fromSite ? `${run.company}'s published reports and ` : ""}public catastrophe and claims data. It opens on a briefing of ${month(window[0])} to ${month(window[1])}:
 
 ${brief.headline}
 
 ${link}
 
-Pan, zoom or move the timeline to brief any submarket and period. The map is set up in a Telligis workspace for ${run.company}; sign in at https://telligis.com/signin with ${email} to open it there and add your own reports.
+Pan, zoom or move the timeline to brief any county and period. The map is set up in a Telligis workspace for ${run.company}; sign in at https://telligis.com/signin with ${email} to open it there. Loss runs, statements of values or claims files you add are mapped the same way and stay private to your organization.
 
 ${process.env.OUTREACH_SENDER_NAME ?? "Nik Kalyani"}
 Telligis`,
@@ -173,7 +170,7 @@ export async function build(run: Run, input: BuildInput, by: string, origin: str
   // with that address joins it and opens the story.
   if (!run.orgId) {
     const orgId = randomBytes(9).toString("base64url");
-    await sql`insert into organizations (id, name, industry) values (${orgId}, ${run.company || run.domain}, 'Commercial brokerage')`;
+    await sql`insert into organizations (id, name, industry) values (${orgId}, ${run.company || run.domain}, ${run.data.profile.industry ?? "Other"})`;
     await update(run, { orgId });
     say(`Created organization ${run.company}`);
   }
@@ -198,10 +195,10 @@ export async function build(run: Run, input: BuildInput, by: string, origin: str
   const ds = existing ?? (await buildStory(run, input, skipped, by, origin, say));
   if (!existing) await update(run, { storyId: ds.id });
 
-  // A briefing on the last four quarters over the whole area.
+  // A briefing on the last three years over the whole area.
   say("Writing the briefing");
   const bbox = bounds(ds);
-  const win = lastYear(ds);
+  const win = recentYears(ds);
   const { output: brief } = await generateText({
     model: MODELS.chat,
     system: briefSystem({ name: ds.name, area: false, notes: false, mine: false }),
@@ -253,20 +250,20 @@ async function buildStory(run: Run, input: BuildInput, skipped: { email: string 
 
   // The story, owned by the first recipient in their organization.
   const owner = input.recipients.find((e) => !skipped.some((s) => s.email === e)) ?? by;
-  const ds = await runIngest({ name: `${input.market} Commercial Real Estate`, subtitle: run.company, files, owner, org: run.orgId!, theme: "arctic" }, (p) => {
+  const ds = await runIngest({ name: `${input.market} Property Losses`, subtitle: run.company, files, owner, org: run.orgId!, theme: "arctic" }, (p) => {
     if (p.type === "status") say(p.message, p.pct);
   });
   if (!ds.events.length) throw new Error("The documents produced nothing to map.");
   return dropStrays(ds);
 }
 
-// A market story covers one metro. Places geocoded far from where most of
-// the events are (the Orange County in another state) are dropped.
+// A story covers one region. Places geocoded far from where most of the
+// events are (the Orange County in another state) are dropped.
 async function dropStrays(ds: Dataset): Promise<Dataset> {
   const med = (a: number[]) => a.sort((x, y) => x - y)[Math.floor(a.length / 2)];
   const lat0 = med(ds.events.map((e) => e.lat)), lng0 = med(ds.events.map((e) => e.lng));
   const km = (e: { lat: number; lng: number }) => Math.hypot((e.lat - lat0) * 111, (e.lng - lng0) * 111 * Math.cos((lat0 * Math.PI) / 180));
-  const events = ds.events.filter((e) => km(e) <= 150);
+  const events = ds.events.filter((e) => km(e) <= 600);
   if (events.length === ds.events.length || !events.length) return ds;
   const summary = summarize(events, ds.summary.dropped);
   const kept = new Set(events.map((e) => e.id));

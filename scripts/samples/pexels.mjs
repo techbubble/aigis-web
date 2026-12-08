@@ -6,29 +6,14 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 
 const QUERIES = {
-  "santa-clara-county": "apple park cupertino aerial",
-  "san-mateo-county": "modern office building greenery blue sky",
-  "office-vacancy-metros": "new york skyscrapers sunny day",
-  "industrial-metros": "trucks parked in row aerial",
-  "bank-cre-exposure": "bank facade columns",
-  "shopping-center-metros": "sunny shopping plaza palm trees",
-  "maricopa-county": "phoenix arizona valley aerial blue sky",
-  "los-angeles-county": "downtown los angeles skyline sunny freeway",
-  "loudoun-county": "data center server aisle bright",
-  "dallas-county": "dallas skyline blue sky daytime",
-  "san-francisco-county": "salesforce tower san francisco skyline palm trees blue sky",
-  "alameda-county": "port of oakland cranes container ship blue sky",
-  "manhattan": "lower manhattan skyscrapers blue sky city hall park",
-  "middlesex-county": "mit great dome cambridge massachusetts sunny",
-  "king-county": "seattle skyline space needle mount rainier sunny",
-  "orange-county": "irvine california office buildings palm trees blue sky",
-  "travis-county": "austin texas skyline lady bird lake sunny",
-  "miami-dade-county": "downtown miami skyline biscayne bay blue sky",
-  "san-diego-county": "downtown san diego aerial petco park sunrise",
-  "cook-county": "chicago river downtown skyscrapers blue sky",
-  "harris-county": "houston downtown skyline blue sky daytime",
-  "fulton-county": "atlanta skyline bank of america plaza blue sky",
-  "washington-dc": "us capitol dome blue sky sunny",
+  "us-catastrophes": "lightning storm night sky",
+  "florida-hurricanes": "hurricane eye satellite view from space",
+  "louisiana-hurricanes": "new orleans jackson square sunset river",
+  "houston-flood": "buffalo bayou houston high water skyline daytime",
+  "texas-hail": "supercell storm clouds over sunny field",
+  "colorado-front-range": "denver civic center park skyline after rain",
+  "tornadoes-oklahoma-to-kentucky": "tornado lightning storm over green countryside",
+  "california-wildfire": "firefighter dry grass wildfire california hills",
 };
 
 const key = process.env.PEXELS_API_KEY;

@@ -152,7 +152,7 @@ export type Dataset = {
   savedAt?: string;
   // Position in the owner's list of stories (lower first).
   position?: number;
-  // Listed in Market Reports and open to everyone. Superusers edit public
+  // Listed in Loss Reports and open to everyone. Superusers edit public
   // stories like their own; the listing card uses the fields below.
   public?: boolean;
   region?: string;

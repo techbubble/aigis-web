@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 // POST /api/outreach/scan { url } -> the run: company, markets, people with
 // their email addresses, documents from the site and the web, and the
-// gallery Market Report for the same county if there is one. Operator only.
+// Loss Report for the same state, else the national one. Operator only.
 export async function POST(req: Request) {
   const s = await getSession();
   if (!s?.superAdmin) return Response.json({ error: "Not found" }, { status: 404 });
@@ -19,7 +19,7 @@ export async function POST(req: Request) {
     const scan = await scanSite(b.url.trim());
     if (!scan.pages.length) return Response.json({ error: "The site returned no pages that robots.txt allows." }, { status: 422 });
     const profile = await profileSite(scan);
-    const reports = profile.docs.filter((d) => d.kind === "market-report");
+    const reports = profile.docs.filter((d) => d.kind === "loss-report");
     if (reports.length < 2 && profile.markets[0]) profile.docs.push(...(await findWebReports(profile.markets[0]).catch(() => [])));
     const gallery = galleryMatch(profile.markets);
     const run = await createRun(scan.origin, new URL(scan.origin).hostname.replace(/^www\./, ""), profile, gallery);

@@ -6,12 +6,12 @@ import { PLANS, PRICE, type Plan } from "@/lib/plans";
 import { UpgradeButton } from "./UpgradeButton";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Pricing · Telligis", description: "Telligis Free, Solo, Pro and Enterprise plans. Free includes the public market reports. Solo is one person with private stories of their own. Pro adds your team, sharing, notes, map design, outside research and unlimited stories." };
+export const metadata: Metadata = { title: "Pricing · Telligis", description: "Telligis Free, Solo, Pro and Enterprise plans. Free includes the public loss reports. Solo is one person with private stories of their own. Pro adds your team, sharing, notes, map design, outside research and unlimited stories." };
 
 type Cell = string | boolean;
 const ROWS: { label: string; free: Cell; solo: Cell; pro: Cell; ent?: Cell }[] = [
-  { label: "Public market reports", free: true, solo: true, pro: true },
-  { label: "Shared links to an exact view", free: "Public market reports", solo: "Public market reports", pro: "Any story", ent: "Any story" },
+  { label: "Public loss reports", free: true, solo: true, pro: true },
+  { label: "Shared links to an exact view", free: "Public loss reports", solo: "Public loss reports", pro: "Any story", ent: "Any story" },
   { label: "Your own stories", free: false, solo: `Up to ${PLANS.solo.stories}, private to you`, pro: "Unlimited", ent: "Unlimited" },
   { label: "Briefings and answers on your own data", free: false, solo: true, pro: true },
   { label: "Documents and stories shared with your team", free: false, solo: false, pro: true },
@@ -52,7 +52,7 @@ export default async function PricingPage() {
         <section className="relative z-10 mx-auto max-w-6xl px-6 pb-10 pt-8 text-center md:pt-14">
           <h1 className="text-balance text-4xl font-semibold tracking-tight md:text-6xl">Pricing</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mist md:text-xl">
-            Free includes the public market reports. Solo is one person with up to {PLANS.solo.stories} private stories of their own. Pro adds your team, sharing, notes, map design, outside research and unlimited stories.
+            Free includes the public loss reports. Solo is one person with up to {PLANS.solo.stories} private stories of their own. Pro adds your team, sharing, notes, map design, outside research and unlimited stories.
           </p>
         </section>
       </div>
@@ -63,7 +63,7 @@ export default async function PricingPage() {
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-5xl font-semibold tracking-tight">$0</span>
           </div>
-          <p className="mt-3 text-base text-mist">The public market reports, with briefings and answers on each.</p>
+          <p className="mt-3 text-base text-mist">The public loss reports, with briefings and answers on each.</p>
           <ul className="mt-6 space-y-2.5 text-[15px] text-fog">
             {ROWS.filter((r) => adds(r, "free")).map((r) => (
               <li key={r.label} className="flex gap-2.5">

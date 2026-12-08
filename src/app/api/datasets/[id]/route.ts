@@ -21,7 +21,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
 }
 
 // PATCH /api/datasets/:id  { theme?, marker?, name?, subtitle?, contexts?, view?, public?, region?, blurb? }
-// -> Studio save. Editors only; public, region and blurb (the Market Reports card) superusers only.
+// -> Studio save. Editors only; public, region and blurb (the Loss Reports card) superusers only.
 export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
   const ds = await loadDataset(id);
@@ -30,7 +30,7 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
   if (!user) return Response.json({ error: "Sign in" }, { status: 401 });
   if (!canEdit(ds, user)) return Response.json({ error: "Not allowed" }, { status: 403 });
   const body = (await req.json().catch(() => ({}))) as { theme?: unknown; marker?: unknown; name?: unknown; subtitle?: unknown; contexts?: unknown; view?: unknown; public?: unknown; region?: unknown; blurb?: unknown };
-  // Publishing to Market Reports and its card are for superusers.
+  // Publishing to Loss Reports and its card are for superusers.
   const listing = body.public !== undefined || body.region !== undefined || body.blurb !== undefined;
   if (listing && !user.superAdmin) return Response.json({ error: "Not allowed" }, { status: 403 });
   if (typeof body.public === "boolean") ds.public = body.public;

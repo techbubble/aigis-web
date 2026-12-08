@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     await sendMail(
       email,
       `${s.user.name} invited you to ${s.org.name} on Telligis`,
-      `${s.user.name} (${s.user.email}) invited you to join ${s.org.name} on Telligis as ${r === "admin" ? "an admin" : "a member"}.\n\nSign in with this email address to join: ${origin}/signin\n\nTelligis surfaces the insights hidden in commercial real estate data and reports, on a map.`,
+      `${s.user.name} (${s.user.email}) invited you to join ${s.org.name} on Telligis as ${r === "admin" ? "an admin" : "a member"}.\n\nSign in with this email address to join: ${origin}/signin\n\nTelligis maps property insurance data and reports, from loss runs to catastrophe reports, by place and date, with a briefing for any area and period.`,
     );
   } catch (e) {
     console.error("[org] invite mail failed", e);

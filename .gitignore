@@ -46,3 +46,6 @@ next-env.d.ts
 # maplibre worker copies
 /public/maplibre-gl-worker.mjs
 /public/maplibre-gl-shared.mjs
+
+# Deck photo crops (regenerated)
+scripts/deck/crops/

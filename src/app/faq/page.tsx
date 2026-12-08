@@ -23,23 +23,23 @@ const GROUPS: Group[] = [
     items: [
       qa(
         "What is Telligis?",
-        "Telligis reads commercial real estate market reports, spreadsheets and filings, places every fact that has a location and a date on a timeline map, and writes a briefing for the area and period on screen. A briefing lists what changed, where, by how much, and the reasons the source reports give.",
+        "Telligis reads property insurance documents and data, such as statements of values, loss runs, claims files, inspection reports, field photos and catastrophe reports, places every fact that has a location and a date on a timeline map, and writes a briefing for the area and period on screen. A briefing lists what happened, where, by how much, and the reasons the source reports give.",
       ),
       qa(
         "Who uses it?",
-        "Brokerage research and leasing teams, investment managers and REITs, lenders and CMBS analysts, developers, appraisers and corporate real estate groups.",
+        "Commercial property underwriters, retail and wholesale brokers, managing general agents, carrier catastrophe and portfolio teams, and claims and adjusting teams.",
       ),
       qa(
-        "Is it a listings or comps database?",
-        "No. Telligis works on the reports and data you upload, such as quarterly brokerage market reports, rent rolls, comps exports and lender reports.",
+        "Is it a catastrophe model?",
+        "No. Telligis does not model or price risk. It maps what your files and public data record: locations and values, past claims and losses, and the events that caused them.",
       ),
       qa(
         "What file types can I upload?",
-        "PDF, CSV, Excel, Markdown and plain text, scanned pages and photos of charts. Spreadsheets are mapped column by column. Text is read for every event with a place and a date. Each event stores the passage it came from.",
+        "PDF, CSV, Excel, Markdown and plain text, scanned pages and photos. Spreadsheets such as statements of values and loss runs are mapped column by column. Text is read for every event with a place and a date. Photos with GPS and time stamps are placed where and when they were taken. Each event stores the passage it came from.",
       ),
       qa(
-        "What do the market reports cover?",
-        "Office, industrial and shopping center vacancy in 85 to 95 U.S. markets, commercial real estate exposure at banks with $10 billion or more in assets, and submarket data for eleven counties: Santa Clara, San Mateo, San Francisco, Alameda, Manhattan, Middlesex, Loudoun, Los Angeles, King, Dallas and Maricopa.",
+        "What do the loss reports cover?",
+        "Hurricane, flood, hail, tornado and wildfire claims and losses in the United States, from public sources such as FEMA, NOAA, state insurance regulators and published catastrophe reports. Each report names its sources.",
       ),
       qa("Does it work on a phone?", "Yes. On a phone, a toggle at the top switches between the map and the briefing."),
     ],
@@ -57,7 +57,7 @@ const GROUPS: Group[] = [
       ),
       qa(
         "What is outside research?",
-        "Each story lists outside data related to it, such as interest rates, employment or construction. When one is turned on, briefings and answers search it and cite the results. Outside research is a Pro feature.",
+        "Each story lists outside data related to it, such as weather records, disaster declarations or regulator filings. When one is turned on, briefings and answers search it and cite the results. Outside research is a Pro feature.",
       ),
       qa(
         "Can I ask questions?",
@@ -82,7 +82,7 @@ const GROUPS: Group[] = [
       ),
       qa(
         "What happens to uploaded files?",
-        "Files are stored for your organization and used to build and analyze its stories. Their contents are sent to AI models through the Vercel AI Gateway for extraction and briefings. Deleting a source removes it and its events from the story.",
+        "Files are stored for your organization and used to build and analyze its stories. Each file is visible only to the person who added it, to their organization, or on Pro to the whole team, as set when it is added. Their contents are sent to AI models through the Vercel AI Gateway for extraction and briefings. Deleting a file removes it and everything read from it from every story.",
       ),
     ],
   },
@@ -95,7 +95,7 @@ const GROUPS: Group[] = [
       ),
       qa(
         "What is included in Free?",
-        "The public market reports, with briefings, answers and shared links to them, for one person.",
+        "The public loss reports, with briefings, answers and shared links to them, for one person.",
       ),
       qa(
         "What does Solo add?",
@@ -170,7 +170,7 @@ export default async function FaqPage() {
         ))}
         <div className="mt-14 flex flex-wrap gap-3">
           <Link href="/#gallery" className="rounded-full bg-glow px-6 py-3 text-sm font-semibold text-ink hover:opacity-90">
-            Browse market reports
+            Browse loss reports
           </Link>
           <Link href="/pricing" className="rounded-full border border-fog/60 px-6 py-3 text-sm font-semibold text-fog hover:bg-fog/5">
             See pricing

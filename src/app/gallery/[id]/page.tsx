@@ -56,7 +56,7 @@ export default async function StoryLanding({ params }: { params: Promise<{ id: s
 
         <div className="mx-auto max-w-7xl px-6 pb-32 pt-10 md:pb-40 md:pt-16">
           <Link href="/#gallery" className="text-sm font-medium text-mist hover:text-fog">
-            &larr; Market Reports
+            &larr; Loss Reports
           </Link>
           <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-ink/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-fog shadow-sm backdrop-blur">
             <span className="h-2 w-2 rounded-full" style={{ background: sample.accent }} />
@@ -135,7 +135,7 @@ export default async function StoryLanding({ params }: { params: Promise<{ id: s
             <Logo size={18} /> Telligis
           </div>
           <Link href="/#gallery" className="hover:text-fog">
-            More market reports &rarr;
+            More loss reports &rarr;
           </Link>
         </div>
       </footer>

@@ -41,7 +41,7 @@ async function moveToDocuments(ds: Dataset): Promise<Dataset> {
 export async function saveDataset(input: Dataset, opts: { embed?: boolean } = {}): Promise<void> {
   const ds = !opts.embed && !input.composed ? await moveToDocuments(input) : input;
   // The index of stories lives in Postgres: an organization's list, and the
-  // public stories Market Reports shows.
+  // public stories Loss Reports shows.
   if (ds.org || ds.public !== undefined) {
     const accent = ds.marker?.color ?? null;
     await sql`insert into stories (id, org_id, created_by, name, event_count, position, created_at, updated_at, public, subtitle, region, blurb, cover, accent, source_count, deleted)
@@ -128,7 +128,7 @@ async function compose(story: Dataset, viewer: Viewer | null): Promise<Dataset> 
 
 export type PublicStory = { id: string; name: string; subtitle: string; region: string; blurb: string; cover: string | null; accent: string; sources: number; events: number; href: string };
 
-// Market Reports: every public story, gallery stories first in gallery order,
+// Loss Reports: every public story, gallery stories first in gallery order,
 // then the others newest first. A gallery story nobody has saved is listed
 // from its bundled card.
 export async function listPublicStories(): Promise<PublicStory[]> {

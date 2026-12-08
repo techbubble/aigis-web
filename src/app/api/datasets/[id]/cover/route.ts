@@ -6,7 +6,7 @@ import { saveMedia } from "@/lib/media";
 export const dynamic = "force-dynamic";
 
 // POST /api/datasets/:id/cover (multipart: file) -> the cover image of the
-// story's Market Reports card, cropped to 16:9. Superusers only.
+// story's Loss Reports card, cropped to 16:9. Superusers only.
 export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
   const s = await getSession();

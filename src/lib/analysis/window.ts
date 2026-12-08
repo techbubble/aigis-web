@@ -141,16 +141,25 @@ export function describeWindow(s: WindowStats): string {
 }
 
 // ---------- What a narrative is written from ----------
-// The measured readings in view, as series: one per place and metric (a
-// submarket's office vacancy, its asking rent), with where each stood when
-// the window opened, where it ended, and its high and low inside the
-// window. Plus the statements from reports dated inside the window. This
-// is what a reader wants analyzed; counts of events are not.
+// Table figures come in three kinds, told apart by unit and category:
+// - amounts that add up (paid losses, claims, structures destroyed): totals
+//   in the window, against the same length of time before it, by place;
+// - hazard readings (hail size, wind speed): how many, and the largest;
+// - levels (policies in force, rates, shares): series per place, with where
+//   each stood when the window opened, where it ended, and its high and low.
+// Plus the statements from reports dated inside the window.
 
 const metricOf = (e: GeoEvent) =>
   `${e.category.replace(/\b(rising|falling|flat|first reading|up|down|unchanged)\b/gi, "").replace(/\s+/g, " ").trim()}${e.unit ? ` (${e.unit})` : ""}`;
 
 type Point = { t: number; v: number; title: string };
+export type Kind = "amount" | "reading" | "level";
+export function kindOf(e: Pick<GeoEvent, "unit" | "category">): Kind {
+  const u = `${e.unit ?? ""} ${e.category}`;
+  if (/polic|in force|%|pct|percent|rate\b|ratio|index|share/i.test(u)) return "level";
+  if (/usd|dollar|\$|claim|structure|home|building|unit|fatalit|death|injur|compan|acre/i.test(e.unit ?? "")) return "amount";
+  return "reading";
+}
 export type Series = { place: string; metric: string; start: Point; end: Point; high: Point; low: Point; n: number };
 
 export function windowSeries(events: GeoEvent[], from: number, to: number) {
@@ -159,7 +168,7 @@ export function windowSeries(events: GeoEvent[], from: number, to: number) {
   // quarterly, year-to-date and single-deal numbers under one label.
   const tabular = (e: GeoEvent) => /\.(csv|xlsx?|tsv)$/i.test(e.sourceFile);
   for (const e of events) {
-    if (e.value == null || !Number.isFinite(e.value) || !tabular(e)) continue;
+    if (e.value == null || !Number.isFinite(e.value) || !tabular(e) || kindOf(e) !== "level") continue;
     const metric = metricOf(e);
     const k = `${e.place}|${metric}`;
     const g = groups.get(k) ?? { place: e.place, metric, pts: [] };
@@ -183,7 +192,7 @@ export function windowSeries(events: GeoEvent[], from: number, to: number) {
   const inSeries = new Set(series.map((s) => `${s.place}|${s.metric}`));
   for (const e of events) {
     if (e.t < from || e.t > to) continue;
-    if (e.value != null && /\.(csv|xlsx?|tsv)$/i.test(e.sourceFile) && inSeries.has(`${e.place}|${metricOf(e)}`)) continue;
+    if (e.value != null && /\.(csv|xlsx?|tsv)$/i.test(e.sourceFile) && (kindOf(e) !== "level" || inSeries.has(`${e.place}|${metricOf(e)}`))) continue;
     singles.push(e);
   }
   return { series, statements: singles.sort((a, b) => a.t - b.t) };
@@ -208,6 +217,7 @@ const r1 = (n: number) => (Math.abs(n) >= 1000 ? Math.round(n).toLocaleString("e
 export function describeForNarrative(events: GeoEvent[], from: number, to: number, maxSeries = 60, maxStatements = 60): string {
   const { series, statements } = windowSeries(events, from, to);
   const out: string[] = [`Window: ${when(from)} to ${when(to)}.`];
+  out.push(...describeTotals(events, from, to));
   const byMetric = new Map<string, Series[]>();
   for (const s of series) byMetric.set(s.metric, [...(byMetric.get(s.metric) ?? []), s]);
   const metrics = [...byMetric.entries()].sort((a, b) => b[1].length - a[1].length);
@@ -232,6 +242,63 @@ export function describeForNarrative(events: GeoEvent[], from: number, to: numbe
     out.push(`\n## Statements from the reports dated in the window`);
     for (const e of statements.slice(-maxStatements)) out.push(`- ${when(e.t)}, ${e.place}: ${e.title}. ${e.summary}`.slice(0, 400));
   }
-  if (!series.length && !statements.length) out.push("Nothing is dated inside this window in the area on the map.");
+  if (out.length === 1) out.push("Nothing is dated inside this window in the area on the map.");
   return out.join("\n");
+}
+
+const money = (n: number, unit: string) =>
+  /usd|dollar|\$/i.test(unit) ? `$${Math.abs(n) >= 1e9 ? `${r1(n / 1e9)} billion` : Math.abs(n) >= 1e6 ? `${r1(n / 1e6)} million` : r1(n)}` : `${r1(n)} ${unit}`.trim();
+
+// Amounts and hazard readings from tables in the window: totals or counts,
+// the same length of time before the window, the leading places, by year.
+function describeTotals(events: GeoEvent[], from: number, to: number): string[] {
+  const span = to - from;
+  const groups = new Map<string, { kind: Kind; unit: string; inWin: GeoEvent[]; before: GeoEvent[] }>();
+  for (const e of events) {
+    if (e.value == null || !Number.isFinite(e.value) || !/\.(csv|xlsx?|tsv)$/i.test(e.sourceFile)) continue;
+    const kind = kindOf(e);
+    if (kind === "level") continue;
+    const inWin = e.t >= from && e.t <= to,
+      before = e.t >= from - span && e.t < from;
+    if (!inWin && !before) continue;
+    const k = metricOf(e);
+    const g = groups.get(k) ?? { kind, unit: e.unit ?? "", inWin: [], before: [] };
+    (inWin ? g.inWin : g.before).push(e);
+    groups.set(k, g);
+  }
+  const out: string[] = [];
+  const sum = (xs: GeoEvent[]) => xs.reduce((a, e) => a + (e.value ?? 0), 0);
+  const ranked = [...groups.entries()]
+    .filter(([, g]) => g.inWin.length)
+    .sort((a, b) => b[1].inWin.length - a[1].inWin.length)
+    .slice(0, 8);
+  for (const [metric, g] of ranked) {
+    const byPlace = new Map<string, GeoEvent[]>();
+    for (const e of g.inWin) byPlace.set(e.place, [...(byPlace.get(e.place) ?? []), e]);
+    const years = new Map<number, GeoEvent[]>();
+    for (const e of g.inWin) {
+      const y = new Date(e.t).getUTCFullYear();
+      years.set(y, [...(years.get(y) ?? []), e]);
+    }
+    const prior = g.before.length
+      ? `; the same length of time before the window: ${g.kind === "amount" ? money(sum(g.before), g.unit) : `${g.before.length} readings`}`
+      : "; nothing in the same length of time before the window";
+    if (g.kind === "amount") {
+      out.push(`\n## ${metric}: ${money(sum(g.inWin), g.unit)} in the window across ${byPlace.size} places, from ${g.inWin.length} table rows${prior}.`);
+      for (const [place, xs] of [...byPlace].sort((a, b) => sum(b[1]) - sum(a[1])).slice(0, 10)) {
+        const top = xs.reduce((a, e) => ((e.value ?? 0) > (a.value ?? 0) ? e : a));
+        out.push(`- ${place}: ${money(sum(xs), g.unit)}; largest ${money(top.value ?? 0, g.unit)} (${when(top.t)}): ${top.title}`);
+      }
+      if (years.size > 1 && years.size <= 15)
+        out.push(`By year: ${[...years].sort((a, b) => a[0] - b[0]).map(([y, xs]) => `${y} ${money(sum(xs), g.unit)}`).join("; ")}.`);
+    } else {
+      out.push(`\n## ${metric}: ${g.inWin.length} readings in the window in ${byPlace.size} places${prior}.`);
+      for (const [place, xs] of [...byPlace].sort((a, b) => b[1].length - a[1].length).slice(0, 8))
+        out.push(`- ${place}: ${xs.length} readings, largest ${r1(Math.max(...xs.map((e) => e.value ?? 0)))} ${g.unit}`.trim());
+      for (const e of [...g.inWin].sort((a, b) => (b.value ?? 0) - (a.value ?? 0)).slice(0, 5))
+        out.push(`- Largest: ${r1(e.value ?? 0)} ${g.unit}, ${e.place}, ${when(e.t)}`);
+      if (years.size > 1 && years.size <= 15) out.push(`By year: ${[...years].sort((a, b) => a[0] - b[0]).map(([y, xs]) => `${y} ${xs.length}`).join("; ")}.`);
+    }
+  }
+  return out;
 }

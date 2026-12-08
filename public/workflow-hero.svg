@@ -3,9 +3,9 @@
 <path d="M 40 218 H 420" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 8" fill="none"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
 <path d="M 780 218 H 804" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 8" fill="none"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
 <text x="200" y="408" fill="#64748b" font-size="14" text-anchor="middle" letter-spacing="2">SOURCE DOCUMENTS</text>
-<text x="200" y="438" fill="#0f172a" font-size="17" text-anchor="middle"><tspan font-weight="700">Read</tspan><tspan fill="#64748b"> PDF, XLSX, CSV, scans</tspan></text>
-<text x="600" y="408" fill="#64748b" font-size="14" text-anchor="middle" letter-spacing="2">SUBMARKETS</text>
-<text x="600" y="438" fill="#0f172a" font-size="17" text-anchor="middle"><tspan font-weight="700">Extract</tspan><tspan fill="#64748b"> vacancy, rent, absorption</tspan></text>
+<text x="200" y="438" fill="#0f172a" font-size="17" text-anchor="middle"><tspan font-weight="700">Read</tspan><tspan fill="#64748b"> SOVs, loss runs, photos</tspan></text>
+<text x="600" y="408" fill="#64748b" font-size="14" text-anchor="middle" letter-spacing="2">LOCATIONS</text>
+<text x="600" y="438" fill="#0f172a" font-size="17" text-anchor="middle"><tspan font-weight="700">Extract</tspan><tspan fill="#64748b"> locations, values, losses</tspan></text>
 <text x="1000" y="408" fill="#64748b" font-size="14" text-anchor="middle" letter-spacing="2">THE MAP</text>
 <text x="1000" y="438" fill="#0f172a" font-size="17" text-anchor="middle"><tspan font-weight="700">Brief</tspan><tspan fill="#64748b"> any area and period</tspan></text>
 <g opacity="0">

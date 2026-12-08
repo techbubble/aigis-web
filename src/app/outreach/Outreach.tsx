@@ -33,7 +33,7 @@ export function Outreach({ initial, postal }: { initial: Run[]; postal: boolean 
     setMarket(r.data.market ?? "");
     const named = r.data.profile.people.filter((p) => p.name && !(extra?.blocked ?? {})[p.email]);
     setPeople(new Set(r.data.recipients ?? named.slice(0, 1).map((p) => p.email)));
-    const reports = r.data.profile.docs.filter((d) => d.kind === "market-report");
+    const reports = r.data.profile.docs.filter((d) => d.kind === "loss-report");
     setDocs(new Set((r.data.docs ?? reports.slice(0, 4)).map((d) => d.url)));
     setGallery(!!r.data.gallery && reports.length === 0);
     setDrafts(r.data.drafts ?? {});
@@ -126,7 +126,7 @@ export function Outreach({ initial, postal }: { initial: Run[]; postal: boolean 
         }}
         className="flex flex-wrap gap-3"
       >
-        <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Company website, e.g. https://www.example-brokerage.com" className={`min-w-0 flex-1 ${field}`} />
+        <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Company website, e.g. https://www.example-mga.com" className={`min-w-0 flex-1 ${field}`} />
         <button disabled={!!busy || !url.trim()} className={btn}>
           {busy === "Reading the website" ? "Reading…" : "Scan"}
         </button>
@@ -148,9 +148,9 @@ export function Outreach({ initial, postal }: { initial: Run[]; postal: boolean 
           </div>
 
           <div>
-            <div className={label}>Market</div>
+            <div className={label}>Region</div>
             <input value={market} onChange={(e) => setMarket(e.target.value)} disabled={!!run.storyId} className={`mt-1.5 w-full max-w-md ${field}`} />
-            <div className="mt-1 text-xs text-dim">{run.data.profile.markets.map((m) => `${m.name} (${m.propertyTypes.join(", ")})`).join("; ")}</div>
+            <div className="mt-1 text-xs text-dim">{run.data.profile.markets.map((m) => `${m.name}${m.lines.length ? ` (${m.lines.join(", ")})` : ""}`).join("; ")}</div>
           </div>
 
           <div>
@@ -186,7 +186,7 @@ export function Outreach({ initial, postal }: { initial: Run[]; postal: boolean 
               {run.data.gallery && (
                 <li className="flex items-center gap-3 px-4 py-2.5 text-sm">
                   <input type="checkbox" disabled={!!run.storyId} checked={gallery} onChange={(e) => setGallery(e.target.checked)} />
-                  <span className="flex-1 text-fog">Market Report sources: {run.data.gallery.title}</span>
+                  <span className="flex-1 text-fog">Loss Report sources: {run.data.gallery.title}</span>
                   <span className="text-xs text-dim">{run.data.gallery.files.length} files</span>
                 </li>
               )}
@@ -207,7 +207,7 @@ export function Outreach({ initial, postal }: { initial: Run[]; postal: boolean 
               <div className="text-sm text-mist">
                 Story{" "}
                 <a href={`/view/${run.storyId}`} target="_blank" rel="noreferrer" className="text-glow hover:underline">
-                  {market} Commercial Real Estate
+                  {market} Property Losses
                 </a>
                 {run.viewId && (
                   <>

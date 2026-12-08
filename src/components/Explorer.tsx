@@ -49,7 +49,7 @@ export function Explorer({
   const pro = user?.org?.plan === "pro";
   const designAllowed = pro || !initial.org;
   // Links to an organization's own stories are part of Pro; the public
-  // market reports, and views opened from a link, can be shared by anyone.
+  // loss reports, and views opened from a link, can be shared by anyone.
   const canShare = !!initial.public || !initial.org || !!shared || pro || !!user?.superAdmin;
   const canAddFiles = !!user?.superAdmin || user?.org?.plan === "solo" || pro;
   // The dataset is held in state so the sources panel can swap in a fresh

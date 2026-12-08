@@ -12,7 +12,7 @@ export type Feature =
   | "design" // map themes, markers and default views in Studio
   | "research"; // live, cited outside research in briefings and answers
 
-// Free reads the public market reports. Solo is one person with up to three
+// Free reads the public loss reports. Solo is one person with up to three
 // private stories. Pro is a team.
 export const PLANS: Record<Plan, { name: string; seats: number; stories: number; features: Feature[] }> = {
   free: { name: "Free", seats: 1, stories: 0, features: [] },
@@ -40,16 +40,16 @@ export function seatLimit(plan: Plan, extraSeats: number): number {
 }
 
 export const INDUSTRIES = [
-  "Commercial brokerage",
-  "Investment management / private equity",
-  "REIT",
+  "Carrier",
+  "Managing general agent (MGA)",
+  "Wholesale broker",
+  "Retail broker or agency",
+  "Reinsurer or reinsurance broker",
+  "Claims and adjusting",
+  "Risk management (corporate)",
+  "Catastrophe modeling and analytics",
+  "Insurance-linked securities",
   "Lending / debt",
-  "Development",
-  "Asset and property management",
-  "Appraisal and valuation",
-  "Corporate real estate",
-  "Insurance",
-  "Research and data",
-  "Government / economic development",
+  "Government / regulator",
   "Other",
 ] as const;

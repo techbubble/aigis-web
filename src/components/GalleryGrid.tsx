@@ -8,7 +8,7 @@ const slug = (t: string) => `region-${t.toLowerCase().replace(/[^a-z0-9]+/g, "-"
 // region. The row stays at the top of the screen while the list scrolls.
 export function GalleryGrid({ stories }: { stories: PublicStory[] }) {
   // County stories first, then the rest in the order their first story appears.
-  const TOPICS = [...new Set(["Bay Area", ...stories.map((s) => s.region)])].filter((t) => stories.some((s) => s.region === t));
+  const TOPICS = [...new Set(stories.map((s) => s.region))].filter((t) => stories.some((s) => s.region === t));
   return (
     <>
       <nav aria-label="Regions" className="sticky top-0 z-20 -mx-6 mt-6 bg-ink/90 px-6 py-3 backdrop-blur">

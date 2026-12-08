@@ -82,7 +82,7 @@ const photo = (id) => path.join(ROOT, "public", "samples", id, "photo.jpg");
 // The hero globe for the site preview: the mark drawn large, mid-spin, with
 // ghost ovals trailing each axis, a few event markers and the purple dot.
 const svgUrl = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
-const topics = [...new Set(["Bay Area", ...SAMPLES.map((s) => s.topic)])].filter((t) => SAMPLES.some((s) => s.topic === t));
+const topics = [...new Set(SAMPLES.map((s) => s.topic))].filter((t) => SAMPLES.some((s) => s.topic === t));
 const firstOf = (t) => SAMPLES.find((s) => s.topic === t && storyById(s.id));
 
 async function homeHtml() {
@@ -121,8 +121,8 @@ p{margin-top:22px;font-size:27px;line-height:1.35;color:#475569;width:560px}
 <div class="app">${crop("800 52 400 330", 380, 314)}</div>
 <div class="left">
 <div class="brand"><img src="${svgUrl(mark())}"><b>TELLIGIS</b></div>
-<h1>Geographic intelligence for <em>commercial real estate</em></h1>
-<p>Market reports and data on a timeline map, with a briefing for any area and period.</p>
+<h1>Geographic intelligence for <em>property insurance</em></h1>
+<p>Losses, claims and exposure on a timeline map, with a briefing for any area and period.</p>
 <div class="foot"><span class="chip n">${count} reports</span>${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
 </div>
 </body></html>`;
@@ -156,7 +156,7 @@ h1{margin-top:20px;font-size:${size}px;line-height:1.04;font-weight:600;letter-s
 <img class="bg" src="${await dataUrl(photo(s.id))}">
 <div class="shade"></div><div class="shade2"></div>
 <div class="wrap">
-<div class="brand"><img src="${svgUrl(mark({ stroke: "#ffffff", dot: "#a98bff", faint: 0.75 }))}"><b>TELLIGIS</b><i>Market Reports</i></div>
+<div class="brand"><img src="${svgUrl(mark({ stroke: "#ffffff", dot: "#a98bff", faint: 0.75 }))}"><b>TELLIGIS</b><i>Loss Reports</i></div>
 <span class="chip">${esc(s.topic)}</span>
 <h1>${esc(story.headline)}</h1>
 <div class="stats">${stats}</div>

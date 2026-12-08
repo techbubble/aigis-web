@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function StudioPage() {
   const session = await getSession();
   if (!session?.org) redirect("/signin?next=%2Fstudio");
-  // Free reads the public market reports; building stories starts at Solo.
+  // Free reads the public loss reports; building stories starts at Solo.
   if (!session.superAdmin && !hasFeature(session.org.plan, "stories")) redirect("/pricing");
   const library = await storyLibrary(session);
   const blank: Dataset = {

@@ -14,6 +14,9 @@ function withExt(file) {
 }
 
 export async function resolve(spec, ctx, next) {
+  // Next's entry points (next/headers, next/server) are CommonJS files
+  // without an exports map; Node needs the extension.
+  if (/^next\/[a-z-]+$/.test(spec)) return next(`${spec}.js`, ctx);
   if (spec.startsWith("@/")) {
     const f = withExt(path.join(SRC, spec.slice(2)));
     if (f) return next(pathToFileURL(f).href, ctx);
