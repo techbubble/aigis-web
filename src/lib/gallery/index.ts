@@ -13,4 +13,4 @@ import * as californiaWildfire from "./california-wildfire";
 // and `story`; register it here in gallery order, grouped by peril.
 export type GalleryEntry = { sample: Sample; story: Story };
 
-export const ENTRIES: GalleryEntry[] = [usCatastrophes, floridaHurricanes, louisianaHurricanes, houstonFlood, texasHail, coloradoFrontRange, tornadoes, californiaWildfire];
+export const ENTRIES: GalleryEntry[] = [californiaWildfire, usCatastrophes, floridaHurricanes, louisianaHurricanes, houstonFlood, texasHail, coloradoFrontRange, tornadoes];
