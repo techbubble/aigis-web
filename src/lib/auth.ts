@@ -13,7 +13,7 @@ const CODE_MS = 10 * 60 * 1000;
 // Stories saved before accounts existed carry owner "owner" or no owner at
 // all. They belong to the admin address.
 const LEGACY_OWNER = "owner";
-// Superusers run Telligis: plans and seats in /admin, outreach, and every
+// Superusers run Telligis: plans and seats in /admin, and every
 // public story, which they edit like their own. SUPERUSER_EMAILS is a comma
 // separated list; the first address also owns stories from before
 // organizations. AUTH_ADMIN_EMAIL is read when the list is not set.

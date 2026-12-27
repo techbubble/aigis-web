@@ -4,11 +4,11 @@
 <path d="M 40 218 H 420" stroke="#334155" stroke-width="2" stroke-dasharray="6 8" fill="none"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
 <path d="M 780 218 H 804" stroke="#334155" stroke-width="2" stroke-dasharray="6 8" fill="none"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
 <text x="200" y="408" fill="#8b95a7" font-size="14" text-anchor="middle" letter-spacing="2">SOURCE DOCUMENTS</text>
-<text x="200" y="438" fill="#e5e9f0" font-size="17" text-anchor="middle"><tspan font-weight="700">Read</tspan><tspan fill="#8b95a7"> PDF, XLSX, CSV, scans</tspan></text>
-<text x="600" y="408" fill="#8b95a7" font-size="14" text-anchor="middle" letter-spacing="2">SUBMARKETS</text>
-<text x="600" y="438" fill="#e5e9f0" font-size="17" text-anchor="middle"><tspan font-weight="700">Extract</tspan><tspan fill="#8b95a7"> vacancy, rent, absorption</tspan></text>
+<text x="200" y="438" fill="#e5e9f0" font-size="17" text-anchor="middle"><tspan font-weight="700">Read</tspan><tspan fill="#8b95a7"> EDR/ERIS, Phase I PDFs</tspan></text>
+<text x="600" y="408" fill="#8b95a7" font-size="14" text-anchor="middle" letter-spacing="2">TARGET PARCEL</text>
+<text x="600" y="438" fill="#e5e9f0" font-size="17" text-anchor="middle"><tspan font-weight="700">Extract</tspan><tspan fill="#8b95a7"> listings, uses, radii</tspan></text>
 <text x="1000" y="408" fill="#8b95a7" font-size="14" text-anchor="middle" letter-spacing="2">THE MAP</text>
-<text x="1000" y="438" fill="#e5e9f0" font-size="17" text-anchor="middle"><tspan font-weight="700">Brief</tspan><tspan fill="#8b95a7"> any area and period</tspan></text>
+<text x="1000" y="438" fill="#e5e9f0" font-size="17" text-anchor="middle"><tspan font-weight="700">Brief</tspan><tspan fill="#8b95a7"> RECs with citations</tspan></text>
 <g opacity="0">
 <animateTransform attributeName="transform" type="translate" values="-60,78; 200,78; 420,218; 420,218" keyTimes="0;0.09;0.2;1" dur="12s" begin="0.00s" repeatCount="indefinite"/>
 <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.015;0.185;0.2;1" dur="12s" begin="0.00s" repeatCount="indefinite"/>

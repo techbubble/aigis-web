@@ -10,7 +10,7 @@ export function ContactForm({ email: email0, company: company0, topic: topic0 }:
   const [name, setName] = useState("");
   const [email, setEmail] = useState(email0);
   const [company, setCompany] = useState(company0);
-  const [topic, setTopic] = useState<string>((CONTACT_TOPICS as readonly string[]).includes(topic0) ? topic0 : "Pro");
+  const [topic, setTopic] = useState<string>((CONTACT_TOPICS as readonly string[]).includes(topic0) ? topic0 : "Demo");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");

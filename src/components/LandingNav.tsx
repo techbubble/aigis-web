@@ -29,7 +29,7 @@ export function LandingNav({ user }: { user: SessionUser }) {
           Contact
         </Link>
         <Link href="/studio" className="rounded-full bg-glow px-6 py-2 text-base font-semibold text-ink shadow-[0_8px_24px_-10px_rgba(23,105,255,0.45)] transition hover:opacity-90">
-          New story
+          New package
         </Link>
         <AccountMenu user={user} />
       </nav>
@@ -57,7 +57,7 @@ export function LandingNav({ user }: { user: SessionUser }) {
             </Link>
             <div className="flex items-center justify-between px-5 py-4">
               <Link href="/studio" onClick={() => setOpen(false)} className="rounded-full bg-glow px-6 py-2 text-base font-semibold text-ink hover:opacity-90">
-                New story
+                New package
               </Link>
               <AccountMenu user={user} />
             </div>

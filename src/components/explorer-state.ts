@@ -1,5 +1,6 @@
-import type { Dataset, GeoEvent } from "@/lib/types";
+import type { Dataset, GeoEvent, RecClass } from "@/lib/types";
 import { periodBounds, periodNext, periodStart, type Period } from "@/lib/period";
+import { databaseOf, isUndated, recClassOf } from "@/lib/esa/astm";
 
 // The window a story opens on: one period around `t`, grown a period at a
 // time on alternating sides until it holds at least `min` events (or every
@@ -56,19 +57,29 @@ export type Filter = {
   categories: string[] | null;
   placeContains: string | null;
   eventIds: string[] | null;
+  recClasses?: RecClass[] | string[] | null;
+  databases?: string[] | null;
 };
 
-export const EMPTY_FILTER: Filter = { timeRange: null, categories: null, placeContains: null, eventIds: null };
+export const EMPTY_FILTER: Filter = { timeRange: null, categories: null, placeContains: null, eventIds: null, recClasses: null, databases: null };
 
 export function applyFilter(ds: Dataset, f: Filter): GeoEvent[] {
   const pc = f.placeContains?.toLowerCase() ?? null;
   const cats = f.categories ? new Set(f.categories.map((c) => c.toLowerCase())) : null;
-  return ds.events.filter(
-    (e) =>
-      (!f.timeRange || (e.t >= f.timeRange[0] && e.t <= f.timeRange[1])) &&
-      (!cats || cats.has(e.category)) &&
-      (!pc || e.place.toLowerCase().includes(pc)),
-  );
+  const recs = f.recClasses?.length ? new Set(f.recClasses) : null;
+  const dbs = f.databases?.length ? new Set(f.databases.map((d) => d.toLowerCase())) : null;
+  return ds.events.filter((e) => {
+    if (f.timeRange && !isUndated(e) && (e.t < f.timeRange[0] || e.t > f.timeRange[1])) return false;
+    if (cats && !cats.has(e.category)) return false;
+    if (pc && !e.place.toLowerCase().includes(pc)) return false;
+    if (recs && !recs.has(recClassOf(e))) return false;
+    if (dbs && !dbs.has(databaseOf(e))) return false;
+    return true;
+  });
+}
+
+export function datedEvents<T extends GeoEvent>(events: T[]): T[] {
+  return events.filter((e) => !isUndated(e) && Number.isFinite(e.t));
 }
 
 // Events inside a map viewport. A box that crosses the antimeridian has
@@ -88,8 +99,20 @@ export function inBounds<T extends { lat: number; lng: number }>(list: T[], bb: 
 
 export function rangeOf(ds: Dataset, f: Filter): [number, number] {
   if (f.timeRange) return f.timeRange;
+  const dated = datedEvents(ds.events);
+  if (dated.length) {
+    let a = Infinity,
+      b = -Infinity;
+    for (const e of dated) {
+      if (e.t < a) a = e.t;
+      const end = e.tEnd != null && Number.isFinite(e.tEnd) ? e.tEnd : e.t;
+      if (end > b) b = end;
+    }
+    if (Number.isFinite(a) && Number.isFinite(b)) return a === b ? [a - 43200000, b + 43200000] : [a, b];
+  }
   const a = ds.summary.tMin ?? 0;
   const b = ds.summary.tMax ?? a + 1;
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return [0, 1];
   return a === b ? [a - 43200000, b + 43200000] : [a, b];
 }
 

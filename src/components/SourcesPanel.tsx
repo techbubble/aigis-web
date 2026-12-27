@@ -12,7 +12,7 @@ export type LibraryItem = { id: string; name: string; count: number; savedAt?: s
 
 const VIS_LABEL: Record<Visibility, string> = { private: "Only the person who added it", organization: "Organization", public: "Everyone (public)" };
 
-const ACCEPT = ".pdf,.csv,.tsv,.xlsx,.xls,.txt,.md,.json,.geojson,.html,.png,.jpg,.jpeg,.webp";
+const ACCEPT = ".pdf,.docx,.csv,.tsv,.xlsx,.xls,.txt,.md,.json,.geojson,.html,.png,.jpg,.jpeg,.webp";
 
 // Studio: the documents behind a story. Drop files to build a new one or to
 // add to this one; remove a document and its events go with it.
@@ -46,7 +46,7 @@ export function SourcesPanel({
 }) {
   const router = useRouter();
   const [job, setJob] = useState<Job | null>(null);
-  const [name, setName] = useState(dataset.name === "Untitled story" && isNew ? "" : dataset.name);
+  const [name, setName] = useState((dataset.name === "Untitled package" || dataset.name === "Untitled story") && isNew ? "" : dataset.name);
   const [subtitle, setSubtitle] = useState(dataset.subtitle ?? "");
   const [savedMeta, setSavedMeta] = useState<"idle" | "saving" | "saved">("idle");
   // Title and subtitle save themselves when you leave the field.
@@ -73,7 +73,7 @@ export function SourcesPanel({
   const [removing, setRemoving] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const busy = !!job && !job.error && job.pct < 100;
-  // Who new documents are visible to. A gallery story (no organization) takes public ones.
+  // Who new documents are visible to. A public package (no organization) takes public ones.
   const [vis, setVis] = useState<Visibility>(dataset.public && !dataset.org ? "public" : share ? "organization" : "private");
   const visOptions: { v: Visibility; label: string }[] = [
     { v: "private", label: "Only me" },
@@ -123,6 +123,11 @@ export function SourcesPanel({
         const p = JSON.parse(line) as IngestProgress;
         if (p.type === "status") setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), log: [...(j?.log ?? []).slice(-200), p.message], pct: p.pct ?? j?.pct ?? 0 }));
         else if (p.type === "error") setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), error: p.message }));
+        else if (p.type === "job") {
+          setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), log: [...(j?.log ?? []).slice(-200), `Job ${p.jobId}`], pct: p.pct ?? j?.pct ?? 0 }));
+          await pollJob(p.jobId, title);
+          return;
+        }
         else if (p.type === "done") {
           setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), pct: 100, log: [...(j?.log ?? []), `Done: ${p.summary.count} events`] }));
           setFiles([]);
@@ -136,16 +141,69 @@ export function SourcesPanel({
     }
   };
 
+  const pollJob = async (jobId: string, title: string) => {
+    for (let i = 0; i < 600; i++) {
+      const res = await fetch(`/api/ingest/jobs/${jobId}`, { cache: "no-store" });
+      const body = (await res.json().catch(() => ({}))) as { job?: { status: string; pct: number; message: string; datasetId: string | null; error: string | null; summary?: { count: number } } };
+      const job = body.job;
+      if (!res.ok || !job) {
+        setJob({ title, log: [], pct: 0, error: "Could not read ingest job" });
+        return;
+      }
+      setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), log: [...(j?.log ?? []).slice(-200), job.message], pct: job.pct }));
+      if (job.status === "error") {
+        setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), error: job.error ?? "Ingest failed" }));
+        return;
+      }
+      if (job.status === "done" && job.datasetId) {
+        setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), pct: 100, log: [...(j?.log ?? []), `Done: ${job.summary?.count ?? 0} events`] }));
+        setFiles([]);
+        if (isNew || job.datasetId !== dataset.id) router.push(`/studio/${job.datasetId}`);
+        else {
+          await reload();
+          setTimeout(() => setJob(null), 1500);
+        }
+        return;
+      }
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+    setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), error: "Ingest is still running. Re-open the story in a few minutes." }));
+  };
+
   const upload = async () => {
     if (!files.length || busy) return;
     const title = isNew ? name || files[0].name.replace(/\.[^.]+$/, "") : `Adding ${files.length} file${files.length === 1 ? "" : "s"}`;
     setJob({ title, log: ["Reading photo metadata and preparing files"], pct: 1 });
-    const fd = new FormData();
     const { files: prepared, meta } = await preparePhotos(files);
+    const total = prepared.reduce((n, f) => n + f.size, 0);
+    setJob({ title, log: ["Uploading"], pct: 1 });
+    if (total >= 3_500_000) {
+      try {
+        const { upload: blobUpload } = await import("@vercel/blob/client");
+        const uploaded = [];
+        for (const f of prepared) {
+          const pathname = `aigis/uploads/${Date.now()}-${f.name.replace(/[^a-zA-Z0-9._-]+/g, "_")}`;
+          const blob = await blobUpload(pathname, f, { access: "private", handleUploadUrl: "/api/ingest/blob" });
+          uploaded.push({ name: f.name, url: blob.url, mediaType: f.type || "application/octet-stream" });
+        }
+        const res = await fetch("/api/ingest/jobs", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ name: title, subtitle: subtitle.trim() || undefined, theme: themeId, visibility: vis, into: isNew ? undefined : dataset.id, files: uploaded }),
+        });
+        const body = (await res.json().catch(() => ({}))) as { job?: { id: string }; error?: string };
+        if (!res.ok || !body.job) throw new Error(body.error || "Could not queue the packet");
+        await pollJob(body.job.id, title);
+        return;
+      } catch (err) {
+        setJob({ title, log: [], pct: 0, error: (err as Error).message || "Direct upload failed" });
+        return;
+      }
+    }
+    const fd = new FormData();
     for (const f of prepared) fd.append("files", f);
     fd.set("visibility", vis);
     if (Object.keys(meta).length) fd.set("meta", JSON.stringify(meta));
-    setJob({ title, log: ["Uploading"], pct: 1 });
     if (isNew) {
       fd.set("name", title);
       if (subtitle.trim()) fd.set("subtitle", subtitle.trim());
@@ -214,7 +272,7 @@ export function SourcesPanel({
         <>
       <div>
         <div className="flex items-baseline justify-between">
-          <div className="text-xs font-medium uppercase tracking-[0.2em] text-dim">{isNew ? "New story" : "General"}</div>
+          <div className="text-xs font-medium uppercase tracking-[0.2em] text-dim">{isNew ? "New package" : "General"}</div>
           {savedMeta !== "idle" && <span className="text-[10px] text-dim">{savedMeta === "saving" ? "Saving" : "Saved"}</span>}
         </div>
         <div className="mt-2 space-y-2">
@@ -248,7 +306,7 @@ export function SourcesPanel({
       <div>
         <div className="text-xs font-medium uppercase tracking-[0.2em] text-dim">Sources</div>
         <p className="mt-1 text-xs leading-relaxed text-mist">
-          {isNew ? "Upload the documents, spreadsheets or photos for this story. Places and dates are read from the files." : "The files this story is built from. Adding a file adds its events to the map; removing one removes them."}
+          {isNew ? "Drop EDR/ERIS radius reports, prior Phase I/II PDFs and historicals. Places, dates and listings are read from the files." : "The files this package is built from. Adding a file adds its findings to the map; removing one removes them."}
         </p>
       </div>
 
@@ -273,7 +331,7 @@ export function SourcesPanel({
       {editable && !canAdd && (
         <div className="rounded-xl border border-line px-3 py-3">
           <div className="text-sm font-medium text-fog">Build stories from your own files</div>
-          <p className="mt-0.5 text-[11px] leading-relaxed text-mist">Free includes the public loss reports. Solo adds up to three private stories of your own; Pro adds unlimited stories shared with your team.</p>
+          <p className="mt-0.5 text-[11px] leading-relaxed text-mist">Free is a limited evaluation. Solo adds up to three private Phase I packages of your own; Pro adds unlimited packages shared with your team.</p>
           <a href="/pricing" className="mt-2 inline-block rounded-lg bg-glow px-3 py-1.5 text-xs font-semibold text-ink hover:opacity-90">
             See plans
           </a>
@@ -303,7 +361,7 @@ export function SourcesPanel({
             </svg>
           </div>
           <div className="mt-2 text-sm font-medium text-fog">{isNew ? "Drop files or click to choose" : "Drop files to add, or click"}</div>
-          <div className="mt-0.5 text-[11px] text-dim">Photos, PDF, CSV, XLSX, text, Markdown, JSON</div>
+          <div className="mt-0.5 text-[11px] text-dim">{isNew ? "EDR/ERIS radius reports, prior Phase I/II PDFs and DOCX, historicals" : "PDF, DOCX, CSV, XLSX, text, Markdown, JSON, photos"}</div>
         </div>
       )}
 
@@ -435,10 +493,10 @@ export function SourcesPanel({
 
       {view === "stories" && !isNew && (
         <Link href="/studio" className="flex items-center justify-center gap-2 rounded-lg border border-dashed border-line py-2.5 text-sm text-glow hover:border-glow">
-          <span className="text-base leading-none">+</span> New story
+          <span className="text-base leading-none">+</span> New package
         </Link>
       )}
-      {view === "stories" && others.length === 0 && <div className="text-xs text-dim">No stories yet. Upload sources in General to create one.</div>}
+      {view === "stories" && others.length === 0 && <div className="text-xs text-dim">No packages yet. Upload sources in General to create one.</div>}
       {view === "stories" && others.length > 0 && (
         <div>
           <div className="flex items-baseline justify-between">

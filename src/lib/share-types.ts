@@ -36,7 +36,7 @@ export type SharedView = {
   window: [number, number];
   period?: Period;
   selectedId?: string | null;
-  filter: { timeRange: [number, number] | null; categories: string[] | null; placeContains: string | null; eventIds: string[] | null };
+  filter: { timeRange: [number, number] | null; categories: string[] | null; placeContains: string | null; eventIds: string[] | null; recClasses?: string[] | null; databases?: string[] | null };
   caption?: string | null;
   contexts: string[];
   brief?: Brief;

@@ -2,10 +2,13 @@ import { convertToModelMessages, stepCountIs, streamText, tool, type UIMessage }
 import { z } from "zod";
 import { MODELS } from "@/lib/ai/models";
 import { FocusMapInput } from "@/lib/ai/tools";
+import { describeEsaEvent, describeParcel } from "@/lib/ai/brief";
 import { loadDataset } from "@/lib/store";
 import type { Dataset, GeoEvent } from "@/lib/types";
 import { bucketLabel } from "@/lib/analysis/insights";
 import { describeForNarrative } from "@/lib/analysis/window";
+import { databaseLabel, databaseOf, distanceFromParcel, formatEventDate, parcelFromDataset, recClassOf } from "@/lib/esa/astm";
+import { citationOf } from "@/lib/esa/citations";
 import { inBounds } from "@/components/explorer-state";
 import { research, type ResearchNote } from "@/lib/ai/research";
 import type { ContextTopic } from "@/lib/types";
@@ -18,34 +21,65 @@ export const dynamic = "force-dynamic";
 
 const fmtDay = (t: number) => new Date(t).toISOString().slice(0, 10);
 
-function compactEvent(e: GeoEvent) {
-  return `${e.id}|${fmtDay(e.t)}${e.tEnd ? ".." + fmtDay(e.tEnd) : ""}|${e.category}|${e.place}|${e.title}${e.value != null ? `|${e.value}${e.unit ? " " + e.unit : ""}` : ""}`;
+function compactEvent(e: GeoEvent, ds: Dataset) {
+  const parcel = parcelFromDataset(ds);
+  return describeEsaEvent(e, parcel);
+}
+
+function eventRecord(e: GeoEvent, ds: Dataset) {
+  const parcel = parcelFromDataset(ds);
+  const dist = distanceFromParcel(e, parcel);
+  return {
+    id: e.id,
+    date: formatEventDate(e),
+    start: e.start,
+    end: e.end,
+    title: e.title,
+    place: e.place,
+    lat: e.lat,
+    lng: e.lng,
+    category: e.category,
+    recClass: recClassOf(e),
+    database: databaseLabel(databaseOf(e)),
+    distanceMiles: dist?.miles ?? e.distanceMiles ?? null,
+    direction: dist?.direction ?? e.direction ?? null,
+    page: e.page ?? null,
+    table: e.table ?? null,
+    section: e.section ?? null,
+    summary: e.summary,
+    sourceQuote: e.sourceQuote,
+    sourceFile: e.sourceFile,
+    citation: citationOf(e, ds.sources),
+  };
 }
 
 function systemPrompt(ds: Dataset, win: [number, number] | null, bbox: [number, number, number, number] | null, topics: ContextTopic[]) {
   const s = ds.summary;
   const maxInline = 400;
-  const inline = ds.events.length <= maxInline ? ds.events : [];
+  const parcel = parcelFromDataset(ds);
+  const inView = inBounds(ds.events, bbox);
+  const inline = ds.events.length <= maxInline ? inView : [];
   const insights = (ds.insights ?? []).slice(0, 15).map((i) => `- [${i.kind}] ${i.title}: ${i.detail}`).join("\n");
-  const view = win ? describeForNarrative(inBounds(ds.events, bbox), win[0], win[1], 30, 25) : null;
-  return `You are Telligis, a geographic intelligence analyst. The user is looking at an animated map of a dataset and asks you about it. Answer with facts from the data and enabled outside sources: places, dates, counts and values. State causes only when a source states them, and attribute them to that source. No hypotheses, speculation, opinions, adjectives of judgment, recommendations, suggestions or follow-up questions. Keep answers under 150 words unless asked for detail. Never invent events that are not in the data; if you need data you do not have inline, call queryEvents.
+  const view = win ? describeForNarrative(inView, win[0], win[1], 30, 25) : null;
+  return `You are Telligis, an environmental professional answering questions about an ASTM E1527-21 Phase I ESA. The user is looking at a map of regulatory listings, historical uses and adjoining properties. Answer with facts from the project records: site name, distance, direction, dates, database, REC class, and the document, page and table. Cite every listing as document · page · table, and include the event id when you have it. State causes only when a source states them, and attribute them to that source. No hypotheses, speculation, opinions, recommendations, suggestions or follow-up questions. Keep answers under 150 words unless asked for detail. Never invent listings that are not in the data; if you need records you do not have inline, call queryEvents.
 
 When the user asks to see, show, replay, animate, focus, zoom or compare something, call focusMap so the map changes. When you reference a specific subset of events, call focusMap with their ids so they are highlighted. One focusMap call per answer is usually right; put it before your prose.
-${topics.length ? `\nOutside context the user has enabled: ${topics.map((t) => `${t.label} (${t.sources.join(", ")})`).join("; ")}. When a question needs facts from outside the data (rates, policy, weather, news, an industry series), call research with a precise question naming the places and dates, then answer with the figures and cite the sources by title. Do not call research for questions the data answers.` : "\nNo outside context sources are enabled; answer from the data."}
+${topics.length ? `\nOutside context the user has enabled: ${topics.map((t) => `${t.label} (${t.sources.join(", ")})`).join("; ")}. When a question needs facts from outside the data, call research with a precise question naming the places and dates, then answer with the figures and cite the sources by title. Do not call research for questions the project records answer.` : "\nNo outside context sources are enabled; answer from the project records."}
 ${view ? `\nWhat the user is looking at right now (the selected time window${bbox ? ", inside the region the map shows" : ""}; "here", "this" and "now" refer to it). Do not move the map unless asked to:\n${view}\n` : ""}
-Dataset: "${ds.name}" with ${s.count} located, dated events from ${s.tMin != null ? fmtDay(s.tMin) : "?"} to ${s.tMax != null ? fmtDay(s.tMax) : "?"}.
+${describeParcel(parcel)}
+Project: "${ds.name}" with ${s.count} located records from ${s.tMin != null ? fmtDay(s.tMin) : "?"} to ${s.tMax != null ? fmtDay(s.tMax) : "?"}.
 Sources: ${ds.sources.map((f) => `${f.name} (${f.kind}${f.rows ? `, ${f.rows} rows` : ""})`).join("; ")}.
 Dropped during extraction: ${s.dropped.noTime} without a date, ${s.dropped.noLocation} without a location, ${s.dropped.lowConfidence} low confidence.
-Categories: ${s.categories.map((c) => `${c.name} (${c.count})`).join(", ")}.
+Databases and categories: ${s.categories.map((c) => `${c.name} (${c.count})`).join(", ")}.
 Top places: ${s.topPlaces.slice(0, 15).map((p) => `${p.name} (${p.count})`).join(", ")}.
 
-What Telligis found across the whole story (shown to the user as cards):
+What Telligis found across the project:
 ${(ds.discoveries ?? []).map((d) => `- [${d.kind}] ${d.headline}: ${d.detail}`).join("\n") || "- nothing yet"}
 
 Precomputed findings from the pattern engine (statistical, verify before asserting):
 ${insights || "- none"}
 
-${inline.length ? `All events (id|date|category|place|title|value):\n${inline.map(compactEvent).join("\n")}` : `The dataset has ${ds.events.length} events, too many to inline. Use queryEvents to retrieve what you need.`}`;
+${inline.length ? `Records in view (id | date | recClass | database | distance direction | place | title | summary | document page table | quote):\n${inline.map((e) => compactEvent(e, ds)).join("\n")}` : `The dataset has ${ds.events.length} events, too many to inline. Use queryEvents to retrieve what you need, including distance, direction, recClass, database and citations.`}`;
 }
 
 export async function POST(req: Request) {
@@ -75,15 +109,17 @@ export async function POST(req: Request) {
         inputSchema: FocusMapInput,
       }),
       queryEvents: tool({
-        description: "Search the dataset. Returns matching events (up to limit) plus counts by category and by time bucket.",
+        description: "Search the Phase I ESA records. Returns matching events with distance, direction, REC class, database and citations (up to limit) plus counts by category and by time bucket.",
         inputSchema: z.object({
-          text: z.string().nullable().describe("Case-insensitive substring to match in title, summary, place, entities or category"),
+          text: z.string().nullable().describe("Case-insensitive substring to match in title, summary, place, entities, category, database or source quote"),
           categories: z.array(z.string()).nullable(),
+          recClasses: z.array(z.string()).nullable().describe("REC, HREC, CREC, de_minimis, not_a_rec or unreviewed"),
+          databases: z.array(z.string()).nullable().describe("Database ids or labels such as lust, LUST, Sanborn"),
           placeContains: z.string().nullable(),
           from: z.string().nullable().describe("ISO date lower bound"),
           to: z.string().nullable().describe("ISO date upper bound"),
           minValue: z.number().nullable(),
-          sortBy: z.enum(["time", "value"]),
+          sortBy: z.enum(["time", "value", "distance"]),
           limit: z.number().describe("Max events to return, 1 to 200"),
         }),
         execute: async (q) => {
@@ -92,17 +128,29 @@ export async function POST(req: Request) {
           const txt = q.text?.toLowerCase();
           const pc = q.placeContains?.toLowerCase();
           const cats = q.categories?.map((c) => c.toLowerCase());
-          let list = ds.events.filter(
-            (e) =>
+          const recs = q.recClasses?.map((c) => c.toLowerCase());
+          const dbs = q.databases?.map((c) => c.toLowerCase());
+          const parcel = parcelFromDataset(ds);
+          let list = ds.events.filter((e) => {
+            const rec = recClassOf(e).toLowerCase();
+            const db = databaseOf(e).toLowerCase();
+            const dbLabel = databaseLabel(databaseOf(e)).toLowerCase();
+            return (
               e.t >= from &&
               e.t <= to &&
-              (!cats || cats.includes(e.category)) &&
+              (!cats || cats.includes(e.category.toLowerCase())) &&
+              (!recs || recs.includes(rec)) &&
+              (!dbs || dbs.includes(db) || dbs.includes(dbLabel) || dbs.includes((e.database ?? "").toLowerCase())) &&
               (!pc || e.place.toLowerCase().includes(pc)) &&
               (q.minValue == null || (e.value ?? -Infinity) >= q.minValue) &&
-              (!txt || [e.title, e.summary, e.place, e.category, ...e.entities].join(" ").toLowerCase().includes(txt)),
-          );
+              (!txt || [e.title, e.summary, e.place, e.category, e.database ?? "", e.sourceQuote, e.sourceFile, ...e.entities].join(" ").toLowerCase().includes(txt))
+            );
+          });
           const total = list.length;
           if (q.sortBy === "value") list = [...list].sort((a, b) => (b.value ?? -Infinity) - (a.value ?? -Infinity));
+          if (q.sortBy === "distance") {
+            list = [...list].sort((a, b) => (distanceFromParcel(a, parcel)?.miles ?? 99) - (distanceFromParcel(b, parcel)?.miles ?? 99));
+          }
           const byCat: Record<string, number> = {};
           const byBucket: Record<string, number> = {};
           const span = list.length ? list[list.length - 1].t - list[0].t : 0;
@@ -118,27 +166,17 @@ export async function POST(req: Request) {
             bucket: bucketLabel(bucketMs === 365 * 86400000 ? 30 * 86400000 : bucketMs) === "month" ? "month" : bucketMs === 365 * 86400000 ? "year" : "day",
             byCategory: byCat,
             byBucket,
-            events: list.slice(0, lim).map((e) => ({
-              id: e.id,
-              date: fmtDay(e.t),
-              end: e.tEnd ? fmtDay(e.tEnd) : null,
-              title: e.title,
-              place: e.place,
-              lat: e.lat,
-              lng: e.lng,
-              category: e.category,
-              value: e.value,
-              unit: e.unit,
-              summary: e.summary.slice(0, 240),
-              source: e.sourceFile,
-            })),
+            events: list.slice(0, lim).map((e) => eventRecord(e, ds)),
           };
         },
       }),
       getEvent: tool({
-        description: "Fetch the full record for one event id, including its summary, entities and source quote.",
+        description: "Fetch the full record for one event id, including distance, direction, REC class, database, source quote, page, table and citation.",
         inputSchema: z.object({ id: z.string() }),
-        execute: async ({ id }) => ds.events.find((e) => e.id === id) ?? { error: "no such event" },
+        execute: async ({ id }) => {
+          const e = ds.events.find((ev) => ev.id === id);
+          return e ? eventRecord(e, ds) : { error: "no such event" };
+        },
       }),
       ...(topics.length
         ? {

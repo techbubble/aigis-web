@@ -5,8 +5,8 @@ import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls, type UIMessage } from "ai";
 import type { FocusMapInputT } from "@/lib/ai/tools";
 import type { ContextTopic, Dataset } from "@/lib/types";
-import type { Brief, BriefSource } from "@/lib/ai/brief";
-import { Briefing } from "./Briefing";
+import type { Brief, BriefCitation, BriefSource } from "@/lib/ai/brief";
+import { Briefing, type BriefingShare } from "./Briefing";
 import { Markdown } from "./Markdown";
 import type { Filter } from "./explorer-state";
 
@@ -25,6 +25,7 @@ export function ChatPanel({
   briefInitial,
   briefFrozen,
   onBrief,
+  onCitation,
   briefKey,
   via = null,
   researchAllowed = false,
@@ -42,7 +43,9 @@ export function ChatPanel({
   // Shared-link briefing pass-through (see Briefing).
   briefInitial?: { brief: Brief; sources: BriefSource[] } | null;
   briefFrozen?: boolean;
-  onBrief?: (b: { brief: Brief; sources: BriefSource[]; sig: string } | null) => void;
+  onBrief?: (b: BriefingShare | null) => void;
+  // Citation chip click from the ESA briefing. Display-only when omitted.
+  onCitation?: (citation: BriefCitation) => void;
   // Changing it starts the briefing over, from briefInitial.
   briefKey?: number;
   // The shared link the reader came through; it grants access to the story.
@@ -106,11 +109,14 @@ export function ChatPanel({
   return (
     <div className="flex h-full flex-col">
       <div className="scroll-thin flex-1 space-y-4 overflow-auto px-4 pb-20 pt-4 md:pb-4">
-        <Briefing key={briefKey} dataset={dataset} window={win} viewBounds={viewBounds} filter={filter} contexts={contexts} onContexts={onContexts} initial={briefInitial} frozen={briefFrozen} onBrief={onBrief} via={via} researchAllowed={researchAllowed} />
+        <Briefing key={briefKey} dataset={dataset} window={win} viewBounds={viewBounds} filter={filter} contexts={contexts} onContexts={onContexts} initial={briefInitial} frozen={briefFrozen} onBrief={onBrief} onCitation={onCitation} via={via} researchAllowed={researchAllowed} />
+        {messages.length === 0 && (
+          <p className="text-xs leading-relaxed text-mist">Ask about a listing, distance, direction, REC class, or a cited document page. Answers stay inside the Phase I ESA records.</p>
+        )}
         {messages.map((m) => (
           <Message key={m.id} m={m} />
         ))}
-        {busy && messages[messages.length - 1]?.role === "user" && <div className="text-xs text-dim">Thinking</div>}
+        {busy && messages[messages.length - 1]?.role === "user" && <div className="text-xs text-dim">Reading the records</div>}
         {error && <div className="rounded border border-red-200 bg-red-50 p-2 text-xs text-red-600">{error.message}</div>}
         <div ref={bottomRef} />
       </div>

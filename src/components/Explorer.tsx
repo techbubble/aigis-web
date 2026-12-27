@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { DEFAULT_MARKER, type Dataset, type MapCamera, type MarkerStyle } from "@/lib/types";
+import { DEFAULT_MARKER, type Dataset, type GeoEvent, type MapCamera, type MarkerStyle, type RecClass, type TargetParcel } from "@/lib/types";
 import type { FocusMapInputT } from "@/lib/ai/tools";
-import { applyFilter, bboxOf, coreBbox, EMPTY_FILTER, halfWindow, rangeOf, type Filter } from "./explorer-state";
+import { applyFilter, bboxOf, coreBbox, datedEvents, EMPTY_FILTER, halfWindow, rangeOf, type Filter } from "./explorer-state";
+import { parcelFromDataset, REC_CLASS_LABEL, REC_CLASSES, type AstmRingId } from "@/lib/esa/astm";
+import { DEFAULT_RING_VISIBILITY, databaseColor, databasesIn, formatMiles, hitPaint, isEsaDataset, ringBbox } from "@/lib/map/astm-layers";
+import { TargetParcelPanel } from "./TargetParcelPanel";
 import { defaultPeriod, type Period } from "@/lib/period";
 import { MapView } from "./MapView";
 import { Timeline } from "./Timeline";
@@ -20,8 +23,13 @@ import { LookOverlay } from "./LookOverlay";
 import { useClickOutside } from "@/lib/use-click-outside";
 import { AccountMenu, type SessionUser } from "./AccountMenu";
 import { NotesLayer } from "./Notes";
+import { PriorFirmFindingsPanel } from "./PriorFirmFindingsPanel";
 import { noteVisible, type Note, type SharedView } from "@/lib/share-types";
-import type { Brief, BriefSource } from "@/lib/ai/brief";
+import type { BriefCitation } from "@/lib/ai/brief";
+import { useCitationViewer } from "./CitationViewer";
+import { ExportBriefButton } from "./ExportBriefButton";
+import type { BriefingShare } from "./Briefing";
+import type { Brief } from "@/lib/ai/brief";
 
 
 export function Explorer({
@@ -32,6 +40,7 @@ export function Explorer({
   user = null,
   library = [],
   shared = null,
+  demoBrief = null,
 }: {
   dataset: Dataset;
   defaultTheme: string;
@@ -41,15 +50,17 @@ export function Explorer({
   library?: LibraryItem[];
   // Opened from a shared link: the view to restore.
   shared?: SharedView | null;
+  // Read-only sample package: precomputed ASTM briefing, no model call.
+  demoBrief?: Brief | null;
 }) {
   const studio = mode === "studio";
   const router = useRouter();
-  // Plan features: notes, map design and outside research are Pro. The
-  // gallery's own stories (no organization) are designed by the Telligis admin.
+  // Plan features: notes, map design and outside research are Pro. Public
+  // stories (no organization) are designed by the Telligis admin.
   const pro = user?.org?.plan === "pro";
   const designAllowed = pro || !initial.org;
-  // Links to an organization's own stories are part of Pro; the public
-  // loss reports, and views opened from a link, can be shared by anyone.
+  // Links to an organization's own stories are part of Pro; public
+  // stories, and views opened from a link, can be shared by anyone.
   const canShare = !!initial.public || !initial.org || !!shared || pro || !!user?.superAdmin;
   const canAddFiles = !!user?.superAdmin || user?.org?.plan === "solo" || pro;
   // The dataset is held in state so the sources panel can swap in a fresh
@@ -80,11 +91,19 @@ export function Explorer({
   const events = useMemo(() => applyFilter(dataset, filter), [dataset, filter]);
   const range = useMemo(() => rangeOf(dataset, filter), [dataset, filter]);
   const span = range[1] - range[0];
+  const storedParcel = dataset.targetParcel && Number.isFinite(dataset.targetParcel.lat) && Number.isFinite(dataset.targetParcel.lng) ? dataset.targetParcel : null;
+  // Phase I ESA chrome is on for Studio and any story with events, so a
+  // consultant can set the subject parcel before ingest writes ESA fields.
+  const esa = studio || hasEvents || isEsaDataset(dataset) || Boolean(storedParcel);
+  const parcel = useMemo(() => storedParcel ?? (esa ? parcelFromDataset(dataset) : null), [esa, storedParcel, dataset]);
+  const [rings, setRings] = useState<Record<AstmRingId, boolean>>(DEFAULT_RING_VISIBILITY);
+  const [parcelSaving, setParcelSaving] = useState(false);
+  const [parcelError, setParcelError] = useState<string | null>(null);
 
   const [period, setPeriod] = useState<Period>(() => shared?.period ?? defaultPeriod(span, events.length));
   // The time window is the region the map shows.
   // Open on the middle half of the story.
-  const [rawWin, setWinRaw] = useState<[number, number]>(() => shared?.window ?? halfWindow(range, events));
+  const [rawWin, setWinRaw] = useState<[number, number]>(() => shared?.window ?? (demoBrief ? range : halfWindow(range, datedEvents(events))));
   const setWin = useCallback((w: [number, number]) => setWinRaw(w), []);
   const win = useMemo<[number, number]>(() => {
     const MINW = 60000;
@@ -99,7 +118,7 @@ export function Explorer({
   const [highlight, setHighlight] = useState<Set<string> | null>(() => (shared?.filter.eventIds ? new Set(shared.filter.eventIds) : null));
   const [caption, setCaption] = useState<string | null>(shared?.caption ?? null);
   // The opening frame: the core of the story, not its stray outliers.
-  const home = useMemo(() => coreBbox(dataset.events) ?? dataset.summary.bbox, [dataset.events, dataset.summary.bbox]);
+  const home = useMemo(() => (parcel ? ringBbox(parcel, 1) : coreBbox(dataset.events) ?? dataset.summary.bbox), [parcel, dataset.events, dataset.summary.bbox]);
   const [bounds, setBounds] = useState<[number, number, number, number] | null>(home);
   const [boundsKey, setBoundsKey] = useState(0);
   const [panel, setPanel] = useState<"chat" | "look" | "stories" | "sources">(studio ? "sources" : "chat");
@@ -184,10 +203,13 @@ export function Explorer({
   };
 
   // Sharing: the view as it stands, with the briefing if one is finished.
-  const lastBrief = useRef<{ brief: Brief; sources: BriefSource[]; sig: string } | null>(null);
-  const onBrief = useCallback((b: { brief: Brief; sources: BriefSource[]; sig: string } | null) => {
+  const lastBrief = useRef<BriefingShare | null>(null);
+  const [exportShare, setExportShare] = useState<BriefingShare | null>(demoBrief ? { brief: demoBrief, sources: [], sig: "demo" } : null);
+  const onBrief = useCallback((b: BriefingShare | null) => {
     lastBrief.current = b;
+    setExportShare(b);
   }, []);
+  const { openCitation, viewer: citationViewer } = useCitationViewer(dataset.sources);
   const [sharing, setSharing] = useState(false);
   const [shareUrl, setShareUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -250,6 +272,8 @@ export function Explorer({
         categories: f.categories && f.categories.length ? f.categories.map((c) => c.toLowerCase()) : null,
         placeContains: f.placeContains || null,
         eventIds: f.eventIds && f.eventIds.length ? f.eventIds : null,
+        recClasses: filter.recClasses ?? null,
+        databases: filter.databases ?? null,
       };
       setFilter(nf);
       setPinned(false);
@@ -269,7 +293,7 @@ export function Explorer({
       setWin([r[0], r[1]]);
       if (focusList.length === 1) setSelectedId(focusList[0].id);
     },
-    [dataset, setWin],
+    [dataset, setWin, filter.recClasses, filter.databases],
   );
 
   const reset = () => {
@@ -278,12 +302,36 @@ export function Explorer({
     setHighlight(null);
     setCaption(null);
     setSelectedId(null);
-    const tMin = dataset.summary.tMin ?? 0;
-    const np = defaultPeriod((dataset.summary.tMax ?? tMin) - tMin, dataset.events.length);
+    const r = rangeOf(dataset, EMPTY_FILTER);
+    const np = defaultPeriod(r[1] - r[0], dataset.events.length);
     setPeriod(np);
     setBounds(home);
     setBoundsKey((k) => k + 1);
-    setWin(halfWindow([tMin, dataset.summary.tMax ?? tMin + 1], dataset.events));
+    setWin(halfWindow(r, datedEvents(dataset.events)));
+  };
+
+  const saveParcel = async (next: TargetParcel) => {
+    if (!editable || !dataset.id || parcelSaving) return;
+    setParcelSaving(true);
+    setParcelError(null);
+    try {
+      const res = await fetch(`/api/datasets/${dataset.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ targetParcel: next }) });
+      if (!res.ok) {
+        const j = (await res.json().catch(() => ({}))) as { error?: string };
+        setParcelError(j.error || "Could not save the parcel.");
+        return;
+      }
+      setDataset((d) => ({ ...d, targetParcel: next }));
+      setBounds(ringBbox(next, 1));
+      setBoundsKey((k) => k + 1);
+    } finally {
+      setParcelSaving(false);
+    }
+  };
+
+  const applyEsaFilter = (next: Filter) => {
+    setPinned(false);
+    setFilter(next);
   };
 
   const ask = (q: string) => {
@@ -384,7 +432,8 @@ export function Explorer({
   const shownNotes = notesOn ? [...myNotes, ...sharedNotes].filter((n) => n.id === openNote || noteVisible(n, pFrom, pTo)) : [];
   const noteCount = myNotes.length + sharedNotes.length;
 
-  const filtered = filter !== EMPTY_FILTER && (filter.timeRange || filter.categories || filter.placeContains || filter.eventIds);
+  const filtered = Boolean(filter.timeRange || filter.categories || filter.placeContains || filter.eventIds || filter.recClasses?.length || filter.databases?.length);
+  const selectedHit = selected && parcel ? hitPaint(selected, parcel) : null;
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [switcherOpen, setSwitcherOpen] = useState(false);
@@ -431,6 +480,9 @@ export function Explorer({
           boundsKey={boundsKey}
           mapStyle={mapStyle}
           marker={marker}
+          parcel={parcel}
+          rings={rings}
+          colorByDatabase={esa}
           onSelect={setSelectedId}
           onViewBounds={setViewBounds}
           onCamera={setCamera}
@@ -501,7 +553,7 @@ export function Explorer({
                 </ul>
                 {studio && (
                   <Link href="/studio" onClick={() => setSwitcherOpen(false)} className="mt-1 flex items-center gap-2 rounded-lg border-t border-line px-2.5 py-2 text-sm text-glow hover:bg-ink-3" role="menuitem">
-                    <span className="text-base leading-none">+</span> New story
+                    <span className="text-base leading-none">+</span> New package
                   </Link>
                 )}
               </div>
@@ -536,6 +588,9 @@ export function Explorer({
                 </button>
               )}
             </span>
+          )}
+          {!isNew && hasEvents && (
+            <ExportBriefButton datasetId={dataset.id} brief={exportShare?.brief ?? shared?.brief ?? null} citationFlags={exportShare?.citationFlags} via={shared?.id ?? null} />
           )}
           {!isNew && (
             <div ref={wide ? shareRef : undefined} className="relative">
@@ -600,6 +655,11 @@ export function Explorer({
               {!user ? "Sign in to add notes" : pro ? "Add a note" : "Add a note (Pro)"}
             </button>
           )}
+          {!isNew && hasEvents && exportShare?.brief && (
+            <div className="px-1 py-1">
+              <ExportBriefButton datasetId={dataset.id} brief={exportShare.brief} citationFlags={exportShare.citationFlags} via={shared?.id ?? null} />
+            </div>
+          )}
           {noteCount > 0 && (
             <button onClick={() => (setNotesOn((v) => !v), setMenuOpen(false))} className="w-full rounded-lg px-3 py-2 text-left text-sm text-mist hover:bg-ink-3 hover:text-fog">
               {notesOn ? "Hide" : "Show"} notes ({noteCount})
@@ -663,7 +723,55 @@ export function Explorer({
         </div>
       )}
 
-      <DetailPanel event={selected} color={markerColor} onClose={() => setSelectedId(null)} onAsk={ask} />
+      {(studio || parcel || esa) && (
+        <div className={`absolute z-20 flex max-h-[42vh] flex-col gap-2 overflow-auto ${wide && selected ? "left-[392px]" : "left-3"} top-[7.25rem] md:top-16`}>
+          <TargetParcelPanel
+            parcel={parcel}
+            stored={Boolean(storedParcel)}
+            editable={studio && editable && !isNew}
+            camera={camera}
+            rings={rings}
+            onRings={setRings}
+            onSave={saveParcel}
+            saving={parcelSaving}
+            error={parcelError}
+          />
+          {esa && hasEvents && <EsaFilters events={dataset.events} filter={filter} onFilter={applyEsaFilter} />}
+          {selectedHit && selected && (
+            <div className="pointer-events-none w-[min(100%,320px)] rounded-xl border border-line bg-ink/90 px-3 py-2 text-xs text-fog shadow-lg backdrop-blur">
+              <span className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ background: selectedHit.color }} />
+              {selectedHit.databaseLabel}
+              {selectedHit.miles != null && selectedHit.direction ? ` · ${formatMiles(selectedHit.miles)} ${selectedHit.direction}` : ""}
+              {` · ${REC_CLASS_LABEL[selectedHit.recClass]}`}
+            </div>
+          )}
+          {(dataset.orphans?.length ?? 0) > 0 && (
+            <div className="pointer-events-auto w-[min(100%,320px)] rounded-xl border border-line bg-ink/95 p-3 text-xs shadow-lg backdrop-blur">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-dim">Orphan sites</div>
+              <ul className="mt-1.5 space-y-1.5">
+                {dataset.orphans!.map((o) => (
+                  <li key={o.id}>
+                    <button
+                      type="button"
+                      className="text-left text-fog hover:text-glow"
+                      onClick={() => openCitation({ document: o.sourceFile, page: o.page, table: o.table, section: o.section, quote: o.sourceQuote, docId: o.docId })}
+                    >
+                      {o.title}
+                      {o.page != null ? ` · p. ${o.page}` : ""}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+
+      <DetailPanel event={selected} color={markerColor} onClose={() => setSelectedId(null)} onAsk={ask} sources={dataset.sources} />
+      {citationViewer}
+      {selected && ((user?.org && !shared) || dataset.id === "demo-phase-i") && (
+        <PriorFirmFindingsPanel lat={selected.lat} lng={selected.lng} place={selected.place} storyId={dataset.id || undefined} demo={dataset.id === "demo-phase-i"} onCitation={openCitation} />
+      )}
 
       {/* Right panel */}
       <aside
@@ -705,9 +813,10 @@ export function Explorer({
                 onFocus={focus}
                 handleRef={chatRef}
                 onBusy={setChatBusy}
-                briefInitial={shared?.brief ? { brief: shared.brief, sources: shared.sources ?? [] } : null}
-                briefFrozen={pinned}
+                briefInitial={shared?.brief ? { brief: shared.brief, sources: shared.sources ?? [] } : demoBrief ? { brief: demoBrief, sources: [] } : null}
+                briefFrozen={pinned || !!demoBrief}
                 onBrief={onBrief}
+                onCitation={(c: BriefCitation) => openCitation(c)}
                 briefKey={briefKey}
                 via={shared?.id ?? null}
                 researchAllowed={pro}
@@ -831,6 +940,64 @@ function subscribeWide(cb: () => void) {
   const mq = window.matchMedia("(min-width: 768px)");
   mq.addEventListener("change", cb);
   return () => mq.removeEventListener("change", cb);
+}
+
+function EsaFilters({ events, filter, onFilter }: { events: GeoEvent[]; filter: Filter; onFilter: (next: Filter) => void }) {
+  const recs = filter.recClasses ?? null;
+  const dbs = filter.databases ?? null;
+  const databases = databasesIn(events);
+
+  const toggleRec = (id: RecClass) => {
+    const cur = recs ?? [];
+    const next = recs == null ? [id] : cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
+    onFilter({ ...filter, recClasses: next.length ? next : null });
+  };
+  const toggleDb = (id: string) => {
+    const cur = dbs ?? [];
+    const next = dbs == null ? [id] : cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
+    onFilter({ ...filter, databases: next.length ? next : null });
+  };
+
+  return (
+    <div className="pointer-events-auto w-[min(100%,320px)] rounded-xl border border-line bg-ink/90 p-3 shadow-lg backdrop-blur">
+      <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-dim">Finding class</div>
+      <div className="mt-1.5 flex flex-wrap gap-1">
+        <FilterChip active={recs == null} onClick={() => onFilter({ ...filter, recClasses: null })}>
+          All
+        </FilterChip>
+        {REC_CLASSES.map((id) => (
+          <FilterChip key={id} active={recs != null && recs.includes(id)} onClick={() => toggleRec(id)}>
+            {REC_CLASS_LABEL[id]}
+          </FilterChip>
+        ))}
+      </div>
+      {databases.length > 0 && (
+        <>
+          <div className="mt-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-dim">Database</div>
+          <div className="mt-1.5 flex max-h-28 flex-wrap gap-1 overflow-auto">
+            <FilterChip active={dbs == null} onClick={() => onFilter({ ...filter, databases: null })}>
+              All
+            </FilterChip>
+            {databases.map((d) => (
+              <FilterChip key={d.id} active={dbs != null && dbs.includes(d.id)} onClick={() => toggleDb(d.id)} color={databaseColor(d.id)}>
+                {d.label}
+                <span className="ml-1 font-mono text-[9px] opacity-70">{d.count}</span>
+              </FilterChip>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function FilterChip({ active, onClick, children, color }: { active: boolean; onClick: () => void; children: React.ReactNode; color?: string }) {
+  return (
+    <button onClick={onClick} className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] ${active ? "border-glow bg-glow/10 text-fog" : "border-line text-mist hover:text-fog"}`}>
+      {color && <span className="mr-1 h-1.5 w-1.5 rounded-full" style={{ background: color }} />}
+      {children}
+    </button>
+  );
 }
 
 

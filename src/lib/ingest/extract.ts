@@ -15,22 +15,37 @@ Rules:
 - Value/unit: the main quantity if the event has one (cases, deaths, USD, MW, tons, Mw magnitude, attendees).
 - sourceQuote: a verbatim excerpt under 200 characters.
 - Confidence reflects location AND time certainty.
-- Do not invent events. If the text has none, return an empty list and explain in notes.`;
+- Do not invent events. If the text has none, return an empty list and explain in notes.
+- Citation: copy the 1-based page number, section header and table name from the chunk header or the page itself. Never invent a page.
+- ESA packets (EDR / ERIS / Phase I): keep historical dry cleaners, LUST, spills, Sanborn occupants and city-directory listings even when only a year is known or the date is missing. Set datePrecision to exact, month, year or unknown. Do not drop a finding because it is undated.
+- finding: REC, HREC, CREC, de_minimis, not_a_rec or unreviewed. Default unreviewed.
+- database: LUST, spills, dry_cleaner, sanborn, city_directory, ust, rcra, or the heading as written.
+- distanceMi and direction: from the subject property when the packet states them.`;
 
-export async function extractFromText(text: string, context: { fileName: string; docDate?: string }): Promise<ExtractionResult> {
+export type ExtractContext = {
+  fileName: string;
+  docDate?: string;
+  page?: number | null;
+  section?: string | null;
+  table?: string | null;
+  database?: string | null;
+};
+
+export async function extractFromText(text: string, context: ExtractContext): Promise<ExtractionResult> {
   const { output } = await generateText({
     model: MODELS.extract,
     system: EXTRACT_SYSTEM,
     output: Output.object({ schema: ExtractionResultSchema }),
-    prompt: `Source file: ${context.fileName}${context.docDate ? `\nDocument date: ${context.docDate}` : ""}\n\n<source>\n${text}\n</source>`,
+    prompt: `Source file: ${context.fileName}${context.docDate ? `\nDocument date: ${context.docDate}` : ""}${citeLine(context)}\n\n<source>\n${text}\n</source>`,
     temperature: 0.1,
     // Low reasoning keeps recall while keeping each chunk to seconds.
     reasoning: "low",
   });
-  return output;
+  return stampCitations(output, context);
 }
 
-export async function extractFromImage(data: Uint8Array, mediaType: string, context: { fileName: string }): Promise<ExtractionResult> {
+export async function extractFromImage(data: Uint8Array, mediaType: string, context: ExtractContext): Promise<ExtractionResult> {
+  const pageBit = context.page != null ? ` This is page ${context.page} of the source document.` : "";
   const { output } = await generateText({
     model: MODELS.extract,
     system: EXTRACT_SYSTEM,
@@ -41,7 +56,7 @@ export async function extractFromImage(data: Uint8Array, mediaType: string, cont
         content: [
           {
             type: "text",
-            text: `Source image: ${context.fileName}. This may be a photo, a scanned document, a chart, a map, a screenshot or a table. Read all text and visual cues (signage, captions, map labels, axis labels, legends) and extract located, dated events.`,
+            text: `Source image: ${context.fileName}.${pageBit}${citeLine(context)} This may be a photo, a scanned document, a chart, a map (including a Sanborn fire-insurance map), a screenshot or a table. Read all text and visual cues (signage, captions, map labels, axis labels, legends, occupant names) and extract located events. Keep historical occupants even when the year is the only date, or when no date is printed.`,
           },
           { type: "file", mediaType, data },
         ],
@@ -50,7 +65,32 @@ export async function extractFromImage(data: Uint8Array, mediaType: string, cont
     temperature: 0.1,
     reasoning: "low",
   });
-  return output;
+  return stampCitations(output, context);
+}
+
+function citeLine(context: ExtractContext): string {
+  const bits = [
+    context.page != null ? `page ${context.page}` : "",
+    context.section ? `section: ${context.section}` : "",
+    context.table ? `table: ${context.table}` : "",
+    context.database ? `database: ${context.database}` : "",
+  ].filter(Boolean);
+  return bits.length ? `\nCitation context: ${bits.join(" | ")}` : "";
+}
+
+export function stampCitations(result: ExtractionResult, context: ExtractContext): ExtractionResult {
+  return {
+    ...result,
+    events: result.events.map((e) => ({
+      ...e,
+      page: e.page ?? context.page ?? null,
+      section: e.section ?? context.section ?? null,
+      table: e.table ?? context.table ?? null,
+      database: e.database ?? context.database ?? null,
+      finding: e.finding ?? "unreviewed",
+      datePrecision: e.datePrecision ?? null,
+    })),
+  };
 }
 
 export async function inferTableMapping(fileName: string, headers: string[], sample: Row[]): Promise<TableMapping> {
