@@ -8,6 +8,8 @@
     "build": "pnpm copy:worker && next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --import tsx --test src/lib/esa/verify.test.ts src/lib/esa/astm.test.ts",
+    "typecheck": "tsc --noEmit",
     "copy:worker": "cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs node_modules/maplibre-gl/dist/maplibre-gl-shared.mjs public/"
   },
   "dependencies": {
@@ -45,6 +47,7 @@
     "eslint-config-next": "16.4.3",
     "playwright": "^1.64.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   },
   "packageManager": "pnpm@11.22.0"

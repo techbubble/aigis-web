@@ -86,6 +86,28 @@ export type GeoEvent = {
   geocoder: "source" | "model" | "photon" | "nominatim" | "exif";
   // Present when the event was derived from a photo.
   media?: EventMedia;
+  // Phase I ESA fields. All optional so older stories and the ingest PR merge cleanly.
+  recClass?: RecClass;
+  database?: string;
+  page?: number | null;
+  table?: string | null;
+  section?: string | null;
+  docId?: string;
+  undated?: boolean;
+  yearOnly?: boolean;
+  distanceMiles?: number | null;
+  direction?: string | null;
+};
+
+// ASTM E1527-21 finding class. unreviewed is the default until a professional classifies the hit.
+export type RecClass = "REC" | "HREC" | "CREC" | "de_minimis" | "not_a_rec" | "unreviewed";
+
+// The parcel a Phase I ESA is written about. The map centers on it and ASTM rings are drawn from it.
+export type TargetParcel = {
+  address?: string;
+  parcelId?: string;
+  lat: number;
+  lng: number;
 };
 
 export type EventMedia = {
@@ -110,6 +132,8 @@ export type SourceFile = {
   docId?: string;
   visibility?: Visibility;
   uploadedBy?: string;
+  // True when the original bytes were stored and /api/documents/:id/file can serve them.
+  fileStored?: boolean;
 };
 
 // Who may see a document: the person who added it, their organization, or everyone.
@@ -166,6 +190,8 @@ export type Dataset = {
   composed?: boolean;
   rule?: "organization";
   discoveryKey?: string;
+  // Subject property of a Phase I ESA story. Optional so existing stories keep loading.
+  targetParcel?: TargetParcel;
   // Set when loaded: the documents changed since the discoveries were written.
   stale?: boolean;
 };
