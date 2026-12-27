@@ -3,11 +3,11 @@
 import { useRef, useState } from "react";
 import type { Dataset } from "@/lib/types";
 
-const REGIONS = ["Hurricane", "Flood", "Wildfire", "Hail", "Tornado", "Catastrophes"];
+const REGIONS = ["Phase I", "REC", "Historical", "Regulatory"];
 const field = "w-full rounded-lg border border-line bg-ink-2/60 px-3 py-2 text-sm outline-none focus:border-glow";
 
-// Superusers: whether the story is public (listed in Loss Reports and open
-// to everyone) and the card it is listed with: region, blurb and cover.
+// Superusers: whether the package is public (listed as a Phase I example and
+// open to everyone) and the card it is listed with: category, blurb and cover.
 export function PublishPanel({ dataset, onChanged }: { dataset: Dataset; onChanged: (ds: Dataset) => void }) {
   const [region, setRegion] = useState(dataset.region ?? "");
   const [blurb, setBlurb] = useState(dataset.blurb ?? "");
@@ -39,13 +39,13 @@ export function PublishPanel({ dataset, onChanged }: { dataset: Dataset; onChang
   return (
     <div>
       <div className="flex items-baseline justify-between">
-        <div className="text-xs font-medium uppercase tracking-[0.2em] text-dim">Loss Reports</div>
+        <div className="text-xs font-medium uppercase tracking-[0.2em] text-dim">Public example</div>
         {state !== "idle" && <span className={`text-[10px] ${state === "error" ? "text-rose-600" : "text-dim"}`}>{state === "saving" ? "Saving" : state === "saved" ? "Saved" : "Not saved"}</span>}
       </div>
       <label className="mt-2 flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-line px-3 py-2">
         <span>
           <span className="block text-sm font-medium text-fog">Public</span>
-          <span className="block text-[11px] text-dim">{dataset.public ? (dataset.cover || dataset.id.startsWith("sample-") ? "Listed in Loss Reports and open to everyone." : "Open to everyone. Add a cover image to list it in Loss Reports.") : "Only its organization can open it."}</span>
+          <span className="block text-[11px] text-dim">{dataset.public ? (dataset.cover ? "Listed as a public Phase I example and open to everyone." : "Open to everyone. Add a cover image to list it as a public example.") : "Only its organization can open it."}</span>
         </span>
         <input type="checkbox" checked={!!dataset.public} onChange={(e) => void patch({ public: e.target.checked })} className="h-4 w-4 accent-[var(--color-glow)]" />
       </label>
@@ -55,8 +55,8 @@ export function PublishPanel({ dataset, onChanged }: { dataset: Dataset; onChang
           value={region}
           onChange={(e) => setRegion(e.target.value)}
           onBlur={() => region !== (dataset.region ?? "") && void patch({ region })}
-          placeholder="Peril"
-          aria-label="Peril"
+          placeholder="Category"
+          aria-label="Category"
           className={field}
         />
         <datalist id="publish-regions">
@@ -69,7 +69,7 @@ export function PublishPanel({ dataset, onChanged }: { dataset: Dataset; onChang
           onChange={(e) => setBlurb(e.target.value)}
           onBlur={() => blurb !== (dataset.blurb ?? "") && void patch({ blurb })}
           rows={3}
-          placeholder="Card text: what the story covers, places and years"
+          placeholder="Card text: target parcel, records reviewed, and years"
           aria-label="Card text"
           className={field}
         />

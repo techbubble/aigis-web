@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   },
   // Cover images of public stories are stored in Blob.
   images: { remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }] },
-  serverExternalPackages: ["unpdf", "xlsx", "exifr", "sharp", "@react-pdf/renderer"],
+  serverExternalPackages: ["unpdf", "xlsx", "exifr", "sharp"],
   // Shared-view preview images load Geist from assets/fonts.
   outputFileTracingIncludes: {
     "/s/[id]/image": ["./assets/fonts/*.ttf"],
