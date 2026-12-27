@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { DEFAULT_MARKER, type Dataset, type MapCamera, type MarkerStyle } from "@/lib/types";
+import { DEFAULT_MARKER, type Dataset, type GeoEvent, type MapCamera, type MarkerStyle, type RecClass, type TargetParcel } from "@/lib/types";
 import type { FocusMapInputT } from "@/lib/ai/tools";
-import { applyFilter, bboxOf, coreBbox, EMPTY_FILTER, halfWindow, rangeOf, type Filter } from "./explorer-state";
+import { applyFilter, bboxOf, coreBbox, datedEvents, EMPTY_FILTER, halfWindow, rangeOf, type Filter } from "./explorer-state";
+import { parcelFromDataset, REC_CLASS_LABEL, REC_CLASSES, type AstmRingId } from "@/lib/esa/astm";
+import { DEFAULT_RING_VISIBILITY, databaseColor, databasesIn, formatMiles, hitPaint, isEsaDataset, ringBbox } from "@/lib/map/astm-layers";
+import { TargetParcelPanel } from "./TargetParcelPanel";
 import { defaultPeriod, type Period } from "@/lib/period";
 import { MapView } from "./MapView";
 import { Timeline } from "./Timeline";
@@ -80,11 +83,17 @@ export function Explorer({
   const events = useMemo(() => applyFilter(dataset, filter), [dataset, filter]);
   const range = useMemo(() => rangeOf(dataset, filter), [dataset, filter]);
   const span = range[1] - range[0];
+  const storedParcel = dataset.targetParcel && Number.isFinite(dataset.targetParcel.lat) && Number.isFinite(dataset.targetParcel.lng) ? dataset.targetParcel : null;
+  const esa = isEsaDataset(dataset) || Boolean(storedParcel);
+  const parcel = useMemo(() => (esa ? storedParcel ?? parcelFromDataset(dataset) : storedParcel), [esa, storedParcel, dataset]);
+  const [rings, setRings] = useState<Record<AstmRingId, boolean>>(DEFAULT_RING_VISIBILITY);
+  const [parcelSaving, setParcelSaving] = useState(false);
+  const [parcelError, setParcelError] = useState<string | null>(null);
 
   const [period, setPeriod] = useState<Period>(() => shared?.period ?? defaultPeriod(span, events.length));
   // The time window is the region the map shows.
   // Open on the middle half of the story.
-  const [rawWin, setWinRaw] = useState<[number, number]>(() => shared?.window ?? halfWindow(range, events));
+  const [rawWin, setWinRaw] = useState<[number, number]>(() => shared?.window ?? halfWindow(range, datedEvents(events)));
   const setWin = useCallback((w: [number, number]) => setWinRaw(w), []);
   const win = useMemo<[number, number]>(() => {
     const MINW = 60000;
@@ -99,7 +108,7 @@ export function Explorer({
   const [highlight, setHighlight] = useState<Set<string> | null>(() => (shared?.filter.eventIds ? new Set(shared.filter.eventIds) : null));
   const [caption, setCaption] = useState<string | null>(shared?.caption ?? null);
   // The opening frame: the core of the story, not its stray outliers.
-  const home = useMemo(() => coreBbox(dataset.events) ?? dataset.summary.bbox, [dataset.events, dataset.summary.bbox]);
+  const home = useMemo(() => (parcel ? ringBbox(parcel, 1) : coreBbox(dataset.events) ?? dataset.summary.bbox), [parcel, dataset.events, dataset.summary.bbox]);
   const [bounds, setBounds] = useState<[number, number, number, number] | null>(home);
   const [boundsKey, setBoundsKey] = useState(0);
   const [panel, setPanel] = useState<"chat" | "look" | "stories" | "sources">(studio ? "sources" : "chat");
@@ -250,6 +259,8 @@ export function Explorer({
         categories: f.categories && f.categories.length ? f.categories.map((c) => c.toLowerCase()) : null,
         placeContains: f.placeContains || null,
         eventIds: f.eventIds && f.eventIds.length ? f.eventIds : null,
+        recClasses: filter.recClasses ?? null,
+        databases: filter.databases ?? null,
       };
       setFilter(nf);
       setPinned(false);
@@ -269,7 +280,7 @@ export function Explorer({
       setWin([r[0], r[1]]);
       if (focusList.length === 1) setSelectedId(focusList[0].id);
     },
-    [dataset, setWin],
+    [dataset, setWin, filter.recClasses, filter.databases],
   );
 
   const reset = () => {
@@ -278,12 +289,36 @@ export function Explorer({
     setHighlight(null);
     setCaption(null);
     setSelectedId(null);
-    const tMin = dataset.summary.tMin ?? 0;
-    const np = defaultPeriod((dataset.summary.tMax ?? tMin) - tMin, dataset.events.length);
+    const r = rangeOf(dataset, EMPTY_FILTER);
+    const np = defaultPeriod(r[1] - r[0], dataset.events.length);
     setPeriod(np);
     setBounds(home);
     setBoundsKey((k) => k + 1);
-    setWin(halfWindow([tMin, dataset.summary.tMax ?? tMin + 1], dataset.events));
+    setWin(halfWindow(r, datedEvents(dataset.events)));
+  };
+
+  const saveParcel = async (next: TargetParcel) => {
+    if (!editable || !dataset.id || parcelSaving) return;
+    setParcelSaving(true);
+    setParcelError(null);
+    try {
+      const res = await fetch(`/api/datasets/${dataset.id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ targetParcel: next }) });
+      if (!res.ok) {
+        const j = (await res.json().catch(() => ({}))) as { error?: string };
+        setParcelError(j.error || "Could not save the parcel.");
+        return;
+      }
+      setDataset((d) => ({ ...d, targetParcel: next }));
+      setBounds(ringBbox(next, 1));
+      setBoundsKey((k) => k + 1);
+    } finally {
+      setParcelSaving(false);
+    }
+  };
+
+  const applyEsaFilter = (next: Filter) => {
+    setPinned(false);
+    setFilter(next);
   };
 
   const ask = (q: string) => {
@@ -384,7 +419,8 @@ export function Explorer({
   const shownNotes = notesOn ? [...myNotes, ...sharedNotes].filter((n) => n.id === openNote || noteVisible(n, pFrom, pTo)) : [];
   const noteCount = myNotes.length + sharedNotes.length;
 
-  const filtered = filter !== EMPTY_FILTER && (filter.timeRange || filter.categories || filter.placeContains || filter.eventIds);
+  const filtered = Boolean(filter.timeRange || filter.categories || filter.placeContains || filter.eventIds || filter.recClasses?.length || filter.databases?.length);
+  const selectedHit = selected && parcel ? hitPaint(selected, parcel) : null;
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [switcherOpen, setSwitcherOpen] = useState(false);
@@ -431,6 +467,9 @@ export function Explorer({
           boundsKey={boundsKey}
           mapStyle={mapStyle}
           marker={marker}
+          parcel={parcel}
+          rings={rings}
+          colorByDatabase={esa}
           onSelect={setSelectedId}
           onViewBounds={setViewBounds}
           onCamera={setCamera}
@@ -663,6 +702,31 @@ export function Explorer({
         </div>
       )}
 
+      {(studio || parcel || esa) && (
+        <div className={`absolute z-20 flex flex-col gap-2 ${wide && selected ? "left-[392px]" : "left-3"} top-[7.25rem] md:top-16`}>
+          <TargetParcelPanel
+            parcel={parcel}
+            stored={Boolean(storedParcel)}
+            editable={studio && editable && !isNew}
+            camera={camera}
+            rings={rings}
+            onRings={setRings}
+            onSave={saveParcel}
+            saving={parcelSaving}
+            error={parcelError}
+          />
+          {esa && hasEvents && <EsaFilters events={dataset.events} filter={filter} onFilter={applyEsaFilter} />}
+          {selectedHit && selected && (
+            <div className="pointer-events-none w-[min(100%,320px)] rounded-xl border border-line bg-ink/90 px-3 py-2 text-xs text-fog shadow-lg backdrop-blur">
+              <span className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ background: selectedHit.color }} />
+              {selectedHit.databaseLabel}
+              {selectedHit.miles != null && selectedHit.direction ? ` · ${formatMiles(selectedHit.miles)} ${selectedHit.direction}` : ""}
+              {` · ${REC_CLASS_LABEL[selectedHit.recClass]}`}
+            </div>
+          )}
+        </div>
+      )}
+
       <DetailPanel event={selected} color={markerColor} onClose={() => setSelectedId(null)} onAsk={ask} />
 
       {/* Right panel */}
@@ -831,6 +895,64 @@ function subscribeWide(cb: () => void) {
   const mq = window.matchMedia("(min-width: 768px)");
   mq.addEventListener("change", cb);
   return () => mq.removeEventListener("change", cb);
+}
+
+function EsaFilters({ events, filter, onFilter }: { events: GeoEvent[]; filter: Filter; onFilter: (next: Filter) => void }) {
+  const recs = filter.recClasses ?? null;
+  const dbs = filter.databases ?? null;
+  const databases = databasesIn(events);
+
+  const toggleRec = (id: RecClass) => {
+    const cur = recs ?? [];
+    const next = recs == null ? [id] : cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
+    onFilter({ ...filter, recClasses: next.length ? next : null });
+  };
+  const toggleDb = (id: string) => {
+    const cur = dbs ?? [];
+    const next = dbs == null ? [id] : cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
+    onFilter({ ...filter, databases: next.length ? next : null });
+  };
+
+  return (
+    <div className="pointer-events-auto w-[min(100%,320px)] rounded-xl border border-line bg-ink/90 p-3 shadow-lg backdrop-blur">
+      <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-dim">Finding class</div>
+      <div className="mt-1.5 flex flex-wrap gap-1">
+        <FilterChip active={recs == null} onClick={() => onFilter({ ...filter, recClasses: null })}>
+          All
+        </FilterChip>
+        {REC_CLASSES.map((id) => (
+          <FilterChip key={id} active={recs != null && recs.includes(id)} onClick={() => toggleRec(id)}>
+            {REC_CLASS_LABEL[id]}
+          </FilterChip>
+        ))}
+      </div>
+      {databases.length > 0 && (
+        <>
+          <div className="mt-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-dim">Database</div>
+          <div className="mt-1.5 flex max-h-28 flex-wrap gap-1 overflow-auto">
+            <FilterChip active={dbs == null} onClick={() => onFilter({ ...filter, databases: null })}>
+              All
+            </FilterChip>
+            {databases.map((d) => (
+              <FilterChip key={d.id} active={dbs != null && dbs.includes(d.id)} onClick={() => toggleDb(d.id)} color={databaseColor(d.id)}>
+                {d.label}
+                <span className="ml-1 font-mono text-[9px] opacity-70">{d.count}</span>
+              </FilterChip>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function FilterChip({ active, onClick, children, color }: { active: boolean; onClick: () => void; children: React.ReactNode; color?: string }) {
+  return (
+    <button onClick={onClick} className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] ${active ? "border-glow bg-glow/10 text-fog" : "border-line text-mist hover:text-fog"}`}>
+      {color && <span className="mr-1 h-1.5 w-1.5 rounded-full" style={{ background: color }} />}
+      {children}
+    </button>
+  );
 }
 
 
