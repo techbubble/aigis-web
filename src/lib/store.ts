@@ -1,9 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { Dataset } from "./types";
-import { DEFAULT_MARKER } from "./types";
-import { LOOKS } from "./gallery/looks";
-import { SAMPLES, sampleById } from "./samples";
 import { sql } from "./db";
 import { superusers } from "./auth";
 import { detectInsights, summarize } from "./analysis/insights";
@@ -22,7 +19,7 @@ type Meta = Pick<Dataset, "id" | "name" | "createdAt" | "savedAt" | "owner" | "p
 // time it is saved, each of its files becomes a library document (its
 // organization's, or public for a public story without one, or private to its
 // owner) and the story keeps only the list. `embed` keeps the events inside
-// the story: the gallery build script writes a bundled dataset.json that way.
+// the story.
 async function moveToDocuments(ds: Dataset): Promise<Dataset> {
   const visibility = ds.public && !ds.org ? "public" : ds.org ? "organization" : "private";
   const names = [...new Set([...ds.sources.map((s) => s.name), ...ds.events.map((e) => e.sourceFile)])];
@@ -41,7 +38,7 @@ async function moveToDocuments(ds: Dataset): Promise<Dataset> {
 export async function saveDataset(input: Dataset, opts: { embed?: boolean } = {}): Promise<void> {
   const ds = !opts.embed && !input.composed ? await moveToDocuments(input) : input;
   // The index of stories lives in Postgres: an organization's list, and the
-  // public stories Loss Reports shows.
+  // public stories superusers publish.
   if (ds.org || ds.public !== undefined) {
     const accent = ds.marker?.color ?? null;
     await sql`insert into stories (id, org_id, created_by, name, event_count, position, created_at, updated_at, public, subtitle, region, blurb, cover, accent, source_count, deleted)
@@ -65,27 +62,6 @@ export async function saveDataset(input: Dataset, opts: { embed?: boolean } = {}
   await fs.writeFile(path.join(DATA_DIR, `${ds.id}.json`), body);
 }
 
-// Pre-baked sample datasets ship in the repo so demos open instantly.
-async function loadBundledSample(id: string): Promise<Dataset | null> {
-  if (!id.startsWith("sample-")) return null;
-  try {
-    const raw = await fs.readFile(path.join(process.cwd(), "public", "samples", id.slice(7), "dataset.json"), "utf8");
-    const ds = JSON.parse(raw) as Dataset;
-    const look = LOOKS[id.slice(7)];
-    const sample = sampleById(id.slice(7));
-    const seeded: Dataset = { ...ds, public: true, region: sample?.topic, blurb: sample?.blurb, cover: sample?.cover, subtitle: ds.subtitle ?? sample?.tagline };
-    return look ? { ...seeded, theme: look.theme, marker: { ...DEFAULT_MARKER, ...ds.marker, ...look.marker } } : seeded;
-  } catch {
-    return null;
-  }
-}
-
-// Gallery stories are ordinary stories seeded from the repo. Until one is
-// saved, the copy bundled in public/samples is served; once saved, the stored
-// copy is the story, edited like any other. A stored copy from before public
-// stories existed (no `public` field) only carried look and title changes, so
-// it is laid over the bundled events. A deleted gallery story leaves a
-// tombstone row so the bundled copy does not come back.
 // `viewer` is who is reading: a story made of documents shows them only the
 // events of documents they may see. Without one (the server building,
 // saving or analyzing for an editor) every document is included.
@@ -93,17 +69,7 @@ export async function loadDataset(id: string, viewer: Viewer | null = null): Pro
   if (!/^[a-zA-Z0-9_-]+$/.test(id)) return null;
   const stored = await loadStoredDataset(id);
   if (stored?.composed) return compose(stored, viewer);
-  if (stored && stored.public !== undefined) return stored;
-  const bundled = await loadBundledSample(id);
-  if (bundled && stored) {
-    const { theme, marker, name, subtitle, position, savedAt, owner, editors } = stored;
-    return { ...bundled, theme: theme ?? bundled.theme, marker: marker ?? bundled.marker, name: name ?? bundled.name, subtitle: subtitle ?? bundled.subtitle, position, savedAt: savedAt ?? bundled.savedAt, owner: owner ?? bundled.owner, editors: editors ?? bundled.editors };
-  }
-  if (bundled) {
-    const row = (await sql`select deleted from stories where id = ${id}`.catch(() => []))[0];
-    if (row?.deleted) return null;
-  }
-  return stored ?? bundled;
+  return stored;
 }
 
 async function compose(story: Dataset, viewer: Viewer | null): Promise<Dataset> {
@@ -128,33 +94,13 @@ async function compose(story: Dataset, viewer: Viewer | null): Promise<Dataset> 
 
 export type PublicStory = { id: string; name: string; subtitle: string; region: string; blurb: string; cover: string | null; accent: string; sources: number; events: number; href: string };
 
-// Loss Reports: every public story, gallery stories first in gallery order,
-// then the others newest first. A gallery story nobody has saved is listed
-// from its bundled card.
+// Public stories superusers have published, newest first.
 export async function listPublicStories(): Promise<PublicStory[]> {
-  const rows = await sql`select id, name, subtitle, region, blurb, cover, accent, source_count, event_count, public, deleted, created_at from stories where public or id like 'sample-%' order by created_at desc`.catch(() => []);
-  const byId = new Map(rows.map((r) => [r.id as string, r]));
+  const rows = await sql`select id, name, subtitle, region, blurb, cover, accent, source_count, event_count, public, deleted, created_at from stories where public order by created_at desc`.catch(() => []);
   const out: PublicStory[] = [];
-  for (const s of SAMPLES) {
-    const r = byId.get(`sample-${s.id}`);
-    if (r && (!r.public || r.deleted)) continue;
-    out.push({
-      id: `sample-${s.id}`,
-      name: (r?.name as string) || s.title,
-      subtitle: (r?.subtitle as string) || s.tagline,
-      region: (r?.region as string) || s.topic,
-      blurb: (r?.blurb as string) || s.blurb,
-      cover: (r?.cover as string) || s.cover,
-      accent: s.accent,
-      sources: r ? Number(r.source_count) || s.sources.length : s.sources.length,
-      events: r ? Number(r.event_count) : 0,
-      href: `/gallery/${s.id}`,
-    });
-  }
   for (const r of rows) {
     const id = r.id as string;
-    // A card needs a cover image; until it has one the story is public but not listed.
-    if (id.startsWith("sample-") || !r.public || r.deleted || !r.cover) continue;
+    if (!r.public || r.deleted) continue;
     out.push({ id, name: r.name as string, subtitle: (r.subtitle as string) ?? "", region: (r.region as string) || "National", blurb: (r.blurb as string) ?? "", cover: (r.cover as string) ?? null, accent: (r.accent as string) || "#1769ff", sources: Number(r.source_count), events: Number(r.event_count), href: `/view/${id}` });
   }
   return out;
@@ -191,7 +137,7 @@ export async function listStories(orgId: string): Promise<Meta[]> {
 // organizations, which the Telligis admin still owns.
 export async function listDatasets(): Promise<Meta[]> {
   const out: Meta[] = [];
-  // Samples are listed from their own cards, not here.
+  // Organization stories are listed from Postgres, not here.
   if (useBlob) {
     const { list } = await import("@vercel/blob");
     const { blobs } = await list({ prefix: `${PREFIX}/` });
@@ -221,10 +167,7 @@ export async function deleteDataset(id: string): Promise<void> {
   if (!/^[a-zA-Z0-9_-]+$/.test(id)) return;
   for (const d of await exclusiveDocs(id)) await deleteDocument(d);
   await sql`delete from story_documents where story_id = ${id}`;
-  if (id.startsWith("sample-")) {
-    await sql`insert into stories (id, created_by, name, public, deleted) values (${id}, '', ${id}, false, true)
-      on conflict (id) do update set public = false, deleted = true, updated_at = now()`;
-  } else await sql`delete from stories where id = ${id}`;
+  await sql`delete from stories where id = ${id}`;
   await sql`delete from notes where story_id = ${id}`;
   if (useBlob) {
     const { del, head } = await import("@vercel/blob");

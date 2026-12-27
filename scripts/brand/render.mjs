@@ -1,14 +1,12 @@
 // Brand assets: favicons and link-preview (Open Graph) images.
-//   node --import ./scripts/samples/register.mjs scripts/brand/render.mjs
-// Writes src/app/{icon.svg,favicon.ico,apple-icon.png,opengraph-image.jpg,twitter-image.jpg}
-// and public/samples/<id>/og.jpg for every gallery story. Renders with the
-// local Chrome through Playwright so the previews use the site's real fonts.
+//   node scripts/brand/render.mjs
+// Writes src/app/{icon.svg,favicon.ico,apple-icon.png,opengraph-image.jpg,twitter-image.jpg}.
+// Renders with the local Chrome through Playwright so the previews use the
+// site's real fonts.
 import { chromium } from "playwright";
 import sharp from "sharp";
 import { writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
-import { SAMPLES } from "../../src/lib/samples.ts";
-import { storyById } from "../../src/lib/stories.ts";
 
 const ROOT = process.cwd();
 const APP = path.join(ROOT, "src", "app");
@@ -76,14 +74,11 @@ const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link 
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">`;
 const BASE = `*{margin:0;padding:0;box-sizing:border-box}html,body{width:1200px;height:630px;overflow:hidden}body{font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}`;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const dataUrl = async (file) => `data:image/jpeg;base64,${(await readFile(file)).toString("base64")}`;
-const photo = (id) => path.join(ROOT, "public", "samples", id, "photo.jpg");
 
 // The hero globe for the site preview: the mark drawn large, mid-spin, with
 // ghost ovals trailing each axis, a few event markers and the purple dot.
 const svgUrl = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
-const topics = [...new Set(SAMPLES.map((s) => s.topic))].filter((t) => SAMPLES.some((s) => s.topic === t));
-const firstOf = (t) => SAMPLES.find((s) => s.topic === t && storyById(s.id));
+const topics = ["Phase I ESA", "Site history", "Recognized conditions"];
 
 async function homeHtml() {
   // The landing page's animation, held at one moment: the block of
@@ -95,7 +90,6 @@ async function homeHtml() {
     .replace(/ style="filter:[^"]*"/g, "")
     .replace(/<g opacity="0"><animate attributeName="opacity"[^>]*\/>\s*<circle r="6"[^]*?<\/g>/g, "");
   const crop = (vb, w, h) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}" font-family="Geist, sans-serif">${hero}</svg>`;
-  const count = SAMPLES.filter((s) => storyById(s.id)).length;
   return `<!doctype html><html><head>${FONTS}<style>${BASE}
 body{background:#fff;position:relative;color:#0f172a}
 .glow{position:absolute;border-radius:50%;filter:blur(70px)}
@@ -121,47 +115,10 @@ p{margin-top:22px;font-size:27px;line-height:1.35;color:#475569;width:560px}
 <div class="app">${crop("800 52 400 330", 380, 314)}</div>
 <div class="left">
 <div class="brand"><img src="${svgUrl(mark())}"><b>TELLIGIS</b></div>
-<h1>Geographic intelligence for <em>property insurance</em></h1>
-<p>Losses, claims and exposure on a timeline map, with a briefing for any area and period.</p>
-<div class="foot"><span class="chip n">${count} reports</span>${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+<h1>Geographic intelligence for <em>Phase I ESA</em></h1>
+<p>Site records, historical uses and recognized conditions on a timeline map, with a briefing for any area and period.</p>
+<div class="foot">${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
 </div>
-</body></html>`;
-}
-
-async function storyHtml(s, story) {
-  const hl = story.headline.length;
-  const size = hl > 78 ? 50 : hl > 58 ? 58 : 68;
-  const stats = story.highlights
-    .slice(0, 2)
-    .map((h) => `<div class="stat"><b style="font-size:${h.value.length > 10 ? 32 : 42}px">${esc(h.value)}</b><span>${esc(h.label)}</span></div>`)
-    .join("");
-  return `<!doctype html><html><head>${FONTS}<style>${BASE}
-body{background:#0b1220;color:#fff;position:relative}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,24,.94) 0%,rgba(8,12,24,.84) 42%,rgba(8,12,24,.25) 78%,rgba(8,12,24,.1) 100%)}
-.shade2{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,12,24,.7),transparent 45%)}
-.wrap{position:absolute;left:68px;top:56px;width:800px;height:518px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:13px}
-.brand img{width:44px;height:44px}
-.brand b{font-size:24px;font-weight:600;letter-spacing:.2em}
-.brand i{font-style:normal;font-size:20px;color:rgba(255,255,255,.62);margin-left:6px}
-.chip{margin-top:40px;align-self:flex-start;font-size:18px;font-weight:600;letter-spacing:.04em;padding:7px 15px;border-radius:999px;color:#fff;background:${s.accent}}
-h1{margin-top:20px;font-size:${size}px;line-height:1.04;font-weight:600;letter-spacing:-.025em;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
-.stats{margin-top:auto;display:flex;gap:16px}
-.stat{min-width:220px;max-width:340px;padding:16px 22px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px)}
-.stat b{display:block;white-space:nowrap;font-size:42px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
-.stat span{display:block;margin-top:6px;font-size:17px;line-height:1.3;color:rgba(255,255,255,.75);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.url{position:absolute;right:56px;bottom:50px;font-size:19px;font-weight:500;color:rgba(255,255,255,.85);padding:9px 16px;border-radius:999px;background:rgba(8,12,24,.55);border:1px solid rgba(255,255,255,.18)}
-</style></head><body>
-<img class="bg" src="${await dataUrl(photo(s.id))}">
-<div class="shade"></div><div class="shade2"></div>
-<div class="wrap">
-<div class="brand"><img src="${svgUrl(mark({ stroke: "#ffffff", dot: "#a98bff", faint: 0.75 }))}"><b>TELLIGIS</b><i>Loss Reports</i></div>
-<span class="chip">${esc(s.topic)}</span>
-<h1>${esc(story.headline)}</h1>
-<div class="stats">${stats}</div>
-</div>
-<div class="url">Open the map</div>
 </body></html>`;
 }
 
@@ -176,15 +133,7 @@ async function shoot(html, out) {
   await sharp(buf).jpeg({ quality: 86, mozjpeg: true }).toFile(out);
 }
 
-const only = process.argv[2];
-if (!only || only === "home") {
-  await shoot(await homeHtml(), path.join(APP, "opengraph-image.jpg"));
-  await shoot(await homeHtml(), path.join(APP, "twitter-image.jpg"));
-}
-for (const s of SAMPLES) {
-  const story = storyById(s.id);
-  if (!story || (only && only !== "home" && only !== s.id) || only === "home") continue;
-  await shoot(await storyHtml(s, story), path.join(ROOT, "public", "samples", s.id, "og.jpg"));
-}
+await shoot(await homeHtml(), path.join(APP, "opengraph-image.jpg"));
+await shoot(await homeHtml(), path.join(APP, "twitter-image.jpg"));
 await browser.close();
 console.log("done");

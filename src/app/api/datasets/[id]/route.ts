@@ -21,7 +21,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
 }
 
 // PATCH /api/datasets/:id  { theme?, marker?, name?, subtitle?, contexts?, view?, public?, region?, blurb? }
-// -> Studio save. Editors only; public, region and blurb (the Loss Reports card) superusers only.
+// -> Studio save. Editors only; public, region and blurb (the public listing card) superusers only.
 export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
   const ds = await loadDataset(id);
@@ -30,13 +30,13 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
   if (!user) return Response.json({ error: "Sign in" }, { status: 401 });
   if (!canEdit(ds, user)) return Response.json({ error: "Not allowed" }, { status: 403 });
   const body = (await req.json().catch(() => ({}))) as { theme?: unknown; marker?: unknown; name?: unknown; subtitle?: unknown; contexts?: unknown; view?: unknown; public?: unknown; region?: unknown; blurb?: unknown };
-  // Publishing to Loss Reports and its card are for superusers.
+  // Publishing a story and its listing card are for superusers.
   const listing = body.public !== undefined || body.region !== undefined || body.blurb !== undefined;
   if (listing && !user.superAdmin) return Response.json({ error: "Not allowed" }, { status: 403 });
   if (typeof body.public === "boolean") ds.public = body.public;
   if (typeof body.region === "string") ds.region = body.region.trim().slice(0, 40) || undefined;
   if (typeof body.blurb === "string") ds.blurb = body.blurb.trim().slice(0, 600) || undefined;
-  // Map design (theme, markers, default view) is a Pro feature; the gallery's own stories are edited by the Telligis admin.
+  // Map design (theme, markers, default view) is a Pro feature; public stories without an organization are edited by the Telligis admin.
   const design = body.theme !== undefined || body.marker !== undefined || body.view !== undefined;
   if (design && ds.org && !user.superAdmin && !hasFeature(user.org?.plan, "design")) return Response.json({ error: "Map design is part of Pro.", code: "pro" }, { status: 403 });
   if (typeof body.theme === "string" && themeById(body.theme).id === body.theme) ds.theme = body.theme;

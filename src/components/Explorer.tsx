@@ -44,12 +44,12 @@ export function Explorer({
 }) {
   const studio = mode === "studio";
   const router = useRouter();
-  // Plan features: notes, map design and outside research are Pro. The
-  // gallery's own stories (no organization) are designed by the Telligis admin.
+  // Plan features: notes, map design and outside research are Pro. Public
+  // stories (no organization) are designed by the Telligis admin.
   const pro = user?.org?.plan === "pro";
   const designAllowed = pro || !initial.org;
-  // Links to an organization's own stories are part of Pro; the public
-  // loss reports, and views opened from a link, can be shared by anyone.
+  // Links to an organization's own stories are part of Pro; public
+  // stories, and views opened from a link, can be shared by anyone.
   const canShare = !!initial.public || !initial.org || !!shared || pro || !!user?.superAdmin;
   const canAddFiles = !!user?.superAdmin || user?.org?.plan === "solo" || pro;
   // The dataset is held in state so the sources panel can swap in a fresh

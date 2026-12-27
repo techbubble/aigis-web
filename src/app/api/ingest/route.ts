@@ -7,14 +7,14 @@ export const maxDuration = 300;
 export const dynamic = "force-dynamic";
 
 // POST /api/ingest (multipart) -> a new story for the caller's organization,
-// streamed as NDJSON progress. Free reads the public reports only; Solo has
+// streamed as NDJSON progress. Free reads public stories only; Solo has
 // a story limit and keeps every document private.
 export async function POST(req: Request) {
   const s = await getSession();
   if (!s) return Response.json({ error: "Sign in to build a story" }, { status: 401 });
   if (!s.org) return Response.json({ error: "Set up your organization first", code: "org" }, { status: 403 });
   if (!s.superAdmin) {
-    if (!hasFeature(s.org.plan, "stories")) return Response.json({ error: "Free includes the public loss reports. Upgrade to Solo or Pro to build stories from your own files.", code: "upgrade" }, { status: 403 });
+    if (!hasFeature(s.org.plan, "stories")) return Response.json({ error: "Free includes public stories. Upgrade to Solo or Pro to build stories from your own files.", code: "upgrade" }, { status: 403 });
     const limit = storyLimit(s.org);
     if ((await storyCount(s.org.id)) >= limit) return Response.json({ error: `${PLANS[s.org.plan].name} includes ${limit} stories. Upgrade to Pro for unlimited stories.`, code: "pro" }, { status: 403 });
   }
