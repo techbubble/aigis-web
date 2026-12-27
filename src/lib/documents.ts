@@ -2,8 +2,8 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { nanoid } from "nanoid";
 import { sql } from "./db";
-import { deleteMedia } from "./media";
-import type { GeoEvent, SourceFile, Visibility } from "./types";
+import { deleteMedia, deleteOriginal, saveOriginal } from "./media";
+import type { DocVendor, GeoEvent, SourceFile, Visibility } from "./types";
 
 // The document library. Each file anyone adds is read once into a document:
 // its events are kept in Blob (the local filesystem in development) and a
@@ -30,6 +30,19 @@ export type DocMeta = {
   eventCount: number;
   mediaKey: string | null;
   createdAt: string;
+  storageKey: string | null;
+  pageCount: number | null;
+  mimeType: string | null;
+  vendor: DocVendor | null;
+};
+
+export type DocPage = {
+  page: number;
+  text: string;
+  section?: string | null;
+  table?: string | null;
+  database?: string | null;
+  imageOnly?: boolean;
 };
 
 // Who is reading. `grant` is a shared link: it opens the organization's
@@ -68,10 +81,28 @@ const toMeta = (r: Record<string, unknown>): DocMeta => ({
   eventCount: Number(r.event_count),
   mediaKey: (r.media_key as string) ?? null,
   createdAt: new Date(r.created_at as string).toISOString(),
+  storageKey: (r.storage_key as string) ?? null,
+  pageCount: r.page_count == null ? null : Number(r.page_count),
+  mimeType: (r.mime_type as string) ?? null,
+  vendor: (r.vendor as DocVendor) ?? null,
 });
 
 export function sourceOf(d: DocMeta): SourceFile {
-  return { name: d.name, kind: d.kind, bytes: d.bytes, rows: d.rows, chunks: d.chunks, dropped: d.dropped, docId: d.id, visibility: d.visibility, uploadedBy: d.uploadedBy };
+  return {
+    name: d.name,
+    kind: d.kind,
+    bytes: d.bytes,
+    rows: d.rows,
+    chunks: d.chunks,
+    dropped: d.dropped,
+    docId: d.id,
+    visibility: d.visibility,
+    uploadedBy: d.uploadedBy,
+    storageKey: d.storageKey ?? undefined,
+    pageCount: d.pageCount ?? undefined,
+    mimeType: d.mimeType ?? undefined,
+    vendor: d.vendor ?? undefined,
+  };
 }
 
 async function writeEvents(id: string, events: GeoEvent[]) {
@@ -99,14 +130,65 @@ export async function loadDocEvents(id: string): Promise<GeoEvent[]> {
   }
 }
 
-export async function createDocument(o: { orgId: string | null; uploadedBy: string; source: SourceFile; visibility: Visibility; events: GeoEvent[]; mediaKey: string | null }): Promise<DocMeta> {
+async function writePages(id: string, pages: DocPage[]) {
+  const body = JSON.stringify({ pages });
+  if (useBlob) {
+    const { put } = await import("@vercel/blob");
+    await put(`${PREFIX}/${id}.pages.json`, body, { access: "public", contentType: "application/json", addRandomSuffix: false, allowOverwrite: true });
+    return;
+  }
+  await fs.mkdir(DIR, { recursive: true });
+  await fs.writeFile(path.join(DIR, `${id}.pages.json`), body);
+}
+
+export async function loadDocPages(id: string): Promise<DocPage[]> {
+  try {
+    if (useBlob) {
+      const { head } = await import("@vercel/blob");
+      const info = await head(`${PREFIX}/${id}.pages.json`);
+      const res = await fetch(info.url, { cache: "no-store" });
+      return res.ok ? ((await res.json()) as { pages: DocPage[] }).pages : [];
+    }
+    return (JSON.parse(await fs.readFile(path.join(DIR, `${id}.pages.json`), "utf8")) as { pages: DocPage[] }).pages;
+  } catch {
+    return [];
+  }
+}
+
+export async function createDocument(o: {
+  orgId: string | null;
+  uploadedBy: string;
+  source: SourceFile;
+  visibility: Visibility;
+  events: GeoEvent[];
+  mediaKey: string | null;
+  original?: { bytes: Uint8Array; mimeType: string; pageCount?: number | null; vendor?: DocVendor | null; pages?: DocPage[] };
+}): Promise<DocMeta> {
   const id = nanoid(12);
-  await writeEvents(id, o.events);
+  const events = o.events.map((e) => ({ ...e, docId: e.docId ?? id }));
+  await writeEvents(id, events);
   const s = o.source;
-  const rows = await sql`insert into documents (id, org_id, uploaded_by, name, kind, bytes, rows, chunks, dropped, visibility, event_count, media_key)
-    values (${id}, ${o.orgId}, ${o.uploadedBy}, ${s.name}, ${s.kind}, ${s.bytes ?? 0}, ${s.rows ?? null}, ${s.chunks ?? null}, ${JSON.stringify(s.dropped ?? { noTime: 0, noLocation: 0, lowConfidence: 0 })}::jsonb, ${o.visibility}, ${o.events.length}, ${o.mediaKey})
-    returning *`;
-  return toMeta(rows[0]);
+  let storageKey: string | null = s.storageKey ?? null;
+  const mimeType = o.original?.mimeType ?? s.mimeType ?? null;
+  const pageCount = o.original?.pageCount ?? s.pageCount ?? null;
+  const vendor = o.original?.vendor ?? s.vendor ?? null;
+  if (o.original?.bytes?.byteLength) {
+    const ext = (s.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
+    storageKey = await saveOriginal(`${id}/original.${ext}`, o.original.bytes, mimeType || "application/octet-stream");
+  }
+  if (o.original?.pages?.length) await writePages(id, o.original.pages);
+  const dropped = JSON.stringify(s.dropped ?? { noTime: 0, noLocation: 0, lowConfidence: 0 });
+  try {
+    const rows = await sql`insert into documents (id, org_id, uploaded_by, name, kind, bytes, rows, chunks, dropped, visibility, event_count, media_key, storage_key, page_count, mime_type, vendor)
+      values (${id}, ${o.orgId}, ${o.uploadedBy}, ${s.name}, ${s.kind}, ${s.bytes ?? 0}, ${s.rows ?? null}, ${s.chunks ?? null}, ${dropped}::jsonb, ${o.visibility}, ${events.length}, ${o.mediaKey}, ${storageKey}, ${pageCount}, ${mimeType}, ${vendor})
+      returning *`;
+    return toMeta(rows[0]);
+  } catch {
+    const rows = await sql`insert into documents (id, org_id, uploaded_by, name, kind, bytes, rows, chunks, dropped, visibility, event_count, media_key)
+      values (${id}, ${o.orgId}, ${o.uploadedBy}, ${s.name}, ${s.kind}, ${s.bytes ?? 0}, ${s.rows ?? null}, ${s.chunks ?? null}, ${dropped}::jsonb, ${o.visibility}, ${events.length}, ${o.mediaKey})
+      returning *`;
+    return { ...toMeta(rows[0]), storageKey, pageCount, mimeType, vendor };
+  }
 }
 
 export async function saveDocEvents(id: string, events: GeoEvent[]) {
@@ -129,6 +211,7 @@ export async function deleteDocument(d: DocMeta) {
   const events = await loadDocEvents(d.id);
   const media = events.filter((e) => e.media).flatMap((e) => [e.media!.thumb, e.media!.full]);
   if (d.mediaKey) await deleteMedia(d.mediaKey, media);
+  if (d.storageKey) await deleteOriginal(d.storageKey);
   await sql`delete from documents where id = ${d.id}`;
   if (useBlob) {
     const { del, head } = await import("@vercel/blob");
@@ -137,7 +220,15 @@ export async function deleteDocument(d: DocMeta) {
     } catch {
       /* gone */
     }
-  } else await fs.rm(path.join(DIR, `${d.id}.json`), { force: true });
+    try {
+      await del((await head(`${PREFIX}/${d.id}.pages.json`)).url);
+    } catch {
+      /* gone */
+    }
+  } else {
+    await fs.rm(path.join(DIR, `${d.id}.json`), { force: true });
+    await fs.rm(path.join(DIR, `${d.id}.pages.json`), { force: true });
+  }
 }
 
 // The documents of a story: its list, or for a rule story every

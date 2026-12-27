@@ -37,6 +37,86 @@ export async function readLocalMedia(datasetId: string, name: string): Promise<B
   }
 }
 
+const ORIG_DIR = path.join(process.cwd(), ".data", "originals");
+const ORIG_PREFIX = "aigis/originals";
+
+function safeKey(key: string): string | null {
+  return /^[a-zA-Z0-9_./-]+$/.test(key) && !key.includes("..") ? key : null;
+}
+
+// Original consultant uploads. Private Blob when the store allows it, the
+// local filesystem otherwise. The storage key is never a public URL: readers
+// go through the authenticated document file route.
+export async function saveOriginal(key: string, bytes: Uint8Array, contentType: string): Promise<string> {
+  const safe = safeKey(key);
+  if (!safe) throw new Error("Invalid storage key");
+  if (useBlob) {
+    const { put } = await import("@vercel/blob");
+    const pathname = `${ORIG_PREFIX}/${safe}`;
+    try {
+      await put(pathname, Buffer.from(bytes), { access: "private", contentType, addRandomSuffix: false, allowOverwrite: true });
+    } catch {
+      // A public store rejects access: "private". Keep the object off any URL
+      // handed to the browser; the file route still checks document visibility.
+      await put(pathname, Buffer.from(bytes), { access: "public", contentType, addRandomSuffix: false, allowOverwrite: true });
+    }
+    return pathname;
+  }
+  const dest = path.join(ORIG_DIR, safe);
+  await fs.mkdir(path.dirname(dest), { recursive: true });
+  await fs.writeFile(dest, bytes);
+  return safe;
+}
+
+export async function readOriginal(storageKey: string): Promise<{ bytes: Buffer; contentType: string } | null> {
+  const stripped = storageKey.startsWith(`${ORIG_PREFIX}/`) ? storageKey.slice(ORIG_PREFIX.length + 1) : storageKey;
+  if (!safeKey(stripped) && !safeKey(storageKey)) return null;
+  const pathname = storageKey.startsWith(ORIG_PREFIX) ? storageKey : `${ORIG_PREFIX}/${storageKey}`;
+  if (useBlob) {
+    try {
+      const { get } = await import("@vercel/blob");
+      const priv = await get(pathname, { access: "private" }).catch(() => null);
+      if (priv?.statusCode === 200 && priv.stream) {
+        const buf = Buffer.from(await new Response(priv.stream).arrayBuffer());
+        return { bytes: buf, contentType: priv.blob.contentType || "application/octet-stream" };
+      }
+    } catch {
+      /* try public / local */
+    }
+    try {
+      const { head } = await import("@vercel/blob");
+      const info = await head(pathname);
+      const res = await fetch(info.url, { cache: "no-store" });
+      if (!res.ok) return null;
+      return { bytes: Buffer.from(await res.arrayBuffer()), contentType: info.contentType || "application/octet-stream" };
+    } catch {
+      return null;
+    }
+  }
+  const localKey = storageKey.startsWith(ORIG_PREFIX + "/") ? storageKey.slice(ORIG_PREFIX.length + 1) : storageKey;
+  if (!safeKey(localKey)) return null;
+  try {
+    const bytes = await fs.readFile(path.join(ORIG_DIR, localKey));
+    return { bytes, contentType: "application/octet-stream" };
+  } catch {
+    return null;
+  }
+}
+
+export async function deleteOriginal(storageKey: string): Promise<void> {
+  const pathname = storageKey.startsWith(ORIG_PREFIX) ? storageKey : `${ORIG_PREFIX}/${storageKey}`;
+  if (useBlob) {
+    try {
+      const { del, head } = await import("@vercel/blob");
+      await del((await head(pathname)).url);
+    } catch {
+      /* gone */
+    }
+  }
+  const localKey = storageKey.startsWith(ORIG_PREFIX + "/") ? storageKey.slice(ORIG_PREFIX.length + 1) : storageKey;
+  if (safeKey(localKey)) await fs.rm(path.join(ORIG_DIR, localKey), { force: true });
+}
+
 // Removes stored derivatives by the URLs recorded on events. Best effort.
 export async function deleteMedia(datasetId: string, urls: string[]): Promise<void> {
   if (!urls.length) return;

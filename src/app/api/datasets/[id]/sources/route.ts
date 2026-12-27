@@ -1,4 +1,6 @@
+import { after } from "next/server";
 import { readMultipart, runIngest } from "@/lib/ingest/pipeline";
+import { advanceIngestJob, createIngestJob, estimatePdfPages, jobToken, shouldQueue } from "@/lib/ingest/jobs";
 import { ndjsonStream } from "@/lib/ndjson";
 import { loadDataset, saveDataset } from "@/lib/store";
 import { canEdit, getSession } from "@/lib/tenancy";
@@ -25,6 +27,29 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   const vis = user.superAdmin ? visibility : !hasFeature(user.org?.plan, "share") ? "private" : visibility === "public" ? "organization" : visibility;
   // A public story without an organization (a gallery story) takes public documents by default.
   const fallback = !ds.org ? "public" : undefined;
+  const pages = await estimatePdfPages(inputs);
+  if (shouldQueue(inputs) || pages > 25) {
+    const job = await createIngestJob({ name: ds.name, files: inputs, docDate, intoId: ds.id, visibility: vis ?? fallback, uploader: user.user.email, org: ds.org, owner: ds.owner });
+    const origin = new URL(req.url).origin;
+    return ndjsonStream(async (emit) => {
+      emit({ type: "job", jobId: job.id, status: "queued", pct: 1 });
+      const started = Date.now();
+      let current = job;
+      while (current.status !== "done" && current.status !== "error" && Date.now() - started < 240_000) {
+        current = await advanceIngestJob(job.id, emit, 60_000);
+      }
+      if (current.status === "done" && current.summary && current.datasetId) {
+        emit({ type: "done", datasetId: current.datasetId, summary: current.summary });
+        return;
+      }
+      if (current.status === "error") {
+        emit({ type: "error", message: current.error ?? "Ingest failed" });
+        return;
+      }
+      emit({ type: "job", jobId: job.id, status: current.status, pct: current.pct });
+      after(() => fetch(`${origin}/api/ingest/jobs/${job.id}/continue`, { method: "POST", headers: { "x-ingest-job-token": jobToken(job.id) } }).catch(() => null));
+    });
+  }
   return ndjsonStream((emit) => runIngest({ name: ds.name, files: inputs, docDate, into: ds, visibility: vis ?? fallback, uploader: user.user.email }, emit));
 }
 

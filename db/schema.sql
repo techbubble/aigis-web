@@ -157,3 +157,27 @@ alter table stories add column if not exists rule text;
 -- The Solo plan.
 alter table organizations drop constraint if exists organizations_plan_check;
 alter table organizations add constraint organizations_plan_check check (plan in ('free', 'solo', 'pro'));
+
+-- ESA citation substrate: original consultant files stay private, and each
+-- document records where the bytes live plus packet metadata. Additive.
+alter table documents add column if not exists storage_key text;
+alter table documents add column if not exists page_count integer;
+alter table documents add column if not exists mime_type text;
+alter table documents add column if not exists vendor text;
+
+-- Chunked ingest jobs so 300–1,000+ page EDR/ERIS packets survive the
+-- serverless request limit. Status is also mirrored in Blob / .data.
+create table if not exists ingest_jobs (
+  id text primary key,
+  org_id text references organizations(id) on delete cascade,
+  created_by text not null default '',
+  story_id text,
+  status text not null default 'queued' check (status in ('queued', 'running', 'done', 'error')),
+  pct integer not null default 0,
+  message text not null default '',
+  dataset_id text,
+  error text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists ingest_jobs_org on ingest_jobs(org_id, created_at desc);

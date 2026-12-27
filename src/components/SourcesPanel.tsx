@@ -12,7 +12,7 @@ export type LibraryItem = { id: string; name: string; count: number; savedAt?: s
 
 const VIS_LABEL: Record<Visibility, string> = { private: "Only the person who added it", organization: "Organization", public: "Everyone (public)" };
 
-const ACCEPT = ".pdf,.csv,.tsv,.xlsx,.xls,.txt,.md,.json,.geojson,.html,.png,.jpg,.jpeg,.webp";
+const ACCEPT = ".pdf,.docx,.csv,.tsv,.xlsx,.xls,.txt,.md,.json,.geojson,.html,.png,.jpg,.jpeg,.webp";
 
 // Studio: the documents behind a story. Drop files to build a new one or to
 // add to this one; remove a document and its events go with it.
@@ -123,6 +123,11 @@ export function SourcesPanel({
         const p = JSON.parse(line) as IngestProgress;
         if (p.type === "status") setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), log: [...(j?.log ?? []).slice(-200), p.message], pct: p.pct ?? j?.pct ?? 0 }));
         else if (p.type === "error") setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), error: p.message }));
+        else if (p.type === "job") {
+          setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), log: [...(j?.log ?? []).slice(-200), `Job ${p.jobId}`], pct: p.pct ?? j?.pct ?? 0 }));
+          await pollJob(p.jobId, title);
+          return;
+        }
         else if (p.type === "done") {
           setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), pct: 100, log: [...(j?.log ?? []), `Done: ${p.summary.count} events`] }));
           setFiles([]);
@@ -134,6 +139,35 @@ export function SourcesPanel({
         }
       }
     }
+  };
+
+  const pollJob = async (jobId: string, title: string) => {
+    for (let i = 0; i < 600; i++) {
+      const res = await fetch(`/api/ingest/jobs/${jobId}`, { cache: "no-store" });
+      const body = (await res.json().catch(() => ({}))) as { job?: { status: string; pct: number; message: string; datasetId: string | null; error: string | null; summary?: { count: number } } };
+      const job = body.job;
+      if (!res.ok || !job) {
+        setJob({ title, log: [], pct: 0, error: "Could not read ingest job" });
+        return;
+      }
+      setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), log: [...(j?.log ?? []).slice(-200), job.message], pct: job.pct }));
+      if (job.status === "error") {
+        setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), error: job.error ?? "Ingest failed" }));
+        return;
+      }
+      if (job.status === "done" && job.datasetId) {
+        setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), pct: 100, log: [...(j?.log ?? []), `Done: ${job.summary?.count ?? 0} events`] }));
+        setFiles([]);
+        if (isNew || job.datasetId !== dataset.id) router.push(`/studio/${job.datasetId}`);
+        else {
+          await reload();
+          setTimeout(() => setJob(null), 1500);
+        }
+        return;
+      }
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+    setJob((j) => ({ ...(j ?? { title, log: [], pct: 0 }), error: "Ingest is still running. Re-open the story in a few minutes." }));
   };
 
   const upload = async () => {

@@ -34,8 +34,38 @@ export const ExtractedEventSchema = z.object({
   entities: z.array(z.string()).describe("Named people, organizations or products involved"),
   confidence: z.number().describe("0 to 1 confidence that this is a real, correctly located, correctly dated event"),
   sourceQuote: z.string().describe("Verbatim short excerpt from the source supporting this event"),
+  // ESA citation and classification. Optional so older extractors and photos stay valid.
+  page: z.number().nullable().optional().describe("1-based page number in the source PDF, else null"),
+  table: z.string().nullable().optional().describe("Table title or number this fact was read from, else null"),
+  section: z.string().nullable().optional().describe("Section header this fact sits under, else null"),
+  database: z
+    .string()
+    .nullable()
+    .optional()
+    .describe("ESA database or packet section, e.g. LUST, spills, dry_cleaner, sanborn, city_directory"),
+  distanceMi: z.number().nullable().optional().describe("Distance from the subject property in miles, else null"),
+  direction: z.string().nullable().optional().describe("Direction from the subject property, e.g. NNE, else null"),
+  finding: z
+    .enum(["REC", "HREC", "CREC", "de_minimis", "not_a_rec", "unreviewed"])
+    .nullable()
+    .optional()
+    .describe("ASTM E1527-21 finding classification, or unreviewed"),
+  datePrecision: z
+    .enum(["exact", "month", "year", "unknown"])
+    .nullable()
+    .optional()
+    .describe("How precisely the event date is known"),
 });
 export type ExtractedEvent = z.infer<typeof ExtractedEventSchema>;
+
+export const FINDINGS = ["REC", "HREC", "CREC", "de_minimis", "not_a_rec", "unreviewed"] as const;
+export type Finding = (typeof FINDINGS)[number];
+
+export const DATE_PRECISIONS = ["exact", "month", "year", "unknown"] as const;
+export type DatePrecision = (typeof DATE_PRECISIONS)[number];
+
+export const DOC_VENDORS = ["edr", "eris", "phase1", "phase2", "boring", "groundwater", "other"] as const;
+export type DocVendor = (typeof DOC_VENDORS)[number];
 
 export const ExtractionResultSchema = z.object({
   events: z.array(ExtractedEventSchema),
@@ -86,6 +116,16 @@ export type GeoEvent = {
   geocoder: "source" | "model" | "photon" | "nominatim" | "exif";
   // Present when the event was derived from a photo.
   media?: EventMedia;
+  // ESA citation and classification (ASTM E1527-21). All optional.
+  docId?: string;
+  page?: number;
+  table?: string;
+  section?: string;
+  database?: string;
+  distanceMi?: number;
+  direction?: string;
+  finding?: Finding;
+  datePrecision?: DatePrecision;
 };
 
 export type EventMedia = {
@@ -100,7 +140,7 @@ export type EventMedia = {
 
 export type SourceFile = {
   name: string;
-  kind: "table" | "text" | "pdf" | "image" | "photo" | "json";
+  kind: "table" | "text" | "pdf" | "docx" | "image" | "photo" | "json";
   bytes: number;
   rows?: number;
   chunks?: number;
@@ -110,6 +150,11 @@ export type SourceFile = {
   docId?: string;
   visibility?: Visibility;
   uploadedBy?: string;
+  // Private original-file metadata.
+  storageKey?: string;
+  pageCount?: number;
+  mimeType?: string;
+  vendor?: DocVendor;
 };
 
 // Who may see a document: the person who added it, their organization, or everyone.
@@ -219,5 +264,21 @@ export type IngestProgress =
   | { type: "status"; message: string; pct?: number }
   | { type: "source"; source: SourceFile }
   | { type: "events"; count: number }
+  | { type: "job"; jobId: string; status: IngestJobStatus; pct?: number }
   | { type: "done"; datasetId: string; summary: DatasetSummary }
   | { type: "error"; message: string };
+
+export type IngestJobStatus = "queued" | "running" | "done" | "error";
+
+export type IngestJobView = {
+  id: string;
+  status: IngestJobStatus;
+  pct: number;
+  message: string;
+  datasetId: string | null;
+  storyId: string | null;
+  error: string | null;
+  summary?: DatasetSummary;
+  createdAt: string;
+  updatedAt: string;
+};

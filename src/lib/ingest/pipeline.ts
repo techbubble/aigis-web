@@ -1,11 +1,13 @@
 import { nanoid } from "nanoid";
-import type { Dataset, ExtractedEvent, GeoEvent, IngestProgress, SourceFile, TableMapping, Visibility } from "../types";
-import { chunkText, parseFile, type ParsedSource, type Row } from "./parse";
+import type { Dataset, DatePrecision, ExtractedEvent, Finding, GeoEvent, IngestProgress, SourceFile, TableMapping, Visibility } from "../types";
+import { chunkPages, chunkText, parseFile, type PageText, type ParsedSource, type Row, type TextChunk } from "./parse";
 import { extractFromImage, extractFromText, inferTableMapping } from "./extract";
+import { classifyPages, detectVendor, inferDatePrecision, looksLikeEsaPacket, yearFromText } from "./classify";
+import { pdfPageImage } from "./vision";
 import { geocode, geocodeMany, mapLimit } from "../geo/geocode";
 import { detectInsights, summarize } from "../analysis/insights";
 import { loadDataset, saveDataset } from "../store";
-import { attachDocs, createDocument, deleteDocument, docKey, getDocument, sourceOf } from "../documents";
+import { attachDocs, createDocument, deleteDocument, docKey, getDocument, sourceOf, type DocPage } from "../documents";
 import { deleteMedia } from "../media";
 import { processPhoto, type PhotoMeta } from "./photos";
 import { proposeContexts } from "../ai/contexts";
@@ -32,15 +34,13 @@ export async function runIngest(
   }
   const id = opts.into?.id ?? opts.id ?? nanoid(10);
   const sources: SourceFile[] = [];
-  const drafts: { e: ExtractedEvent; sourceFile: string; fromRow?: { lat: number | null; lng: number | null }; media?: EventMedia; eventId?: string }[] = [];
+  const drafts: { e: ExtractedEvent; sourceFile: string; fromRow?: { lat: number | null; lng: number | null }; media?: EventMedia; eventId?: string; cite?: Cite }[] = [];
+  const originals = new Map(opts.files.map((f) => [f.name, f]));
+  const pagesByFile = new Map<string, DocPage[]>();
   const metaByName = new Map(opts.files.filter((f) => f.meta).map((f) => [f.name, f.meta!]));
   const dropped = { noTime: 0, noLocation: 0, lowConfidence: 0 };
   // Per file too, so replacing a source later can subtract its share.
   const droppedBy: Record<string, typeof dropped> = {};
-  const drop = (file: string, k: keyof typeof dropped) => {
-    dropped[k]++;
-    (droppedBy[file] ??= { noTime: 0, noLocation: 0, lowConfidence: 0 })[k]++;
-  };
 
   emit({ type: "status", message: `Parsing ${opts.files.length} file(s)`, pct: 2 });
   const parsed: ParsedSource[] = [];
@@ -53,7 +53,7 @@ export async function runIngest(
   }
 
   let step = 0;
-  const totalSteps = parsed.reduce((n, p) => n + (p.kind === "text" ? chunkText(p.text).length : 1), 0) || 1;
+  const totalSteps = parsed.reduce((n, p) => n + (p.kind === "text" ? sourceChunks(p).length : 1), 0) || 1;
 
   for (const src of parsed) {
     if (src.kind === "table") {
@@ -97,8 +97,8 @@ export async function runIngest(
       } else {
         emit({ type: "status", message: `Reading image ${src.file.name}`, pct: 10 });
         try {
-          const r = await extractFromImage(src.data, src.mediaType, { fileName: src.file.name });
-          for (const e of r.events) drafts.push({ e, sourceFile: src.file.name });
+          const r = await extractFromImage(src.data, src.mediaType, { fileName: src.file.name, page: 1 });
+          for (const e of r.events) drafts.push({ e, sourceFile: src.file.name, cite: { page: e.page ?? 1, section: e.section ?? null, table: e.table ?? null, database: e.database ?? null } });
           emit({ type: "status", message: `${src.file.name}: ${r.events.length} events. ${r.notes}` });
         } catch (err) {
           emit({ type: "status", message: `${src.file.name}: extraction failed: ${(err as Error).message}` });
@@ -108,15 +108,18 @@ export async function runIngest(
       emit({ type: "source", source: sources[sources.length - 1] });
       step++;
     } else {
-      const chunks = chunkText(src.text);
-      sources.push({ ...src.file, chunks: chunks.length });
+      const classified = classifySourcePages(src);
+      if (classified) pagesByFile.set(src.file.name, classified);
+      const chunks = sourceChunks(src, classified);
+      sources.push({ ...src.file, chunks: chunks.length, pageCount: src.pageCount ?? classified?.length, vendor: detectVendor(src.file.name, src.text) });
       emit({ type: "source", source: sources[sources.length - 1] });
       emit({ type: "status", message: `Extracting from ${src.file.name} (${chunks.length} chunk${chunks.length === 1 ? "" : "s"})`, pct: 10 });
       const docDate = opts.docDate ?? guessDocDate(src.text);
+      const original = originals.get(src.file.name);
       await mapLimit(chunks, LLM_CONCURRENCY, async (chunk, i) => {
         try {
-          const r = await extractFromText(chunk, { fileName: src.file.name, docDate });
-          for (const e of r.events) drafts.push({ e, sourceFile: src.file.name });
+          const r = await extractChunk(chunk, { fileName: src.file.name, docDate, pdfBytes: original?.bytes, kind: src.file.kind });
+          for (const e of r.events) drafts.push({ e, sourceFile: src.file.name, cite: citeOf(chunk, e) });
           step++;
           emit({
             type: "status",
@@ -131,6 +134,30 @@ export async function runIngest(
       });
     }
   }
+
+  return finalizeIngest({ id, opts, sources, drafts, dropped, droppedBy, originals, pagesByFile }, emit);
+}
+
+export type IngestDraft = { e: ExtractedEvent; sourceFile: string; fromRow?: { lat: number | null; lng: number | null }; media?: EventMedia; eventId?: string; cite?: Cite };
+
+export async function finalizeIngest(
+  bag: {
+    id: string;
+    opts: { name: string; subtitle?: string; docDate?: string; theme?: string; owner?: string; org?: string; into?: Dataset; visibility?: Visibility; uploader?: string; embed?: boolean };
+    sources: SourceFile[];
+    drafts: IngestDraft[];
+    dropped: { noTime: number; noLocation: number; lowConfidence: number };
+    droppedBy: Record<string, { noTime: number; noLocation: number; lowConfidence: number }>;
+    originals: Map<string, InputFile>;
+    pagesByFile: Map<string, DocPage[]>;
+  },
+  emit: (p: IngestProgress) => void,
+): Promise<Dataset> {
+  const { id, opts, sources, drafts, dropped, droppedBy, originals, pagesByFile } = bag;
+  const drop = (file: string, k: keyof typeof dropped) => {
+    dropped[k]++;
+    (droppedBy[file] ??= { noTime: 0, noLocation: 0, lowConfidence: 0 })[k]++;
+  };
 
   // Resolve locations
   const needGeo = drafts.filter((d) => !(d.fromRow && d.fromRow.lat != null && d.fromRow.lng != null) && (d.e.lat == null || d.e.lng == null || d.e.placeType === "address" || d.e.placeType === "landmark"));
@@ -147,11 +174,8 @@ export async function runIngest(
       drop(d.sourceFile, "lowConfidence");
       continue;
     }
-    const t = parseTime(e.start);
-    if (t == null) {
-      drop(d.sourceFile, "noTime");
-      continue;
-    }
+    const timed = resolveRecordTime(e.start, opts.docDate, e.sourceQuote, e.datePrecision);
+    const t = timed.t;
     let lat: number | null = null,
       lng: number | null = null,
       geocoder: GeoEvent["geocoder"] = "model";
@@ -184,7 +208,7 @@ export async function runIngest(
       placeType: e.placeType,
       lat,
       lng,
-      start: new Date(t).toISOString(),
+      start: timed.start,
       end: tEnd != null ? new Date(tEnd).toISOString() : null,
       t,
       tEnd,
@@ -197,6 +221,7 @@ export async function runIngest(
       sourceFile: d.sourceFile,
       geocoder,
       ...(d.media ? { media: d.media } : {}),
+      ...citationFields(d.cite, e, timed.datePrecision),
     });
   }
   for (const s of sources) s.dropped = droppedBy[s.name] ?? { noTime: 0, noLocation: 0, lowConfidence: 0 };
@@ -214,7 +239,18 @@ export async function runIngest(
     const visibility = opts.visibility ?? (org ? "organization" : "private");
     const created: string[] = [];
     for (let i = 0; i < sources.length; i++) {
-      const doc = await createDocument({ orgId: org, uploadedBy: opts.uploader ?? opts.owner ?? "", source: sources[i], visibility, events: events.filter((e) => e.sourceFile === sources[i].name), mediaKey: id });
+      const orig = originals.get(sources[i].name);
+      const doc = await createDocument({
+        orgId: org,
+        uploadedBy: opts.uploader ?? opts.owner ?? "",
+        source: sources[i],
+        visibility,
+        events: events.filter((e) => e.sourceFile === sources[i].name),
+        mediaKey: id,
+        original: orig
+          ? { bytes: orig.bytes, mimeType: orig.mediaType || sources[i].mimeType || "application/octet-stream", pageCount: sources[i].pageCount ?? pagesByFile.get(sources[i].name)?.length ?? null, vendor: sources[i].vendor ?? detectVendor(sources[i].name, ""), pages: pagesByFile.get(sources[i].name) }
+          : undefined,
+      });
       sources[i] = sourceOf(doc);
       created.push(doc.id);
     }
@@ -324,7 +360,6 @@ function rowToEvent(row: Row, m: TableMapping): { event: ExtractedEvent; lat: nu
   const place = placeParts.join(", ");
   if (!place && (lat == null || lng == null)) return null;
   const start = get(m.startColumn);
-  if (!start) return null;
   const title = get(m.titleColumn) || placeParts[0] || place || `${get(m.categoryColumn) || "event"} at ${lat},${lng}`;
   const summary = m.summaryColumns
     .map((c) => (row[c] != null && row[c] !== "" ? `${c}: ${row[c]}` : ""))
@@ -340,7 +375,7 @@ function rowToEvent(row: Row, m: TableMapping): { event: ExtractedEvent; lat: nu
       placeType: lat != null ? "coordinates" : placeParts.length > 1 ? "city" : "other",
       lat,
       lng,
-      start,
+      start: start || null,
       end: get(m.endColumn) || null,
       category: get(m.categoryColumn) || "record",
       value: m.valueColumn ? num(row[m.valueColumn]) : null,
@@ -352,8 +387,100 @@ function rowToEvent(row: Row, m: TableMapping): { event: ExtractedEvent; lat: nu
         .map(([k, v]) => `${k}=${v}`)
         .join(", ")
         .slice(0, 200),
+      datePrecision: inferDatePrecision(start || null),
     },
   };
+}
+
+export type Cite = { page: number | null; section: string | null; table: string | null; database: string | null };
+
+export function sourceChunks(src: Extract<ParsedSource, { kind: "text" }>, pages?: PageText[]): TextChunk[] {
+  if (pages?.length) return chunkPages(pages);
+  if (src.pages?.length) return chunkPages(src.pages);
+  return chunkText(src.text).map((text) => ({ text, page: null, section: null, table: null, database: null }));
+}
+
+export function classifySourcePages(src: Extract<ParsedSource, { kind: "text" }>): PageText[] | undefined {
+  if (!src.pages?.length) return undefined;
+  const sample = src.pages.slice(0, 8).map((p) => p.text).join("\n");
+  if (!looksLikeEsaPacket(src.file.name, sample) && src.file.kind !== "pdf" && src.file.kind !== "docx") return src.pages;
+  return classifyPages(src.pages);
+}
+
+export async function extractChunk(
+  chunk: TextChunk,
+  ctx: { fileName: string; docDate?: string; pdfBytes?: Uint8Array; kind: SourceFile["kind"] },
+) {
+  const imageOnly = chunk.page != null && /\[image-only page \d+\]/.test(chunk.text);
+  if (imageOnly && ctx.pdfBytes && ctx.kind === "pdf") {
+    const img = await pdfPageImage(ctx.pdfBytes, chunk.page!);
+    if (img) {
+      return extractFromImage(img.data, img.mediaType, {
+        fileName: ctx.fileName,
+        docDate: ctx.docDate,
+        page: chunk.page,
+        section: chunk.section,
+        table: chunk.table,
+        database: chunk.database,
+      });
+    }
+  }
+  return extractFromText(chunk.text, {
+    fileName: ctx.fileName,
+    docDate: ctx.docDate,
+    page: chunk.page,
+    section: chunk.section,
+    table: chunk.table,
+    database: chunk.database,
+  });
+}
+
+export function citeOf(chunk: TextChunk, e: ExtractedEvent): Cite {
+  return {
+    page: e.page ?? chunk.page,
+    section: e.section ?? chunk.section,
+    table: e.table ?? chunk.table,
+    database: e.database ?? chunk.database,
+  };
+}
+
+function citationFields(cite: Cite | undefined, e: ExtractedEvent, datePrecision: DatePrecision): Partial<GeoEvent> {
+  const finding = (e.finding ?? "unreviewed") as Finding;
+  return {
+    ...(cite?.page != null || e.page != null ? { page: (e.page ?? cite?.page)! } : {}),
+    ...(e.table || cite?.table ? { table: (e.table ?? cite?.table)! } : {}),
+    ...(e.section || cite?.section ? { section: (e.section ?? cite?.section)! } : {}),
+    ...(e.database || cite?.database ? { database: (e.database ?? cite?.database)! } : {}),
+    ...(e.distanceMi != null ? { distanceMi: e.distanceMi } : {}),
+    ...(e.direction ? { direction: e.direction } : {}),
+    finding,
+    datePrecision,
+  };
+}
+
+// Keep undated and year-only historical records. The map still needs a
+// numeric t, so year-only dates land on 1 January of that year and unknown
+// dates keep datePrecision "unknown" (document date if we have one).
+export function resolveRecordTime(
+  start: string | null | undefined,
+  docDate?: string,
+  quote?: string,
+  hinted?: DatePrecision | null,
+): { start: string; t: number; datePrecision: DatePrecision } {
+  const precision = hinted && hinted !== "unknown" ? hinted : inferDatePrecision(start);
+  const parsed = parseTime(start);
+  if (parsed != null) {
+    const datePrecision = precision === "unknown" ? inferDatePrecision(start) : precision;
+    return { start: new Date(parsed).toISOString(), t: parsed, datePrecision: datePrecision === "unknown" ? "exact" : datePrecision };
+  }
+  const year = yearFromText(start) ?? yearFromText(quote);
+  if (year) {
+    const t = parseTime(year)!;
+    return { start: new Date(t).toISOString(), t, datePrecision: "year" };
+  }
+  const docT = parseTime(docDate);
+  if (docT != null) return { start: new Date(docT).toISOString(), t: docT, datePrecision: "unknown" };
+  return { start: "1970-01-01T00:00:00.000Z", t: 0, datePrecision: "unknown" };
 }
 
 export function readMultipart(form: FormData): { name: string; subtitle?: string; files: Promise<InputFile>[]; docDate?: string; theme?: string; visibility?: Visibility } {
