@@ -20,6 +20,7 @@ import { LookOverlay } from "./LookOverlay";
 import { useClickOutside } from "@/lib/use-click-outside";
 import { AccountMenu, type SessionUser } from "./AccountMenu";
 import { NotesLayer } from "./Notes";
+import { PriorFirmFindingsPanel } from "./PriorFirmFindingsPanel";
 import { noteVisible, type Note, type SharedView } from "@/lib/share-types";
 import type { Brief, BriefSource } from "@/lib/ai/brief";
 
@@ -664,6 +665,9 @@ export function Explorer({
       )}
 
       <DetailPanel event={selected} color={markerColor} onClose={() => setSelectedId(null)} onAsk={ask} />
+      {selected && user?.org && !shared && (
+        <PriorFirmFindingsPanel lat={selected.lat} lng={selected.lng} place={selected.place} storyId={dataset.id || undefined} />
+      )}
 
       {/* Right panel */}
       <aside

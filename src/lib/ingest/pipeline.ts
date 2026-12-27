@@ -219,6 +219,16 @@ export async function runIngest(
       created.push(doc.id);
     }
     if (!into?.rule) await attachDocs(id, created);
+    if (org && created.length) {
+      try {
+        const { indexDocument } = await import("../graph");
+        for (const docId of created) {
+          await indexDocument(org, docId, { email: opts.uploader ?? null, orgId: org, superuser: false });
+        }
+      } catch (err) {
+        emit({ type: "status", message: `Firm graph index skipped: ${(err as Error).message}` });
+      }
+    }
   }
 
   let allEvents = events,
