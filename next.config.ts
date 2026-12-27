@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
     "/api/datasets/[id]": ["./public/samples/**/dataset.json"],
     "/api/datasets/[id]/sources": ["./public/samples/**/dataset.json"],
     "/api/datasets/[id]/cover": ["./public/samples/**/dataset.json"],
+    "/api/datasets/[id]/brief-pdf": ["./public/samples/**/dataset.json"],
     "/api/datasets": ["./public/samples/**/dataset.json"],
     "/studio/[id]": ["./public/samples/**/dataset.json"],
     "/api/chat": ["./public/samples/**/dataset.json"],
