@@ -145,15 +145,15 @@ export type Dataset = {
   // The camera viewers open on: saved from Studio with "Save current view as default".
   view?: MapCamera;
   // Ownership: the organization the story belongs to, and who created it.
-  // Gallery stories and stories from before organizations have no org.
+  // Public stories and stories from before organizations have no org.
   org?: string;
   owner?: string;
   editors?: string[];
   savedAt?: string;
   // Position in the owner's list of stories (lower first).
   position?: number;
-  // Listed in Loss Reports and open to everyone. Superusers edit public
-  // stories like their own; the listing card uses the fields below.
+  // Open to everyone. Superusers edit public stories like their own; the
+  // listing card uses the fields below.
   public?: boolean;
   region?: string;
   blurb?: string;

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { listDatasets, listPublicStories, listStories, loadDataset, refreshDiscoveries } from "@/lib/store";
 import { Explorer } from "@/components/Explorer";
-import { sampleById } from "@/lib/samples";
 import { canEdit, canView, clientSession, getSession, viewerOf } from "@/lib/tenancy";
 import { after } from "next/server";
 import type { SharedView } from "@/lib/share-types";
@@ -42,7 +41,6 @@ export async function ExplorerPage({ id, mode, shared = null }: { id: string; mo
       </main>
     );
   }
-  const sample = id.startsWith("sample-") ? sampleById(id.slice(7)) : null;
   if (!ds.events.length && mode === "view") {
     return (
       <main className="flex flex-1 items-center justify-center p-10 text-center">
@@ -62,7 +60,7 @@ export async function ExplorerPage({ id, mode, shared = null }: { id: string; mo
   return (
     <Explorer
       dataset={ds}
-      defaultTheme={ds.theme || sample?.theme || "arctic"}
+      defaultTheme={ds.theme || "arctic"}
       mode={mode}
       editable={editable}
       user={clientSession(session)}
@@ -79,6 +77,7 @@ export async function storyLibrary(session: Awaited<ReturnType<typeof getSession
   if (!session?.superAdmin) return own;
   const seen = new Set(own.map((d) => d.id));
   const pub = (await listPublicStories()).filter((d) => !seen.has(d.id)).map((d) => ({ id: d.id, name: d.name, count: d.events }));
-  const legacy = (await listDatasets()).filter((d) => !d.org && !d.id.startsWith("sample-") && !seen.has(d.id));
+  for (const d of pub) seen.add(d.id);
+  const legacy = (await listDatasets()).filter((d) => !d.org && !seen.has(d.id));
   return [...own, ...pub, ...legacy];
 }
