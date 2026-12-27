@@ -4,7 +4,7 @@ import { canEdit, canView, getSession, viewerOf } from "@/lib/tenancy";
 import { hasFeature } from "@/lib/plans";
 import { viewGrants } from "@/lib/views";
 import { SHAPE_IDS } from "@/lib/markers";
-import { DEFAULT_MARKER, type MarkerShape } from "@/lib/types";
+import { DEFAULT_MARKER, type MarkerShape, type TargetParcel } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +20,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
   return Response.json(ds);
 }
 
-// PATCH /api/datasets/:id  { theme?, marker?, name?, subtitle?, contexts?, view?, public?, region?, blurb? }
+// PATCH /api/datasets/:id  { theme?, marker?, name?, subtitle?, contexts?, view?, public?, region?, blurb?, targetParcel? }
 // -> Studio save. Editors only; public, region and blurb (the Loss Reports card) superusers only.
 export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
@@ -29,7 +29,7 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
   const user = await getSession();
   if (!user) return Response.json({ error: "Sign in" }, { status: 401 });
   if (!canEdit(ds, user)) return Response.json({ error: "Not allowed" }, { status: 403 });
-  const body = (await req.json().catch(() => ({}))) as { theme?: unknown; marker?: unknown; name?: unknown; subtitle?: unknown; contexts?: unknown; view?: unknown; public?: unknown; region?: unknown; blurb?: unknown };
+  const body = (await req.json().catch(() => ({}))) as { theme?: unknown; marker?: unknown; name?: unknown; subtitle?: unknown; contexts?: unknown; view?: unknown; public?: unknown; region?: unknown; blurb?: unknown; targetParcel?: unknown };
   // Publishing to Loss Reports and its card are for superusers.
   const listing = body.public !== undefined || body.region !== undefined || body.blurb !== undefined;
   if (listing && !user.superAdmin) return Response.json({ error: "Not allowed" }, { status: 403 });
@@ -66,10 +66,27 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
       ds.view = { longitude: v.longitude as number, latitude: v.latitude as number, zoom: v.zoom as number };
     }
   }
+  // Phase I ESA subject property. Editors set address, parcel id and coordinates.
+  if (body.targetParcel !== undefined) {
+    const parcel = parseTargetParcel(body.targetParcel);
+    if (!parcel) return Response.json({ error: "targetParcel needs a finite lat and lng" }, { status: 400 });
+    ds.targetParcel = parcel;
+  }
   if (!ds.owner) ds.owner = user.user.id;
   ds.savedAt = new Date().toISOString();
   await saveDataset(ds);
-  return Response.json({ ok: true, name: ds.name, subtitle: ds.subtitle ?? null, theme: ds.theme ?? null, marker: ds.marker ?? null, contexts: ds.contexts ?? [], view: ds.view ?? null, public: !!ds.public, region: ds.region ?? null, blurb: ds.blurb ?? null, cover: ds.cover ?? null, savedAt: ds.savedAt });
+  return Response.json({ ok: true, name: ds.name, subtitle: ds.subtitle ?? null, theme: ds.theme ?? null, marker: ds.marker ?? null, contexts: ds.contexts ?? [], view: ds.view ?? null, public: !!ds.public, region: ds.region ?? null, blurb: ds.blurb ?? null, cover: ds.cover ?? null, savedAt: ds.savedAt, targetParcel: ds.targetParcel ?? null });
+}
+
+function parseTargetParcel(raw: unknown): TargetParcel | null {
+  if (!raw || typeof raw !== "object") return null;
+  const p = raw as { address?: unknown; parcelId?: unknown; lat?: unknown; lng?: unknown };
+  const lat = typeof p.lat === "number" ? p.lat : typeof p.lat === "string" ? Number(p.lat) : NaN;
+  const lng = typeof p.lng === "number" ? p.lng : typeof p.lng === "string" ? Number(p.lng) : NaN;
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  const address = typeof p.address === "string" ? p.address.trim().slice(0, 200) : "";
+  const parcelId = typeof p.parcelId === "string" ? p.parcelId.trim().slice(0, 80) : "";
+  return { lat, lng, ...(address ? { address } : {}), ...(parcelId ? { parcelId } : {}) };
 }
 
 export async function DELETE(_req: Request, ctx: { params: Promise<{ id: string }> }) {

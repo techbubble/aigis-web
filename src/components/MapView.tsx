@@ -6,9 +6,12 @@ import maplibregl from "@/lib/map/maplibre";
 import type { StyleSpecification } from "maplibre-gl";
 import type { FilterSpecification } from "maplibre-gl";
 import type { FeatureCollection, LineString, Point } from "geojson";
-import type { GeoEvent, MapCamera, MarkerStyle } from "@/lib/types";
+import type { GeoEvent, MapCamera, MarkerStyle, TargetParcel } from "@/lib/types";
 import { drawArrowIcon, drawMarkerIcon, drawVehicleIcon, SHAPE_IDS, shapeAnchor } from "@/lib/markers";
 import type { MarkerShape } from "@/lib/types";
+import { isUndated } from "@/lib/esa/astm";
+import type { AstmRingId } from "@/lib/esa/astm";
+import { DEFAULT_RING_VISIBILITY, hitPaint, parcelGeoJSON, ringBbox, ringLabelsGeoJSON, ringsGeoJSON } from "@/lib/map/astm-layers";
 
 const CLUSTER_MAX_ZOOM = 15;
 const CLUSTER_RADIUS = 32;
@@ -102,6 +105,9 @@ export function MapView({
   onMapClick,
   placing = false,
   locked = false,
+  parcel = null,
+  rings = DEFAULT_RING_VISIBILITY,
+  colorByDatabase = false,
   children,
 }: {
   events: GeoEvent[];
@@ -139,17 +145,24 @@ export function MapView({
   placing?: boolean;
   // Pan, keyboard and double-click zoom off, while a note is being edited.
   locked?: boolean;
+  // Phase I ESA subject property: rings, parcel marker, and 1-mile opening fit.
+  parcel?: TargetParcel | null;
+  rings?: Record<AstmRingId, boolean>;
+  // Color hits by regulatory database instead of the story marker color.
+  colorByDatabase?: boolean;
   // Overlays positioned on the map, such as notes.
   children?: React.ReactNode;
 }) {
   const mapRef = useRef<MapRef>(null);
   // A remembered camera is only trusted if it still looks at the story: an
   // old view from before a fix, or one left far away, is dropped.
+  const parcelBounds = parcel ? ringBbox(parcel, 1) : null;
+  const homeBounds = parcelBounds ?? bounds;
   const [savedView] = useState(() => {
     const v = readView(viewKey);
-    return v && bounds && !lookingAt(v, bounds) ? null : v;
+    return v && homeBounds && !lookingAt(v, homeBounds) ? null : v;
   });
-  const opensOnFit = !initialBounds && !savedView && !defaultView && Boolean(bounds);
+  const opensOnFit = !initialBounds && !savedView && !defaultView && Boolean(homeBounds);
   const reportBounds = () => {
     const m = mapRef.current?.getMap();
     if (!m) return;
@@ -169,7 +182,10 @@ export function MapView({
   // Only the events inside the time window go to the map, so clustering
   // reflects what is on screen. The set is keyed by id list to avoid
   // re-indexing the cluster tree while the window slides without changes.
-  const visible = useMemo(() => events.filter((e) => e.t <= cursor && e.t <= to && (e.tEnd ?? e.t) >= from), [events, cursor, from, to]);
+  const visible = useMemo(
+    () => events.filter((e) => isUndated(e) || (Number.isFinite(e.t) && e.t <= cursor && e.t <= to && (e.tEnd ?? e.t) >= from)),
+    [events, cursor, from, to],
+  );
   const visibleKey = useMemo(() => visible.map((e) => e.id).join(","), [visible]);
   const visibleStable = useMemo(() => visible, [visibleKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -190,7 +206,8 @@ export function MapView({
           t: e.t,
           tEnd: e.tEnd ?? e.t,
           cat: e.category,
-          color,
+          color: colorByDatabase ? hitPaint(e, parcel).color : color,
+          hitLabel: colorByDatabase || parcel ? hitPaint(e, parcel).hitLabel : "",
           r: sizeBy && maxVal > 0 && e.value != null && e.value !== 0 ? (dense ? 3 : 5) + (dense ? 9 : 14) * Math.sqrt(Math.abs(e.value) / maxVal) : dense ? 3.5 : 6,
           hl: highlight ? (highlight.has(e.id) ? 1 : 0) : 1,
           sel: e.id === selectedId ? 1 : 0,
@@ -198,7 +215,7 @@ export function MapView({
       })),
     };
     return { geojson: fc, maxVal };
-  }, [events, visibleStable, color, highlight, selectedId, marker.sizeByValue]);
+  }, [events, visibleStable, color, highlight, selectedId, marker.sizeByValue, colorByDatabase, parcel]);
   void maxVal;
 
   const spiderOpen = spider && spider.key === visibleKey ? spider : null;
@@ -336,7 +353,7 @@ export function MapView({
       ref={setMapRef}
       mapLib={maplibregl}
       mapStyle={mapStyle}
-      initialViewState={initialBounds ? { bounds: initialBounds } : savedView ?? defaultView ?? (bounds ? { bounds, fitBoundsOptions: { maxZoom: 12 } } : { longitude: 0, latitude: 20, zoom: 1.5 })}
+      initialViewState={initialBounds ? { bounds: initialBounds } : savedView ?? defaultView ?? (homeBounds ? { bounds: homeBounds, fitBoundsOptions: { maxZoom: parcel ? 14 : 12 } } : { longitude: 0, latitude: 20, zoom: 1.5 })}
       style={{ width: "100%", height: "100%" }}
       interactiveLayerIds={["spider-points", "events", "clusters"]}
       dragPan={!locked}
@@ -346,7 +363,7 @@ export function MapView({
       onLoad={() => {
         // Fixed paddings can exceed a phone's screen, where MapLibre gives up
         // and shows the world; the fit here scales its padding to the screen.
-        if (opensOnFit && bounds) fitRef.current(bounds, 0, 12);
+        if (opensOnFit && homeBounds) fitRef.current(homeBounds, 0, parcel ? 14 : 12);
         reportBounds();
       }}
       onMoveEnd={reportBounds}
@@ -364,13 +381,40 @@ export function MapView({
       attributionControl={false}
     >
       <NavigationControl position="top-right" showCompass={false} />
-      {events.length > 0 && (
+      {(events.length > 0 || parcel) && (
         <FitAllControl
           onFit={() => {
             setSpider(null);
-            fit(bboxOf(events.map((e) => [e.lng, e.lat])), 900, 12);
+            if (parcel) fit(ringBbox(parcel, 1), 900, 14);
+            else fit(bboxOf(events.map((e) => [e.lng, e.lat])), 900, 12);
           }}
         />
+      )}
+      {parcel && (
+        <>
+          <Source id="astm-rings" type="geojson" data={ringsGeoJSON(parcel, rings)}>
+            <Layer id="astm-rings-fill" type="fill" paint={{ "fill-color": ["get", "color"], "fill-opacity": 0.06 }} />
+            <Layer id="astm-rings-line" type="line" paint={{ "line-color": ["get", "color"], "line-width": 1.6, "line-opacity": 0.85 }} />
+          </Source>
+          <Source id="astm-ring-labels" type="geojson" data={ringLabelsGeoJSON(parcel, rings)}>
+            <Layer
+              id="astm-ring-labels"
+              type="symbol"
+              layout={{ "text-field": ["get", "label"], "text-font": ["Noto Sans Regular"], "text-size": 11, "text-offset": [0, -0.6], "text-allow-overlap": true }}
+              paint={{ "text-color": ["get", "color"], "text-halo-color": "#ffffff", "text-halo-width": 1.2 }}
+            />
+          </Source>
+          <Source id="target-parcel" type="geojson" data={parcelGeoJSON(parcel)}>
+            <Layer id="target-parcel-halo" type="circle" paint={{ "circle-radius": 12, "circle-color": "#1769ff", "circle-opacity": 0.18 }} />
+            <Layer id="target-parcel" type="circle" paint={{ "circle-radius": 6, "circle-color": "#1769ff", "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 }} />
+            <Layer
+              id="target-parcel-label"
+              type="symbol"
+              layout={{ "text-field": ["get", "label"], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-offset": [0, 1.2], "text-anchor": "top", "text-allow-overlap": true }}
+              paint={{ "text-color": "#0f172a", "text-halo-color": "#ffffff", "text-halo-width": 1.4 }}
+            />
+          </Source>
+        </>
       )}
       <Source id="events" type="geojson" data={geojson} cluster clusterRadius={CLUSTER_RADIUS} clusterMaxZoom={CLUSTER_MAX_ZOOM}>
         <Layer
@@ -429,9 +473,20 @@ export function MapView({
             "icon-allow-overlap": true,
             "icon-ignore-placement": true,
             "symbol-sort-key": ["-", 0, ["get", "sel"]] as unknown as number,
+            ...(parcel
+              ? {
+                  "text-field": ["case", ["==", ["get", "sel"], 1], ["get", "hitLabel"], ""] as unknown as string,
+                  "text-font": ["Noto Sans Regular"],
+                  "text-size": 11,
+                  "text-offset": [0, 1.4],
+                  "text-anchor": "top" as const,
+                  "text-optional": true,
+                }
+              : {}),
           }}
           paint={{
             "icon-opacity": ["*", 1, hlFactor] as unknown as number,
+            ...(parcel ? { "text-color": "#0f172a", "text-halo-color": "#ffffff", "text-halo-width": 1.2 } : {}),
           }}
         />
       </Source>
@@ -512,8 +567,8 @@ function FitAllControl({ onFit }: { onFit: () => void }) {
       el.className = "maplibregl-ctrl maplibregl-ctrl-group";
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.title = "Fit all events";
-      btn.setAttribute("aria-label", "Fit all events");
+      btn.title = "Fit the search area";
+      btn.setAttribute("aria-label", "Fit the search area");
       btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>';
       btn.onclick = () => ref.current();
       el.appendChild(btn);
