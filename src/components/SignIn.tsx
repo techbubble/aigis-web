@@ -73,7 +73,7 @@ export function SignIn({ next, setupFor = null }: { next: string; setupFor?: str
           </p>
           <label className="mt-6 block text-xs font-medium uppercase tracking-[0.2em] text-dim">
             Organization name
-            <input autoFocus required value={orgName} onChange={(e) => setOrgName(e.target.value)} placeholder="Acme Realty Partners" maxLength={120} className={field} />
+            <input autoFocus required value={orgName} onChange={(e) => setOrgName(e.target.value)} placeholder="Northline Environmental" maxLength={120} className={field} />
           </label>
           <label className="mt-5 block text-xs font-medium uppercase tracking-[0.2em] text-dim">
             Industry
