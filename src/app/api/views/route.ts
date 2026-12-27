@@ -60,6 +60,8 @@ export async function POST(req: Request) {
       categories: strs(f.categories, 50),
       placeContains: typeof f.placeContains === "string" ? f.placeContains.slice(0, 200) : null,
       eventIds: strs(f.eventIds, 500),
+      recClasses: strs(f.recClasses, 20),
+      databases: strs(f.databases, 50),
     },
     caption: typeof b.caption === "string" ? b.caption.slice(0, 200) : null,
     contexts: strs(b.contexts, 10) ?? [],

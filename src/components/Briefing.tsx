@@ -7,7 +7,7 @@ import { isAstmBrief } from "@/lib/ai/brief";
 import { REC_CLASS_LABEL } from "@/lib/esa/astm";
 import { verifyBriefCitations } from "@/lib/esa/verify";
 import { windowStats } from "@/lib/analysis/window";
-import { inBounds, type Filter } from "./explorer-state";
+import { applyFilter, inBounds, EMPTY_FILTER, type Filter } from "./explorer-state";
 import { ThinkingIcon } from "./ThinkingIcon";
 
 const month = (t: number) => new Date(t).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
@@ -86,12 +86,10 @@ export function Briefing({
   // Bounds rounded so a sub-pixel drift does not count as a new region.
   const bb = useMemo(() => (viewBounds ? (viewBounds.map((v) => Math.round(v * 100) / 100) as [number, number, number, number]) : null), [viewBounds]);
   const events = useMemo(() => {
-    const pc = filter.placeContains?.toLowerCase() ?? null;
-    const cats = filter.categories ? new Set(filter.categories.map((c) => c.toLowerCase())) : null;
-    return inBounds(dataset.events, bb).filter((e) => (!cats || cats.has(e.category)) && (!pc || e.place.toLowerCase().includes(pc)));
-  }, [dataset, bb, filter.categories, filter.placeContains]);
+    return inBounds(applyFilter(dataset, { ...EMPTY_FILTER, ...filter, timeRange: null, eventIds: null }), bb);
+  }, [dataset, bb, filter]);
   const stats = useMemo(() => windowStats(dataset, win[0], win[1], events, bb), [dataset, win, events, bb]);
-  const key = `${win[0]}:${win[1]}:${bb?.join(",") ?? ""}:${filter.categories?.join(",") ?? ""}:${filter.placeContains ?? ""}:${enabled.join(",")}`;
+  const key = `${win[0]}:${win[1]}:${bb?.join(",") ?? ""}:${filter.categories?.join(",") ?? ""}:${filter.placeContains ?? ""}:${filter.recClasses?.join(",") ?? ""}:${filter.databases?.join(",") ?? ""}:${enabled.join(",")}`;
   // A shared briefing counts as written for the view it was shared from.
   const [seedKey] = useState(() => (initial ? key : null));
   const written = writtenFor ?? seedKey;
@@ -115,7 +113,7 @@ export function Briefing({
       const res = await fetch("/api/analyze", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ datasetId: dataset.id, from: win[0], to: win[1], bbox: bb, filter: { categories: filter.categories, placeContains: filter.placeContains }, contexts: enabled, via }),
+        body: JSON.stringify({ datasetId: dataset.id, from: win[0], to: win[1], bbox: bb, filter: { categories: filter.categories, placeContains: filter.placeContains, recClasses: filter.recClasses, databases: filter.databases }, contexts: enabled, via }),
         signal: ac.signal,
       });
       if (!res.ok || !res.body) throw new Error((await res.json().catch(() => ({ error: `HTTP ${res.status}` }))).error);

@@ -5,6 +5,7 @@ import { loadView } from "@/lib/views";
 import { loadDataset } from "@/lib/store";
 import { inBounds } from "@/components/explorer-state";
 import { NOTE_COLORS } from "@/lib/share-types";
+import { briefLead } from "@/lib/ai/brief";
 
 export const dynamic = "force-dynamic";
 
@@ -90,7 +91,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const headline = clip(brief?.headline || ds.name, 110);
   const size = headline.length > 80 ? 40 : headline.length > 55 ? 46 : 54;
   // The opening of the narrative, cut at a sentence end where one fits.
-  const narr = typeof brief?.narrative === "string" ? brief.narrative.split(/\n\s*\n/)[0].replace(/\[\d+\]/g, "").replace(/\s+/g, " ").trim() : "";
+  const narr = briefLead(brief).split(/\n\s*\n/)[0].replace(/\[\d+\]/g, "").replace(/\s+/g, " ").trim();
   const cutAt = narr.length > 230 ? narr.lastIndexOf(". ", 230) : -1;
   const lead = narr.length <= 230 ? narr : cutAt > 80 ? narr.slice(0, cutAt + 1) : clip(narr, 230);
 

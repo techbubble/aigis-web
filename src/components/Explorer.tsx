@@ -24,7 +24,10 @@ import { useClickOutside } from "@/lib/use-click-outside";
 import { AccountMenu, type SessionUser } from "./AccountMenu";
 import { NotesLayer } from "./Notes";
 import { noteVisible, type Note, type SharedView } from "@/lib/share-types";
-import type { Brief, BriefSource } from "@/lib/ai/brief";
+import type { BriefCitation } from "@/lib/ai/brief";
+import { useCitationViewer } from "./CitationViewer";
+import { ExportBriefButton } from "./ExportBriefButton";
+import type { BriefingShare } from "./Briefing";
 
 
 export function Explorer({
@@ -84,8 +87,10 @@ export function Explorer({
   const range = useMemo(() => rangeOf(dataset, filter), [dataset, filter]);
   const span = range[1] - range[0];
   const storedParcel = dataset.targetParcel && Number.isFinite(dataset.targetParcel.lat) && Number.isFinite(dataset.targetParcel.lng) ? dataset.targetParcel : null;
-  const esa = isEsaDataset(dataset) || Boolean(storedParcel);
-  const parcel = useMemo(() => (esa ? storedParcel ?? parcelFromDataset(dataset) : storedParcel), [esa, storedParcel, dataset]);
+  // Phase I ESA chrome is on for Studio and any story with events, so a
+  // consultant can set the subject parcel before ingest writes ESA fields.
+  const esa = studio || hasEvents || isEsaDataset(dataset) || Boolean(storedParcel);
+  const parcel = useMemo(() => storedParcel ?? (esa ? parcelFromDataset(dataset) : null), [esa, storedParcel, dataset]);
   const [rings, setRings] = useState<Record<AstmRingId, boolean>>(DEFAULT_RING_VISIBILITY);
   const [parcelSaving, setParcelSaving] = useState(false);
   const [parcelError, setParcelError] = useState<string | null>(null);
@@ -193,10 +198,13 @@ export function Explorer({
   };
 
   // Sharing: the view as it stands, with the briefing if one is finished.
-  const lastBrief = useRef<{ brief: Brief; sources: BriefSource[]; sig: string } | null>(null);
-  const onBrief = useCallback((b: { brief: Brief; sources: BriefSource[]; sig: string } | null) => {
+  const lastBrief = useRef<BriefingShare | null>(null);
+  const [exportShare, setExportShare] = useState<BriefingShare | null>(null);
+  const onBrief = useCallback((b: BriefingShare | null) => {
     lastBrief.current = b;
+    setExportShare(b);
   }, []);
+  const { openCitation, viewer: citationViewer } = useCitationViewer(dataset.sources);
   const [sharing, setSharing] = useState(false);
   const [shareUrl, setShareUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -576,6 +584,9 @@ export function Explorer({
               )}
             </span>
           )}
+          {!isNew && hasEvents && (
+            <ExportBriefButton datasetId={dataset.id} brief={exportShare?.brief ?? shared?.brief ?? null} citationFlags={exportShare?.citationFlags} via={shared?.id ?? null} />
+          )}
           {!isNew && (
             <div ref={wide ? shareRef : undefined} className="relative">
               <button onClick={share} disabled={sharing} className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-fog hover:border-glow/50 disabled:opacity-60" title={canShare ? "Copy a link to exactly this view" : "Sharing your stories is part of Pro"}>
@@ -727,7 +738,8 @@ export function Explorer({
         </div>
       )}
 
-      <DetailPanel event={selected} color={markerColor} onClose={() => setSelectedId(null)} onAsk={ask} />
+      <DetailPanel event={selected} color={markerColor} onClose={() => setSelectedId(null)} onAsk={ask} sources={dataset.sources} />
+      {citationViewer}
 
       {/* Right panel */}
       <aside
@@ -772,6 +784,7 @@ export function Explorer({
                 briefInitial={shared?.brief ? { brief: shared.brief, sources: shared.sources ?? [] } : null}
                 briefFrozen={pinned}
                 onBrief={onBrief}
+                onCitation={(c: BriefCitation) => openCitation(c)}
                 briefKey={briefKey}
                 via={shared?.id ?? null}
                 researchAllowed={pro}

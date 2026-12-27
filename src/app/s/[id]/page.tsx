@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ExplorerPage } from "@/components/ExplorerPage";
 import { loadDataset } from "@/lib/store";
 import { loadView } from "@/lib/views";
+import { briefLead } from "@/lib/ai/brief";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const ds = view && (await loadDataset(view.datasetId, { email: null, orgId: null, superuser: false, grant: true }));
   if (!view || !ds) return {};
   const title = view.brief?.headline ? `${view.brief.headline} · ${ds.name}` : `${ds.name} · Telligis`;
-  const lead = typeof view.brief?.narrative === "string" ? view.brief.narrative.split(/\n\s*\n/)[0].replace(/\[\d+\]/g, "").trim() : "";
+  const lead = briefLead(view.brief).split(/\n\s*\n/)[0].replace(/\[\d+\]/g, "").trim();
   const description = `${month(view.window[0])} to ${month(view.window[1])}.${lead ? ` ${lead}` : ""}`.slice(0, 300);
   const image = { url: `/s/${id}/image`, width: 1200, height: 630, alt: title };
   return {
