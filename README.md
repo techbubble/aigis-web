@@ -1,34 +1,26 @@
 # Telligis
 
-**Geographic intelligence for commercial real estate**
+**Phase I ESA workpapers for ASTM E1527-21**
 
-Telligis is a geographic intelligence system. Drop in research reports, filings, spreadsheets, scans or news. Telligis pulls out every fact that has a place and a time, puts it on a timeline map, and then does the analyst's work: select any window on the timeline and it counts what is inside, compares it with the window before, pulls in the outside context you have switched on, and writes a briefing on what changed, where, and what it may mean. Ask it questions and it answers from the data and the outside world, with citations, and moves the map itself.
+Telligis is an analyst workpaper for environmental and engineering consultancies. Drop in LightBox EDR or ERIS radius reports, historicals, and prior Phase I/II PDFs. Telligis pulls out every finding that has a place and a time, puts it on a timeline map centered on the target parcel with ASTM search radii, and writes a structured REC briefing with click-to-source page and table citations. Ask it questions and it answers from the package, with citations, and moves the map itself.
+
+Telligis does not replace the Environmental Professional and does not issue a signed ASTM opinion.
 
 Live at [telligis.com](https://telligis.com).
 
-![Documents flow through extraction into events that land on an animated globe](public/workflow.svg)
+![EDR and ERIS reports and Phase I PDFs flow through extraction into findings that land on an animated globe](public/workflow.svg)
 
 ## What it does
 
-1. **Ingest.** Upload PDFs, Word files, Markdown, text, HTML, CSV, XLSX or photos. Text is chunked and read by the model, which returns structured events (what, where, when, category, value, confidence, source quote). Spreadsheets are mapped column to field once, then converted row by row. Photos take place and time from EXIF; the vision model writes the caption and recognizes the landmark. Places without coordinates are geocoded against OpenStreetMap, with the model as the gazetteer of last resort.
+1. **Ingest.** Upload EDR/ERIS radius reports, prior Phase I/II PDFs, historicals, Word files, Markdown, text, HTML, CSV, XLSX or photos. Text is chunked and read by the model, which returns structured findings (what, where, when, category, value, confidence, source quote). Spreadsheets are mapped column to field once, then converted row by row. Photos take place and time from EXIF; the vision model writes the caption and recognizes the landmark. Places without coordinates are geocoded against OpenStreetMap, with the model as the gazetteer of last resort.
 2. **Analyze.** A deterministic pattern engine scores temporal bursts, spatial hotspots, value outliers, lead/lag correlations between categories, and gaps. The findings are stored with the dataset and become evidence for the briefings and the agent.
-3. **Discover.** A discovery pass reads computed evidence for the whole story (time slices, each place's trajectory when the events carry a value, how categories diverge, what the documents state, the pattern engine's findings) and writes the five to eight findings a reader should see first: turning points, divergences, leaders and laggards, connections between what the documents claimed and what the numbers did, outliers. They open the Intelligence panel as cards; each one points the map at its evidence.
-4. **Propose context.** After extraction the model proposes four to six outside sources that would explain the events: an industry index, a government series, a regulator's actions, a news beat. They are stored with the story as switches. Nothing is fetched until a user turns one on.
-5. **Brief the window.** The timeline window is the unit of analysis. For whatever span is selected, Telligis computes the counts by category and place, the value distribution, the change against the previous span of equal length and the findings that overlap it, researches each enabled context topic on the live web, and streams a briefing: headline, what the window shows, outside context with citations, what it may mean, what to ask next.
-6. **Explore.** Ask questions in the panel. The agent knows what the viewer is looking at, cites places, dates and counts, queries the dataset through tools, researches outside sources when a context topic is on, and moves the map itself (filter, highlight, fly) so the answer is shown, not just described.
+3. **Discover.** A discovery pass reads computed evidence for the whole package (time slices, each place's trajectory when the findings carry a value, how categories diverge, what the documents state, the pattern engine's findings) and writes the five to eight findings a reader should see first: turning points, divergences, leaders and laggards, connections between what the documents claimed and what the records show, outliers. They open the Intelligence panel as cards; each one points the map at its evidence.
+4. **Propose context.** After extraction the model proposes four to six outside sources that would explain the findings: an agency database, a government series, a regulator's actions, a published site record. They are stored with the package as switches. Nothing is fetched until a user turns one on.
+5. **Brief the window.** The timeline window is the unit of analysis. For whatever span is selected, Telligis computes the counts by category and place, the value distribution, the change against the previous span of equal length and the findings that overlap it, researches each enabled context topic on the live web, and streams an ASTM E1527-21 structured REC briefing: headline, what the window shows, outside context with citations, what it may mean, what to ask next.
+6. **Explore.** Ask questions in the panel. The agent knows what the viewer is looking at, cites places, dates, pages and tables, queries the dataset through tools, researches outside sources when a context topic is on, and moves the map itself (filter, highlight, fly) so the answer is shown, not just described.
 7. **Appearance.** Pick a basemap and marker style in Studio and save the map position viewers open on.
 
-Every saved map is a **story**. Studio creates and edits; View is read-only for sharing.
-
-## Demo
-
-One pre-built story ships with the app, built entirely from public research documents:
-
-| Story | Sources |
-| --- | --- |
-| U.S. Housing Markets | Freddie Mac House Price Index (185 metros, quarterly since 2019, with year-over-year change computed from the master file), Freddie Mac Multifamily Outlook 2024, Midyear 2024 and 2025, FHFA House Price Index quarterly report 2026 Q2 |
-
-The source files are in `public/samples/housing-markets/` next to the prebuilt `dataset.json`.
+Every saved map is a **package**. Studio creates and edits; View is read-only for sharing.
 
 ## Models
 
@@ -98,7 +90,7 @@ src/lib/ai         model IDs, shared tool schemas, discovery pass, context propo
 src/lib/analysis   pattern engine, window statistics, discovery evidence
 src/lib/map        style generator
 src/lib/geo        geocoding
-public/samples     the bundled demo: source documents and prebuilt dataset
+public             static assets, including the workflow diagrams
 ```
 
 Map data © OpenStreetMap contributors, tiles by OpenFreeMap.

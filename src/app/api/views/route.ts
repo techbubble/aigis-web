@@ -33,8 +33,8 @@ export async function POST(req: Request) {
   // Anyone who can see the story may share it; so may someone exploring a
   // shared link to it.
   if (!canView(ds, session) && !(await viewGrants(typeof b.via === "string" ? b.via : null, ds.id))) return Response.json({ error: "Story not found" }, { status: 404 });
-  // Links to an organization's own stories are part of Pro; the public
-  // loss reports can be shared by anyone.
+  // Links to an organization's own packages are part of Pro; public
+  // examples can be shared by anyone.
   if (!ds.public && ds.org && !session?.superAdmin && !hasFeature(await orgPlan(ds.org), "share")) return Response.json({ error: "Sharing your stories is part of Pro.", code: "pro" }, { status: 403 });
   const user = session?.user ?? null;
 
@@ -60,6 +60,8 @@ export async function POST(req: Request) {
       categories: strs(f.categories, 50),
       placeContains: typeof f.placeContains === "string" ? f.placeContains.slice(0, 200) : null,
       eventIds: strs(f.eventIds, 500),
+      recClasses: strs(f.recClasses, 20),
+      databases: strs(f.databases, 50),
     },
     caption: typeof b.caption === "string" ? b.caption.slice(0, 200) : null,
     contexts: strs(b.contexts, 10) ?? [],

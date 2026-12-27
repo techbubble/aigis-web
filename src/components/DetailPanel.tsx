@@ -1,15 +1,37 @@
 "use client";
 
 import { useState } from "react";
-import type { GeoEvent } from "@/lib/types";
+import type { GeoEvent, SourceFile } from "@/lib/types";
 import { fmtDate, fmtNum } from "@/lib/format";
+import { citationLabel, citationOf } from "@/lib/esa/citations";
 import { Lightbox } from "./Lightbox";
+import { CitationViewer } from "./CitationViewer";
 
-export function DetailPanel({ event, color, onClose, onAsk }: { event: GeoEvent | null; color: string; onClose: () => void; onAsk: (q: string) => void }) {
-  const [zoom, setZoom] = useState(false);
+const NO_SOURCES: SourceFile[] = [];
+
+export function DetailPanel({
+  event,
+  color,
+  onClose,
+  onAsk,
+  sources = NO_SOURCES,
+}: {
+  event: GeoEvent | null;
+  color: string;
+  onClose: () => void;
+  onAsk: (q: string) => void;
+  sources?: SourceFile[];
+}) {
+  const [zoomFor, setZoomFor] = useState<string | null>(null);
+  const [citeFor, setCiteFor] = useState<string | null>(null);
+  const citation = event ? citationOf(event, sources) : null;
+  const zoom = !!event && zoomFor === event.id;
+  const citeOpen = !!event && citeFor === event.id;
+  const showCite = !!citation && (!!event?.sourceQuote || citation.page != null || !!citation.table || !!citation.section);
   return (
     <>
-    {zoom && event?.media && <Lightbox media={event.media} title={event.title} caption={event.summary} onClose={() => setZoom(false)} />}
+    {zoom && event?.media && <Lightbox media={event.media} title={event.title} caption={event.summary} onClose={() => setZoomFor(null)} />}
+    {citeOpen && citation && <CitationViewer key={event.id} citation={citation} sources={sources} onClose={() => setCiteFor(null)} />}
     <aside
       className={`pointer-events-auto absolute left-0 top-0 z-20 flex h-full w-[380px] max-w-[90vw] flex-col border-r border-line bg-ink/95 shadow-2xl backdrop-blur transition-transform duration-300 ${
         event ? "translate-x-0" : "-translate-x-full"
@@ -39,7 +61,7 @@ export function DetailPanel({ event, color, onClose, onAsk }: { event: GeoEvent 
 
           <div className="scroll-thin flex-1 overflow-auto px-5 py-4 text-sm">
             {event.media && (
-              <button onClick={() => setZoom(true)} className="group relative mb-4 block w-full overflow-hidden rounded-lg border border-line bg-ink-2" title="View larger">
+              <button onClick={() => setZoomFor(event.id)} className="group relative mb-4 block w-full overflow-hidden rounded-lg border border-line bg-ink-2" title="View larger">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={event.media.thumb} alt={event.title} className="block w-full object-cover transition group-hover:scale-[1.02]" style={{ aspectRatio: `${event.media.w} / ${event.media.h}` }} />
                 <span className="absolute bottom-2 right-2 rounded bg-black/60 px-1.5 py-0.5 text-[10px] text-white opacity-0 transition group-hover:opacity-100">View larger</span>
@@ -83,10 +105,35 @@ export function DetailPanel({ event, color, onClose, onAsk }: { event: GeoEvent 
               </div>
             )}
 
+            {showCite && citation && (
+              <div className="mt-5">
+                <div className="text-xs uppercase tracking-wider text-dim">Citation</div>
+                <button
+                  type="button"
+                  onClick={() => setCiteFor(event.id)}
+                  className="mt-1.5 flex flex-wrap gap-1.5 text-left"
+                  title="Open the cited source"
+                >
+                  {citation.page != null && <span className="rounded border border-line bg-ink-2 px-1.5 py-0.5 text-xs text-fog hover:bg-ink-3">p. {citation.page}</span>}
+                  {citation.table && <span className="rounded border border-line bg-ink-2 px-1.5 py-0.5 text-xs text-fog hover:bg-ink-3">Table {citation.table}</span>}
+                  {citation.section && <span className="rounded border border-line bg-ink-2 px-1.5 py-0.5 text-xs text-fog hover:bg-ink-3">{citation.section}</span>}
+                  {citation.page == null && !citation.table && !citation.section && (
+                    <span className="rounded border border-line bg-ink-2 px-1.5 py-0.5 font-mono text-xs text-fog hover:bg-ink-3">{citationLabel(citation)}</span>
+                  )}
+                </button>
+              </div>
+            )}
+
             {event.sourceQuote && (
               <div className="mt-5">
                 <div className="text-xs uppercase tracking-wider text-dim">From the source</div>
-                <blockquote className="mt-1.5 border-l-2 border-line pl-3 text-xs italic leading-relaxed text-mist">{event.sourceQuote}</blockquote>
+                {event.media && event.geocoder === "exif" ? (
+                  <blockquote className="mt-1.5 border-l-2 border-line pl-3 text-xs italic leading-relaxed text-mist">{event.sourceQuote}</blockquote>
+                ) : (
+                  <button type="button" onClick={() => setCiteFor(event.id)} className="mt-1.5 w-full text-left" title="Open the cited source">
+                    <blockquote className="border-l-2 border-line pl-3 text-xs italic leading-relaxed text-mist hover:border-glow hover:text-fog">{event.sourceQuote}</blockquote>
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -119,4 +166,3 @@ function geocoderLabel(g: GeoEvent["geocoder"]) {
   if (g === "exif") return "Photo GPS (EXIF)";
   return g === "source" ? "coordinates in source" : g === "model" ? "Telligis" : g === "photon" ? "Photon (OSM)" : "Nominatim (OSM)";
 }
-

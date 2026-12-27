@@ -34,8 +34,38 @@ export const ExtractedEventSchema = z.object({
   entities: z.array(z.string()).describe("Named people, organizations or products involved"),
   confidence: z.number().describe("0 to 1 confidence that this is a real, correctly located, correctly dated event"),
   sourceQuote: z.string().describe("Verbatim short excerpt from the source supporting this event"),
+  // ESA citation and classification. Optional so older extractors and photos stay valid.
+  page: z.number().nullable().optional().describe("1-based page number in the source PDF, else null"),
+  table: z.string().nullable().optional().describe("Table title or number this fact was read from, else null"),
+  section: z.string().nullable().optional().describe("Section header this fact sits under, else null"),
+  database: z
+    .string()
+    .nullable()
+    .optional()
+    .describe("ESA database or packet section, e.g. LUST, spills, dry_cleaner, sanborn, city_directory"),
+  distanceMi: z.number().nullable().optional().describe("Distance from the subject property in miles, else null"),
+  direction: z.string().nullable().optional().describe("Direction from the subject property, e.g. NNE, else null"),
+  finding: z
+    .enum(["REC", "HREC", "CREC", "de_minimis", "not_a_rec", "unreviewed"])
+    .nullable()
+    .optional()
+    .describe("ASTM E1527-21 finding classification, or unreviewed"),
+  datePrecision: z
+    .enum(["exact", "month", "year", "unknown"])
+    .nullable()
+    .optional()
+    .describe("How precisely the event date is known"),
 });
 export type ExtractedEvent = z.infer<typeof ExtractedEventSchema>;
+
+export const FINDINGS = ["REC", "HREC", "CREC", "de_minimis", "not_a_rec", "unreviewed"] as const;
+export type Finding = (typeof FINDINGS)[number];
+
+export const DATE_PRECISIONS = ["exact", "month", "year", "unknown"] as const;
+export type DatePrecision = (typeof DATE_PRECISIONS)[number];
+
+export const DOC_VENDORS = ["edr", "eris", "phase1", "phase2", "boring", "groundwater", "other"] as const;
+export type DocVendor = (typeof DOC_VENDORS)[number];
 
 export const ExtractionResultSchema = z.object({
   events: z.array(ExtractedEventSchema),
@@ -86,6 +116,50 @@ export type GeoEvent = {
   geocoder: "source" | "model" | "photon" | "nominatim" | "exif";
   // Present when the event was derived from a photo.
   media?: EventMedia;
+  // ESA citation and classification (ASTM E1527-21). All optional.
+  docId?: string;
+  page?: number | null;
+  table?: string | null;
+  section?: string | null;
+  database?: string;
+  distanceMi?: number;
+  distanceMiles?: number | null;
+  direction?: string | null;
+  finding?: Finding;
+  recClass?: RecClass;
+  datePrecision?: DatePrecision;
+  undated?: boolean;
+  yearOnly?: boolean;
+  orphan?: boolean;
+};
+
+// ASTM orphan / unmapped listing: kept even when the packet has no coordinates.
+export type OrphanSite = {
+  id: string;
+  title: string;
+  summary: string;
+  place: string;
+  sourceFile: string;
+  sourceQuote: string;
+  docId?: string;
+  page?: number | null;
+  table?: string | null;
+  section?: string | null;
+  database?: string;
+  recClass?: RecClass;
+  datePrecision?: DatePrecision;
+  start?: string | null;
+};
+
+// ASTM E1527-21 finding class. unreviewed is the default until a professional classifies the hit.
+export type RecClass = "REC" | "HREC" | "CREC" | "de_minimis" | "not_a_rec" | "unreviewed";
+
+// The parcel a Phase I ESA is written about. The map centers on it and ASTM rings are drawn from it.
+export type TargetParcel = {
+  address?: string;
+  parcelId?: string;
+  lat: number;
+  lng: number;
 };
 
 export type EventMedia = {
@@ -100,7 +174,7 @@ export type EventMedia = {
 
 export type SourceFile = {
   name: string;
-  kind: "table" | "text" | "pdf" | "image" | "photo" | "json";
+  kind: "table" | "text" | "pdf" | "docx" | "image" | "photo" | "json";
   bytes: number;
   rows?: number;
   chunks?: number;
@@ -110,6 +184,13 @@ export type SourceFile = {
   docId?: string;
   visibility?: Visibility;
   uploadedBy?: string;
+  // Private original-file metadata.
+  storageKey?: string;
+  pageCount?: number;
+  mimeType?: string;
+  vendor?: DocVendor;
+  // True when the original bytes were stored and /api/documents/:id/file can serve them.
+  fileStored?: boolean;
 };
 
 // Who may see a document: the person who added it, their organization, or everyone.
@@ -132,6 +213,8 @@ export type Dataset = {
   createdAt: string;
   sources: SourceFile[];
   events: GeoEvent[];
+  // Unmapped ASTM orphan sites retained from the packet. Not plotted.
+  orphans?: OrphanSite[];
   summary: DatasetSummary;
   insights?: Insight[];
   // Outside sources the ingest proposed for deeper analysis; the user turns them on.
@@ -145,15 +228,15 @@ export type Dataset = {
   // The camera viewers open on: saved from Studio with "Save current view as default".
   view?: MapCamera;
   // Ownership: the organization the story belongs to, and who created it.
-  // Gallery stories and stories from before organizations have no org.
+  // Public stories and stories from before organizations have no org.
   org?: string;
   owner?: string;
   editors?: string[];
   savedAt?: string;
   // Position in the owner's list of stories (lower first).
   position?: number;
-  // Listed in Loss Reports and open to everyone. Superusers edit public
-  // stories like their own; the listing card uses the fields below.
+  // Open to everyone. Superusers edit public stories like their own; the
+  // listing card uses the fields below.
   public?: boolean;
   region?: string;
   blurb?: string;
@@ -166,6 +249,8 @@ export type Dataset = {
   composed?: boolean;
   rule?: "organization";
   discoveryKey?: string;
+  // Subject property of a Phase I ESA story. Optional so existing stories keep loading.
+  targetParcel?: TargetParcel;
   // Set when loaded: the documents changed since the discoveries were written.
   stale?: boolean;
 };
@@ -219,5 +304,21 @@ export type IngestProgress =
   | { type: "status"; message: string; pct?: number }
   | { type: "source"; source: SourceFile }
   | { type: "events"; count: number }
+  | { type: "job"; jobId: string; status: IngestJobStatus; pct?: number }
   | { type: "done"; datasetId: string; summary: DatasetSummary }
   | { type: "error"; message: string };
+
+export type IngestJobStatus = "queued" | "running" | "done" | "error";
+
+export type IngestJobView = {
+  id: string;
+  status: IngestJobStatus;
+  pct: number;
+  message: string;
+  datasetId: string | null;
+  storyId: string | null;
+  error: string | null;
+  summary?: DatasetSummary;
+  createdAt: string;
+  updatedAt: string;
+};

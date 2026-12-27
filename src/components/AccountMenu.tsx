@@ -57,7 +57,7 @@ export function AccountMenu({ user, compact = false }: { user: SessionUser; comp
             </div>
             {(user.superAdmin || user.org?.plan !== "free") && (
               <Link href="/studio" onClick={() => setOpen(false)} className="block rounded-lg px-2.5 py-2 text-fog hover:bg-ink-3" role="menuitem">
-                New story
+                New package
               </Link>
             )}
             {user.org && (

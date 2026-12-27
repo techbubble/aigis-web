@@ -6,15 +6,16 @@ import { PLANS, PRICE, type Plan } from "@/lib/plans";
 import { UpgradeButton } from "./UpgradeButton";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Pricing · Telligis", description: "Telligis Free, Solo, Pro and Enterprise plans. Free includes the public loss reports. Solo is one person with private stories of their own. Pro adds your team, sharing, notes, map design, outside research and unlimited stories." };
+export const metadata: Metadata = { title: "Pricing · Telligis", description: "Telligis firm plans for Phase I ESA consultancies. Free is a limited evaluation. Solo is $500 a month for one analyst. Pro is $1,500 a month for a team, with sharing, notes, map design, outside research and unlimited packages. Per-report work is $150–$250." };
 
 type Cell = string | boolean;
 const ROWS: { label: string; free: Cell; solo: Cell; pro: Cell; ent?: Cell }[] = [
-  { label: "Public loss reports", free: true, solo: true, pro: true },
-  { label: "Shared links to an exact view", free: "Public loss reports", solo: "Public loss reports", pro: "Any story", ent: "Any story" },
-  { label: "Your own stories", free: false, solo: `Up to ${PLANS.solo.stories}, private to you`, pro: "Unlimited", ent: "Unlimited" },
-  { label: "Briefings and answers on your own data", free: false, solo: true, pro: true },
-  { label: "Documents and stories shared with your team", free: false, solo: false, pro: true },
+  { label: "Evaluation access", free: "Limited", solo: true, pro: true },
+  { label: "Shared links to an exact view", free: false, solo: false, pro: "Any package", ent: "Any package" },
+  { label: "Phase I packages from your files", free: false, solo: `Up to ${PLANS.solo.stories}, private to you`, pro: "Unlimited", ent: "Unlimited" },
+  { label: "REC briefings and answers on your own data", free: false, solo: true, pro: true },
+  { label: "Click-to-source page and table citations", free: false, solo: true, pro: true },
+  { label: "Documents and packages shared with your team", free: false, solo: false, pro: true },
   { label: "Seats", free: `${PLANS.free.seats}`, solo: `${PLANS.solo.seats}`, pro: `${PLANS.pro.seats} included, more at $${PRICE.extraSeatMonthly} each`, ent: "As many as you need" },
   { label: "Notes on the map, private or shared with your team", free: false, solo: false, pro: true },
   { label: "Notes included in briefings", free: false, solo: false, pro: true },
@@ -52,7 +53,7 @@ export default async function PricingPage() {
         <section className="relative z-10 mx-auto max-w-6xl px-6 pb-10 pt-8 text-center md:pt-14">
           <h1 className="text-balance text-4xl font-semibold tracking-tight md:text-6xl">Pricing</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mist md:text-xl">
-            Free includes the public loss reports. Solo is one person with up to {PLANS.solo.stories} private stories of their own. Pro adds your team, sharing, notes, map design, outside research and unlimited stories.
+            Firm plans for environmental and engineering consultancies. Free is a limited evaluation. Solo is ${PRICE.soloMonthly} a month for one analyst. Pro is ${PRICE.proMonthly} a month for a team, with sharing, notes, map design, outside research and unlimited Phase I packages. Per-report work is ${PRICE.reportMin}–${PRICE.reportMax}.
           </p>
         </section>
       </div>
@@ -63,7 +64,7 @@ export default async function PricingPage() {
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-5xl font-semibold tracking-tight">$0</span>
           </div>
-          <p className="mt-3 text-base text-mist">The public loss reports, with briefings and answers on each.</p>
+          <p className="mt-3 text-base text-mist">Limited evaluation for one person. Building packages from your own files starts at Solo.</p>
           <ul className="mt-6 space-y-2.5 text-[15px] text-fog">
             {ROWS.filter((r) => adds(r, "free")).map((r) => (
               <li key={r.label} className="flex gap-2.5">
@@ -73,7 +74,7 @@ export default async function PricingPage() {
           </ul>
           <div className="mt-auto pt-8">
             {state === "signed-out" || state === "no-org" ? (
-              <Link href="/signin?next=%2F" className="inline-flex w-full justify-center rounded-full border border-fog/60 px-6 py-3 text-base font-semibold text-fog hover:bg-fog/5">
+              <Link href="/signin?next=%2Fstudio" className="inline-flex w-full justify-center rounded-full border border-fog/60 px-6 py-3 text-base font-semibold text-fog hover:bg-fog/5">
                 Start free
               </Link>
             ) : (
@@ -88,7 +89,7 @@ export default async function PricingPage() {
             <span className="text-5xl font-semibold tracking-tight">${PRICE.soloMonthly}</span>
             <span className="text-mist">per month</span>
           </div>
-          <p className="mt-3 text-base text-mist">One person, with up to {PLANS.solo.stories} private stories built from their own files.</p>
+          <p className="mt-3 text-base text-mist">One analyst, with up to {PLANS.solo.stories} private Phase I packages built from EDR/ERIS dumps and prior reports. Cited REC briefings included.</p>
           <ul className="mt-6 space-y-2.5 text-[15px] text-fog">
             <li className="flex gap-2.5">
               <Check /> <span>Everything in Free</span>
@@ -105,14 +106,14 @@ export default async function PricingPage() {
         </div>
 
         <div className="relative flex flex-col rounded-3xl border-2 border-glow bg-ink p-8 shadow-[0_30px_60px_-30px_rgba(23,105,255,0.45)]">
-          <div className="absolute -top-3 left-8 rounded-full bg-glow px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink">For teams</div>
+          <div className="absolute -top-3 left-8 rounded-full bg-glow px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink">For firms</div>
           <div className="text-sm font-semibold uppercase tracking-[0.2em] text-glow">Pro</div>
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-5xl font-semibold tracking-tight">${PRICE.proMonthly}</span>
             <span className="text-mist">per month</span>
           </div>
           <p className="mt-3 text-base text-mist">
-            Includes {PLANS.pro.seats} seats. Add seats at ${PRICE.extraSeatMonthly} per seat per month.
+            Includes {PLANS.pro.seats} seats for a consultancy team. Share packages, notes and cited briefings. Add seats at ${PRICE.extraSeatMonthly} per seat per month.
           </p>
           <ul className="mt-6 space-y-2.5 text-[15px] text-fog">
             <li className="flex gap-2.5">
@@ -134,7 +135,7 @@ export default async function PricingPage() {
           <div className="mt-4 flex items-baseline gap-2">
             <span className="text-5xl font-semibold tracking-tight">Custom</span>
           </div>
-          <p className="mt-3 text-base text-mist">For organizations that need more seats, custom features or integration.</p>
+          <p className="mt-3 text-base text-mist">For firms that need more seats, custom features, integration, or per-report invoicing at ${PRICE.reportMin}–${PRICE.reportMax}.</p>
           <ul className="mt-6 space-y-2.5 text-[15px] text-fog">
             <li className="flex gap-2.5">
               <Check /> <span>Everything in Pro</span>
@@ -155,8 +156,9 @@ export default async function PricingPage() {
 
       <section className="mx-auto max-w-7xl px-6 pt-16">
         <h2 className="text-2xl font-semibold tracking-tight">Compare plans</h2>
+        <p className="mt-2 text-sm text-mist md:hidden">Swipe the table sideways to compare Pro and Enterprise.</p>
         <div className="mt-5 overflow-x-auto rounded-2xl border border-line">
-          <table className="w-full min-w-[760px] text-left text-[15px]">
+          <table className="w-full min-w-[640px] text-left text-[15px]">
             <thead className="bg-ink-2 text-xs uppercase tracking-[0.14em] text-dim">
               <tr>
                 <th className="px-5 py-3 font-semibold">Feature</th>
@@ -183,11 +185,11 @@ export default async function PricingPage() {
 
       <section className="mx-auto max-w-7xl px-6 pb-24 pt-10">
         <p className="text-sm leading-relaxed text-mist">
-          Seats are per organization. The first person to sign up becomes its admin and, on Pro, invites the others. For more seats, custom features or integration,{" "}
+          Seats are per organization. The first person to sign up becomes its admin and, on Pro, invites the others. Firm plans are ${PRICE.soloMonthly}–${PRICE.proMonthly} a month. Per-report pricing of ${PRICE.reportMin}–${PRICE.reportMax} is available on request. For more seats, custom features, integration or per-report terms,{" "}
           <Link href="/contact?topic=Enterprise" className="text-glow underline decoration-glow/40 underline-offset-2">
             contact us
-          </Link>{" "}
-          about Enterprise. See the{" "}
+          </Link>
+          . Telligis is an analyst workpaper; it does not replace the Environmental Professional. See the{" "}
           <Link href="/faq" className="text-glow underline decoration-glow/40 underline-offset-2">
             FAQ
           </Link>

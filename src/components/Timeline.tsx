@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GeoEvent } from "@/lib/types";
 import { fmtDate } from "@/lib/format";
 import { PERIODS, periodBounds, periodLabel, periodsInSpan, type Period } from "@/lib/period";
+import { formatEventDate, isUndated, isYearOnly } from "@/lib/esa/astm";
 
 // Two-band timeline in the spirit of SIMILE Exhibit/Timeline. The time window
 // is the region the map shows: slide it to scrub, resize it to widen or narrow
@@ -36,9 +37,11 @@ type Props = {
 
 export function Timeline(p: Props) {
   const { events, color, range, window: win } = p;
+  const dated = useMemo(() => events.filter((e) => !isUndated(e) && Number.isFinite(e.t)), [events]);
+  const undated = useMemo(() => events.filter((e) => isUndated(e)), [events]);
   const [wFrom, wTo] = win;
   const wWidth = Math.max(MIN, wTo - wFrom);
-  const span = Math.max(1, range[1] - range[0]);
+  const span = Math.max(1, Number.isFinite(range[0]) && Number.isFinite(range[1]) ? range[1] - range[0] : 1);
   const wrapRef = useRef<HTMLDivElement>(null);
   const detRef = useRef<SVGSVGElement>(null);
   const ovRef = useRef<SVGSVGElement>(null);
@@ -92,11 +95,11 @@ export function Timeline(p: Props) {
   }, [view, vspan, width]);
 
   const snapped = PERIODS.find((pp) => isPeriod(win, pp)) ?? null;
-  const inWindow = useCallback((e: GeoEvent) => e.t < wTo && (e.tEnd ?? e.t) >= wFrom, [wFrom, wTo]);
+  const inWindow = useCallback((e: GeoEvent) => isUndated(e) || (Number.isFinite(e.t) && e.t < wTo && (e.tEnd ?? e.t) >= wFrom), [wFrom, wTo]);
 
   // Events in view, laid out in lanes (events that do not fit a lane are
   // drawn as dots without a label); a histogram only for very dense views.
-  const inView = useMemo(() => events.filter((e) => e.t >= view[0] - vspan * 0.1 && e.t <= view[1] + vspan * 0.1), [events, view, vspan]);
+  const inView = useMemo(() => dated.filter((e) => e.t >= view[0] - vspan * 0.1 && e.t <= view[1] + vspan * 0.1), [dated, view, vspan]);
   const sparse = inView.length <= 1500;
   const lanes = useMemo(() => {
     if (!sparse) return [];
@@ -134,13 +137,14 @@ export function Timeline(p: Props) {
   const ov = useMemo(() => {
     const N = 160;
     const counts = new Array<number>(N).fill(0);
-    for (const e of events) {
+    for (const e of dated) {
+      if (!Number.isFinite(e.t)) continue;
       const i = Math.min(N - 1, Math.max(0, Math.floor(((e.t - range[0]) / span) * N)));
       counts[i]++;
     }
     const max = Math.max(1, ...counts);
     return counts.map((c) => c / max);
-  }, [events, range, span]);
+  }, [dated, range, span]);
 
   // Detail band: drag slides the window, click centers it, wheel resizes it.
   const drag = useRef<{ x0: number; w0: [number, number]; moved: boolean; snap: Period | null } | null>(null);
@@ -261,7 +265,8 @@ export function Timeline(p: Props) {
       setWindow(a, b);
     } else setWindow(wFrom + dir * wWidth, wTo + dir * wWidth);
   };
-  const label = snapped ? periodLabel(wFrom, snapped) : `${fmtDate(wFrom, wWidth)} – ${fmtDate(wTo, wWidth)}`;
+  const safeDate = (t: number, s?: number) => (Number.isFinite(t) ? fmtDate(t, s) : "");
+  const label = snapped ? periodLabel(wFrom, snapped) : `${safeDate(wFrom, wWidth)} – ${safeDate(wTo, wWidth)}`;
 
   const winX0 = Math.max(0, xOf(wFrom));
   const winX1 = Math.min(width, xOf(wTo));
@@ -281,7 +286,7 @@ export function Timeline(p: Props) {
         </button>
         <div className="ml-2 whitespace-nowrap font-mono text-base tabular-nums text-fog xl:text-lg">{label}</div>
         <div className="ml-auto flex items-center gap-1 text-xs">
-          <span className="mr-1 whitespace-nowrap text-dim">Show by</span>
+          <span className="mr-1 hidden whitespace-nowrap text-dim sm:inline">Show by</span>
           {periods.map((pp) => (
             <Chip
               key={pp}
@@ -341,7 +346,7 @@ export function Timeline(p: Props) {
                     <circle cx={x} cy={y} r={sel ? 5 : 3.2} fill={color} stroke={sel ? "var(--fog)" : "none"} strokeWidth={1.5} />
                     {lane >= 0 && (
                       <text x={x + 5} y={ly + 2} fill={sel ? "var(--fog)" : "var(--mist)"} fontSize={10} fontFamily="var(--font-geist-sans)">
-                        {e.title.length > 26 ? e.title.slice(0, 25) + "…" : e.title}
+                        {eventTickLabel(e)}
                       </text>
                     )}
                   </g>
@@ -355,7 +360,7 @@ export function Timeline(p: Props) {
             <g pointerEvents="none">
               <line x1={hover.x} x2={hover.x} y1={0} y2={DETAIL_H - 18} stroke="var(--fog)" strokeOpacity={0.3} strokeDasharray="2 2" />
               <text x={hover.x + 4} y={10} fill="var(--fog)" fontSize={10} fontFamily="var(--font-geist-mono)">
-                {fmtDate(hover.t, vspan)}
+                {safeDate(hover.t, vspan)}
               </text>
             </g>
           )}
@@ -383,7 +388,7 @@ export function Timeline(p: Props) {
                 <line x1={a + w - 2.5} x2={a + w - 2.5} y1={hy + 5} y2={hy + hh - 5} stroke="var(--ink)" strokeOpacity={0.6} />
                 {w >= 150 && (
                   <text x={a + w / 2} y={OVERVIEW_H / 2 + 4} textAnchor="middle" fill="var(--fog)" fontSize={10} fontFamily="var(--font-geist-mono)" pointerEvents="none">
-                    {fmtDate(wFrom, span)} to {fmtDate(wTo, span)}
+                    {safeDate(wFrom, span)} to {safeDate(wTo, span)}
                   </text>
                 )}
               </g>
@@ -391,27 +396,43 @@ export function Timeline(p: Props) {
           })()}
         </svg>
       </div>
+      {undated.length > 0 && (
+        <div className="flex items-center gap-2 overflow-x-auto border-t border-line px-4 py-1.5">
+          <span className="shrink-0 text-[10px] font-medium uppercase tracking-[0.16em] text-dim">Undated</span>
+          {undated.map((e) => (
+            <button
+              key={e.id}
+              onClick={() => p.onSelect(e.id)}
+              className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] ${e.id === p.selectedId ? "border-glow bg-glow/10 text-fog" : "border-line text-mist hover:text-fog"}`}
+              title={e.title}
+            >
+              {e.title.length > 28 ? e.title.slice(0, 27) + "…" : e.title}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="flex justify-between px-4 pb-2 pt-1 font-mono text-[10px] text-dim">
-        <span>{fmtDate(range[0], span)}</span>
+        <span>{safeDate(range[0], span)}</span>
         <span>
-          {events.length} events<span className="hidden sm:inline"> · drag to slide · wheel to widen or narrow</span> ·{" "}
-          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="hover:text-mist hover:underline">
-            &copy; OpenStreetMap contributors
-          </a>{" "}
-          ·{" "}
-          <a href="https://openfreemap.org" target="_blank" rel="noreferrer" className="hover:text-mist hover:underline">
-            OpenFreeMap
-          </a>
+          {events.length} events{undated.length ? ` · ${undated.length} undated` : ""}
+          <span className="hidden sm:inline"> · drag to slide · wheel to widen or narrow · © OpenStreetMap · OpenFreeMap</span>
         </span>
-        <span>{fmtDate(range[1], span)}</span>
+        <span>{safeDate(range[1], span)}</span>
       </div>
     </div>
   );
 }
 
 function isPeriod(w: [number, number], p: Period) {
+  if (!Number.isFinite(w[0]) || !Number.isFinite(w[1])) return false;
   const [a, b] = periodBounds(w[0], p);
   return Math.abs(a - w[0]) < 1000 && Math.abs(b - w[1]) < 1000;
+}
+
+function eventTickLabel(e: GeoEvent) {
+  const title = e.title.length > 22 ? e.title.slice(0, 21) + "…" : e.title;
+  if (isYearOnly(e)) return `${formatEventDate(e)} · ${title}`;
+  return title;
 }
 
 
@@ -424,6 +445,7 @@ function Chip({ active, onClick, children, title }: { active: boolean; onClick: 
 }
 
 function floorTo(t: number, step: number) {
+  if (!Number.isFinite(t)) return 0;
   const d = new Date(t);
   if (step >= YEAR) {
     const yrs = Math.round(step / YEAR);
@@ -437,12 +459,14 @@ function floorTo(t: number, step: number) {
   return Math.floor(t / step) * step;
 }
 function nextTick(t: number, step: number) {
+  if (!Number.isFinite(t)) return step;
   const d = new Date(t);
   if (step >= YEAR) return Date.UTC(d.getUTCFullYear() + Math.round(step / YEAR), 0, 1);
   if (step >= MONTH) return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + Math.round(step / MONTH), 1);
   return t + step;
 }
 function isMajor(t: number, step: number) {
+  if (!Number.isFinite(t)) return false;
   const d = new Date(t);
   if (step >= YEAR) return d.getUTCFullYear() % (Math.round(step / YEAR) * 5) === 0;
   if (step >= MONTH) return d.getUTCMonth() === 0;
@@ -450,6 +474,7 @@ function isMajor(t: number, step: number) {
   return d.getUTCHours() === 0 && d.getUTCMinutes() === 0;
 }
 function tickLabel(t: number, step: number) {
+  if (!Number.isFinite(t)) return "";
   const d = new Date(t);
   const y = d.getUTCFullYear();
   const mon = d.toLocaleString("en-US", { month: "short", timeZone: "UTC" });
