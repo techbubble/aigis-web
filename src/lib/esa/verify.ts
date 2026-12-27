@@ -35,6 +35,10 @@ export function validateBrief(raw: unknown): { ok: true; brief: Brief } | { ok: 
 export function verifyBriefCitations(brief: Brief, ds: Pick<Dataset, "events" | "sources">): VerifyResult {
   const flags: CitationFlag[] = [];
   for (const { path, citation } of walkCitations(brief)) {
+    if (!citation.document?.trim()) {
+      flags.push({ path, citation, reason: "Citation is missing a document name" });
+      continue;
+    }
     const resolved = resolveCitation(ds, citation);
     if (!resolved.ok) flags.push({ path, citation, reason: resolved.reason });
   }

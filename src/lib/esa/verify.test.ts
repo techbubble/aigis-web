@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { BriefSchema, emptyBrief, type Brief } from "../ai/brief";
 import type { Dataset, GeoEvent } from "../types";
-import { validateBrief, verifyBriefCitations } from "./verify";
+import { describeEsaEvents, finalizeBrief } from "../ai/brief";
+import { attachCitationFlags, validateBrief, verifyBriefCitations } from "./verify";
 
 const event = (over: Partial<GeoEvent> = {}): GeoEvent => ({
   id: "e1",
@@ -103,5 +104,47 @@ describe("citation verification", () => {
     brief.dataGaps = [{ description: "Sanborn 1922 not obtained", citations: [{ eventId: null, document: "sanborn.pdf", page: 3, table: null, section: null, quote: null }] }];
     const result = verifyBriefCitations(brief, ds());
     assert.equal(result.ok, false);
+  });
+
+  it("flags a citation with no document name", () => {
+    const brief = emptyBrief();
+    brief.subjectProperty = { summary: "Vacant lot.", citations: [{ eventId: "e1", document: "  ", page: 12, table: null, section: null, quote: null }] };
+    const result = verifyBriefCitations(brief, ds());
+    assert.equal(result.ok, false);
+    assert.match(result.flags[0].reason, /document name/);
+  });
+
+  it("attaches citationFlags onto a copy of the brief", () => {
+    const brief = emptyBrief();
+    brief.recs = [finding({ citations: [{ eventId: "missing", document: "edr.pdf", page: 12, table: null, section: null, quote: null }] })];
+    const attached = attachCitationFlags(brief, ds());
+    assert.equal(attached.citationFlags.length, 1);
+    assert.equal(attached.headline, brief.headline);
+  });
+});
+
+describe("brief prompt helpers", () => {
+  it("fills narrative from the subject property summary", () => {
+    const brief = emptyBrief("RECs identified at 100 Main St");
+    brief.narrative = "";
+    brief.subjectProperty = { summary: "The subject property is a vacant lot.", citations: [] };
+    assert.equal(finalizeBrief(brief).narrative, "The subject property is a vacant lot.");
+  });
+
+  it("describes events with distance, direction, database and citation fields", () => {
+    const text = describeEsaEvents([event()], {
+      events: [event()],
+      sources: [{ name: "edr.pdf" }],
+      summary: { bbox: [-97.75, 30.26, -97.73, 30.28] },
+      targetParcel: { address: "100 Main St", lat: 30.27, lng: -97.74 },
+    });
+    assert.match(text, /100 Main St/);
+    assert.match(text, /id=e1/);
+    assert.match(text, /HREC/);
+    assert.match(text, /LUST/);
+    assert.match(text, /edr\.pdf/);
+    assert.match(text, /p\. 12/);
+    assert.match(text, /table 4/);
+    assert.match(text, /LUST ID 1234 closed 1998/);
   });
 });
