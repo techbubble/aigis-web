@@ -166,3 +166,57 @@ export async function exclusiveDocs(storyId: string): Promise<DocMeta[]> {
 }
 
 export const docKey = (ids: string[]) => [...ids].sort().join(",");
+
+export type StoredDocumentFile = { bytes: Buffer; contentType: string; filename: string };
+
+const DOC_ID = /^[a-zA-Z0-9_-]+$/;
+
+function contentTypeOf(bytes: Buffer, hint: string): string {
+  if (bytes.subarray(0, 4).toString("latin1") === "%PDF") return "application/pdf";
+  const lower = hint.toLowerCase();
+  if (lower.endsWith(".pdf")) return "application/pdf";
+  if (lower.endsWith(".png")) return "image/png";
+  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+  if (lower.endsWith(".webp")) return "image/webp";
+  if (lower.endsWith(".gif")) return "image/gif";
+  if (lower.endsWith(".txt") || lower.endsWith(".csv") || lower.endsWith(".json")) return "text/plain; charset=utf-8";
+  return "application/octet-stream";
+}
+
+async function readLocalOriginal(file: string): Promise<Buffer | null> {
+  try {
+    return await fs.readFile(file);
+  } catch {
+    return null;
+  }
+}
+
+async function readBlobOriginal(key: string): Promise<Buffer | null> {
+  try {
+    const { head } = await import("@vercel/blob");
+    const info = await head(key);
+    const res = await fetch(info.url, { cache: "no-store" });
+    if (!res.ok) return null;
+    return Buffer.from(await res.arrayBuffer());
+  } catch {
+    return null;
+  }
+}
+
+// Original bytes kept at ingest, if the ingest path stored them. Looks in the
+// conventional local and Blob locations without writing anything.
+export async function readDocumentFile(id: string, hint = ""): Promise<StoredDocumentFile | null> {
+  if (!DOC_ID.test(id)) return null;
+  const locals = [path.join(DIR, `${id}.pdf`), path.join(DIR, `${id}.bin`), path.join(DIR, "files", id)];
+  for (const file of locals) {
+    const bytes = await readLocalOriginal(file);
+    if (bytes) return { bytes, contentType: contentTypeOf(bytes, hint || file), filename: hint || path.basename(file) };
+  }
+  if (useBlob) {
+    for (const key of [`${PREFIX}/${id}.pdf`, `${PREFIX}/${id}.bin`]) {
+      const bytes = await readBlobOriginal(key);
+      if (bytes) return { bytes, contentType: contentTypeOf(bytes, hint || key), filename: hint || path.basename(key) };
+    }
+  }
+  return null;
+}
