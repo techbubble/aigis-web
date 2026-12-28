@@ -185,8 +185,8 @@ export function demoDataset(): Dataset {
 
   return {
     id: DEMO_ID,
-    name: "1840 W Fulton Street, Chicago",
-    subtitle: "Sample site · click a finding to open its source page",
+    name: "1840 W Fulton Street",
+    subtitle: "Read-only sample site",
     createdAt: "2026-12-01T00:00:00.000Z",
     public: true,
     targetParcel: { address: "1840 W Fulton Street, Chicago, IL", parcelId: "17-07-226-014", lat: 41.8864, lng: -87.6712 },

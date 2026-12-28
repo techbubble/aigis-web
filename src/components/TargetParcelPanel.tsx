@@ -72,7 +72,7 @@ export function TargetParcelPanel({
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-dim">Property</div>
-          <div className="mt-0.5 truncate text-sm font-medium text-fog">{parcel ? parcelCaption(parcel, stored) : "Not set"}</div>
+          <div className="mt-0.5 text-sm font-medium leading-snug text-fog">{parcel ? parcelCaption(parcel, stored) : "Not set"}</div>
           {parcel && (
             <div className="mt-0.5 font-mono text-[10px] text-mist">
               {parcel.lat.toFixed(5)}, {parcel.lng.toFixed(5)}

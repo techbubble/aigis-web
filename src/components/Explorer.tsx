@@ -697,14 +697,9 @@ export function Explorer({
         </div>
       )}
 
-      {/* Caption, the demo intro, the shared-view chip and the note hint, stacked under the bar */}
-      {(caption || demoBrief || shared || placing) && (
+      {/* Caption, the shared-view chip and the note hint, stacked under the bar */}
+      {(caption || shared || placing) && (
         <div className={`pointer-events-none absolute top-[7rem] z-10 flex -translate-x-1/2 flex-col items-center gap-2 md:top-16 ${wide && panelOpen ? "left-[calc((100%-412px)/2)]" : "left-1/2"}`}>
-          {demoBrief && !caption && (
-            <div className="hidden max-w-[min(36rem,calc(100vw-2rem))] rounded-full border border-line bg-ink/90 px-4 py-1.5 text-center text-sm text-mist shadow-sm backdrop-blur md:block">
-              Sample Chicago property. Click a finding to open the page and quote it came from.
-            </div>
-          )}
           {caption && <div className="rounded-full border border-glow/40 bg-ink/85 px-4 py-1.5 text-sm text-fog backdrop-blur">{caption}</div>}
           {placing && <div className="rounded-full bg-amber-200 px-4 py-1.5 text-sm font-medium text-slate-900 shadow">Click the map where the note belongs · Esc to cancel</div>}
           {shared &&
