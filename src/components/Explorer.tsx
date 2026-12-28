@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { DEFAULT_MARKER, type Dataset, type GeoEvent, type MapCamera, type MarkerStyle, type RecClass, type TargetParcel } from "@/lib/types";
 import type { FocusMapInputT } from "@/lib/ai/tools";
 import { applyFilter, bboxOf, coreBbox, datedEvents, EMPTY_FILTER, halfWindow, rangeOf, type Filter } from "./explorer-state";
-import { parcelFromDataset, REC_CLASS_LABEL, REC_CLASSES, type AstmRingId } from "@/lib/esa/astm";
+import { parcelFromDataset, REC_CLASS_HINT, REC_CLASS_LABEL, REC_CLASSES, type AstmRingId } from "@/lib/esa/astm";
 import { DEFAULT_RING_VISIBILITY, databaseColor, databasesIn, formatMiles, hitPaint, isEsaDataset, ringBbox } from "@/lib/map/astm-layers";
 import { TargetParcelPanel } from "./TargetParcelPanel";
 import { defaultPeriod, type Period } from "@/lib/period";
@@ -446,7 +446,7 @@ export function Explorer({
     ...(studio ? [{ id: "sources" as const, label: "General" }] : []),
     ...(studio ? [{ id: "look" as const, label: `Appearance${dirty ? " •" : ""}` }] : []),
     ...(studio ? [{ id: "stories" as const, label: "Stories" }] : []),
-    ...(!isNew ? [{ id: "chat" as const, label: "Intelligence" }] : []),
+    ...(!isNew ? [{ id: "chat" as const, label: "Summary" }] : []),
   ];
   // Edit | View: one control, only for people who can edit.
   const modeToggle =
@@ -531,8 +531,8 @@ export function Explorer({
           {switcherOpen && (
             <>
               <div role="menu" className="absolute left-1/2 top-full z-40 mt-2 w-[320px] max-w-[92vw] -translate-x-1/2 rounded-xl border border-line bg-ink/95 p-1.5 shadow-2xl backdrop-blur">
-                <div className="px-2.5 pb-1 pt-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-dim">Your stories</div>
-                {library.length === 0 && <div className="px-2.5 py-2 text-xs text-dim">No stories yet. Upload sources to create one.</div>}
+                <div className="px-2.5 pb-1 pt-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-dim">Your packets</div>
+                {library.length === 0 && <div className="px-2.5 py-2 text-xs text-dim">No packets yet. Upload files to create one.</div>}
                 <ul className="scroll-thin max-h-[60vh] overflow-auto">
                   {library.map((d) => {
                     const current = d.id === dataset.id;
@@ -691,15 +691,20 @@ export function Explorer({
               onClick={() => (!studio && !isNew && setPanel("chat"), setMobileOpen(true), setSelectedId(null))}
               className={`rounded-full px-5 py-1.5 transition ${mobileOpen ? "bg-glow text-ink" : "text-mist hover:text-fog"}`}
             >
-              {studio ? "Studio" : "Intelligence"}
+              {studio ? "Studio" : "Summary"}
             </button>
           </div>
         </div>
       )}
 
-      {/* Caption, the shared-view chip and the note hint, stacked under the bar */}
-      {(caption || shared || placing) && (
+      {/* Caption, the demo intro, the shared-view chip and the note hint, stacked under the bar */}
+      {(caption || demoBrief || shared || placing) && (
         <div className={`pointer-events-none absolute top-[7rem] z-10 flex -translate-x-1/2 flex-col items-center gap-2 md:top-16 ${wide && panelOpen ? "left-[calc((100%-412px)/2)]" : "left-1/2"}`}>
+          {demoBrief && !caption && (
+            <div className="hidden max-w-[min(36rem,calc(100vw-2rem))] rounded-full border border-line bg-ink/90 px-4 py-1.5 text-center text-sm text-mist shadow-sm backdrop-blur md:block">
+              Sample Chicago property. Click a finding to open the page and quote it came from.
+            </div>
+          )}
           {caption && <div className="rounded-full border border-glow/40 bg-ink/85 px-4 py-1.5 text-sm text-fog backdrop-blur">{caption}</div>}
           {placing && <div className="rounded-full bg-amber-200 px-4 py-1.5 text-sm font-medium text-slate-900 shadow">Click the map where the note belongs · Esc to cancel</div>}
           {shared &&
@@ -742,7 +747,7 @@ export function Explorer({
               <span className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ background: selectedHit.color }} />
               {selectedHit.databaseLabel}
               {selectedHit.miles != null && selectedHit.direction ? ` · ${formatMiles(selectedHit.miles)} ${selectedHit.direction}` : ""}
-              {` · ${REC_CLASS_LABEL[selectedHit.recClass]}`}
+              <span title={REC_CLASS_HINT[selectedHit.recClass]}>{` · ${REC_CLASS_LABEL[selectedHit.recClass]}`}</span>
             </div>
           )}
           {(dataset.orphans?.length ?? 0) > 0 && (
@@ -960,13 +965,13 @@ function EsaFilters({ events, filter, onFilter }: { events: GeoEvent[]; filter: 
 
   return (
     <div className="pointer-events-auto w-[min(100%,320px)] rounded-xl border border-line bg-ink/90 p-3 shadow-lg backdrop-blur">
-      <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-dim">Finding class</div>
+      <div className="text-[10px] font-medium uppercase tracking-[0.2em] text-dim">Risk type</div>
       <div className="mt-1.5 flex flex-wrap gap-1">
         <FilterChip active={recs == null} onClick={() => onFilter({ ...filter, recClasses: null })}>
           All
         </FilterChip>
         {REC_CLASSES.map((id) => (
-          <FilterChip key={id} active={recs != null && recs.includes(id)} onClick={() => toggleRec(id)}>
+          <FilterChip key={id} active={recs != null && recs.includes(id)} onClick={() => toggleRec(id)} title={REC_CLASS_HINT[id]}>
             {REC_CLASS_LABEL[id]}
           </FilterChip>
         ))}
@@ -991,9 +996,9 @@ function EsaFilters({ events, filter, onFilter }: { events: GeoEvent[]; filter: 
   );
 }
 
-function FilterChip({ active, onClick, children, color }: { active: boolean; onClick: () => void; children: React.ReactNode; color?: string }) {
+function FilterChip({ active, onClick, children, color, title }: { active: boolean; onClick: () => void; children: React.ReactNode; color?: string; title?: string }) {
   return (
-    <button onClick={onClick} className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] ${active ? "border-glow bg-glow/10 text-fog" : "border-line text-mist hover:text-fog"}`}>
+    <button onClick={onClick} title={title} className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] ${active ? "border-glow bg-glow/10 text-fog" : "border-line text-mist hover:text-fog"}`}>
       {color && <span className="mr-1 h-1.5 w-1.5 rounded-full" style={{ background: color }} />}
       {children}
     </button>

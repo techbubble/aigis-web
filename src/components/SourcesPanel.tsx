@@ -306,7 +306,7 @@ export function SourcesPanel({
       <div>
         <div className="text-xs font-medium uppercase tracking-[0.2em] text-dim">Sources</div>
         <p className="mt-1 text-xs leading-relaxed text-mist">
-          {isNew ? "Drop EDR/ERIS radius reports, prior Phase I/II PDFs and historicals. Places, dates and listings are read from the files." : "The files this package is built from. Adding a file adds its findings to the map; removing one removes them."}
+          {isNew ? "Drop radius reports, prior site-review PDFs, and historical maps. Places, dates, and listings are read from the files." : "The files this package is built from. Adding a file adds its findings to the map; removing one removes them."}
         </p>
       </div>
 
@@ -331,7 +331,7 @@ export function SourcesPanel({
       {editable && !canAdd && (
         <div className="rounded-xl border border-line px-3 py-3">
           <div className="text-sm font-medium text-fog">Build stories from your own files</div>
-          <p className="mt-0.5 text-[11px] leading-relaxed text-mist">Free is a limited evaluation. Solo adds up to three private Phase I packages of your own; Pro adds unlimited packages shared with your team.</p>
+          <p className="mt-0.5 text-[11px] leading-relaxed text-mist">Free is a limited evaluation. Solo adds up to three private site packets of your own; Pro adds unlimited packets shared with your team.</p>
           <a href="/pricing" className="mt-2 inline-block rounded-lg bg-glow px-3 py-1.5 text-xs font-semibold text-ink hover:opacity-90">
             See plans
           </a>
@@ -361,7 +361,7 @@ export function SourcesPanel({
             </svg>
           </div>
           <div className="mt-2 text-sm font-medium text-fog">{isNew ? "Drop files or click to choose" : "Drop files to add, or click"}</div>
-          <div className="mt-0.5 text-[11px] text-dim">{isNew ? "EDR/ERIS radius reports, prior Phase I/II PDFs and DOCX, historicals" : "PDF, DOCX, CSV, XLSX, text, Markdown, JSON, photos"}</div>
+          <div className="mt-0.5 text-[11px] text-dim">{isNew ? "Radius reports, prior site-review PDFs and Word files, historical maps" : "PDF, DOCX, CSV, XLSX, text, Markdown, JSON, photos"}</div>
         </div>
       )}
 

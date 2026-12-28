@@ -111,7 +111,7 @@ export function ChatPanel({
       <div className="scroll-thin flex-1 space-y-4 overflow-auto px-4 pb-20 pt-4 md:pb-4">
         <Briefing key={briefKey} dataset={dataset} window={win} viewBounds={viewBounds} filter={filter} contexts={contexts} onContexts={onContexts} initial={briefInitial} frozen={briefFrozen} onBrief={onBrief} onCitation={onCitation} via={via} researchAllowed={researchAllowed} />
         {messages.length === 0 && (
-          <p className="text-xs leading-relaxed text-mist">Ask about a listing, distance, direction, REC class, or a cited document page. Answers stay inside the Phase I ESA records.</p>
+          <p className="text-xs leading-relaxed text-mist">Ask about a spill, tank, distance, or a cited document page. Answers stay inside this property&apos;s records.</p>
         )}
         {messages.map((m) => (
           <Message key={m.id} m={m} />

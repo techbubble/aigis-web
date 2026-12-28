@@ -78,7 +78,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 // The hero globe for the site preview: the mark drawn large, mid-spin, with
 // ghost ovals trailing each axis, a few event markers and the purple dot.
 const svgUrl = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
-const topics = ["Phase I ESA", "Site history", "Recognized conditions"];
+const topics = ["Spills", "Tanks", "Dry cleaners", "Source pages"];
 
 async function homeHtml() {
   // The landing page's animation, held at one moment: the block of
@@ -115,8 +115,8 @@ p{margin-top:22px;font-size:27px;line-height:1.35;color:#475569;width:560px}
 <div class="app">${crop("800 52 400 330", 380, 314)}</div>
 <div class="left">
 <div class="brand"><img src="${svgUrl(mark())}"><b>TELLIGIS</b></div>
-<h1>Geographic intelligence for <em>Phase I ESA</em></h1>
-<p>Site records, historical uses and recognized conditions on a timeline map, with a briefing for any area and period.</p>
+<h1>Turn a site packet into <em>a map of every risk</em></h1>
+<p>Spills, tanks, dry cleaners, and past site uses, mapped and cited to the source page.</p>
 <div class="foot">${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
 </div>
 </body></html>`;

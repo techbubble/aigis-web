@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { ContextTopic, Dataset } from "@/lib/types";
 import type { Brief, BriefCitation, BriefFinding, BriefSource, CitationFlag } from "@/lib/ai/brief";
 import { isAstmBrief } from "@/lib/ai/brief";
-import { REC_CLASS_LABEL } from "@/lib/esa/astm";
+import { REC_CLASS_HINT, REC_CLASS_LABEL } from "@/lib/esa/astm";
 import { verifyBriefCitations } from "@/lib/esa/verify";
 import { windowStats } from "@/lib/analysis/window";
 import { applyFilter, inBounds, EMPTY_FILTER, type Filter } from "./explorer-state";
@@ -27,6 +27,11 @@ function chipLabel(c: Partial<BriefCitation> | BriefCitation): string {
 function recLabel(rec: string | undefined): string {
   if (!rec) return "";
   return REC_CLASS_LABEL[rec as keyof typeof REC_CLASS_LABEL] ?? rec;
+}
+
+function recHint(rec: string | undefined): string | undefined {
+  if (!rec) return undefined;
+  return REC_CLASS_HINT[rec as keyof typeof REC_CLASS_HINT];
 }
 
 // The analysis of the map: a streamed ASTM E1527-21 Phase I ESA briefing
@@ -246,7 +251,7 @@ export function Briefing({
     <div className="space-y-3">
       {tabs}
       <div className="text-xs text-mist">
-        Phase I ESA briefing for the records on the map from <b className="text-fog">{month(win[0])}</b> to <b className="text-fog">{month(win[1])}</b>
+        Risk summary for the records on the map from <b className="text-fog">{month(win[0])}</b> to <b className="text-fog">{month(win[1])}</b>
         {dataset.targetParcel?.address ? (
           <>
             {" "}
@@ -259,7 +264,7 @@ export function Briefing({
       {shown?.headline ? (
         <div className="tile-verdict rounded-xl px-4 py-3.5 text-base font-semibold leading-snug text-ink">{shown.headline}</div>
       ) : empty ? (
-        <div className="tile rounded-xl px-4 py-3 text-xs text-mist">No Phase I ESA records are on the map in this view.</div>
+        <div className="tile rounded-xl px-4 py-3 text-xs text-mist">No site records are on the map in this view.</div>
       ) : (
         <div className="tile flex items-center gap-3 rounded-xl px-4 py-3 text-xs text-mist">
           <ThinkingIcon size={24} />
@@ -431,7 +436,7 @@ function FindingList({
         <article key={`${path}-${i}`} className="rounded-xl border border-line bg-ink-2 px-3.5 py-3">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <h4 className="text-sm font-semibold text-fog">{f.title || "Finding"}</h4>
-            {f.recClass ? <span className="rounded-full bg-ink-3 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-mist">{recLabel(f.recClass)}</span> : null}
+            {f.recClass ? <span title={recHint(f.recClass)} className="rounded-full bg-ink-3 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-mist">{recLabel(f.recClass)}</span> : null}
           </div>
           <div className="mt-1 text-[11px] text-mist">
             {[f.distance, f.direction, f.dates, f.database].filter(Boolean).join(" · ")}

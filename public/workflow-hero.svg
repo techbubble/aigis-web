@@ -2,12 +2,12 @@
 <defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1769ff" stop-opacity="0.22"/><stop offset="1" stop-color="#1769ff" stop-opacity="0"/></radialGradient></defs>
 <path d="M 40 218 H 420" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 8" fill="none"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
 <path d="M 780 218 H 804" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 8" fill="none"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.2s" repeatCount="indefinite"/></path>
-<text x="200" y="408" fill="#64748b" font-size="14" text-anchor="middle" letter-spacing="2">SOURCE DOCUMENTS</text>
-<text x="200" y="438" fill="#0f172a" font-size="17" text-anchor="middle"><tspan font-weight="700">Read</tspan><tspan fill="#64748b"> EDR/ERIS, Phase I PDFs</tspan></text>
-<text x="600" y="408" fill="#64748b" font-size="14" text-anchor="middle" letter-spacing="2">TARGET PARCEL</text>
-<text x="600" y="438" fill="#0f172a" font-size="17" text-anchor="middle"><tspan font-weight="700">Extract</tspan><tspan fill="#64748b"> listings, uses, radii</tspan></text>
-<text x="1000" y="408" fill="#64748b" font-size="14" text-anchor="middle" letter-spacing="2">THE MAP</text>
-<text x="1000" y="438" fill="#0f172a" font-size="17" text-anchor="middle"><tspan font-weight="700">Brief</tspan><tspan fill="#64748b"> RECs with citations</tspan></text>
+<text x="200" y="408" fill="#64748b" font-size="14" text-anchor="middle" letter-spacing="2">SOURCE FILES</text>
+<text x="200" y="438" fill="#0f172a" font-size="17" text-anchor="middle"><tspan font-weight="700">Read</tspan><tspan fill="#64748b"> site packets and reports</tspan></text>
+<text x="600" y="408" fill="#64748b" font-size="14" text-anchor="middle" letter-spacing="2">THE PROPERTY</text>
+<text x="600" y="438" fill="#0f172a" font-size="17" text-anchor="middle"><tspan font-weight="700">Map</tspan><tspan fill="#64748b"> spills, tanks, past uses</tspan></text>
+<text x="1000" y="408" fill="#64748b" font-size="14" text-anchor="middle" letter-spacing="2">THE SUMMARY</text>
+<text x="1000" y="438" fill="#0f172a" font-size="17" text-anchor="middle"><tspan font-weight="700">Cite</tspan><tspan fill="#64748b"> every finding to its page</tspan></text>
 <g opacity="0">
 <animateTransform attributeName="transform" type="translate" values="-60,78; 200,78; 420,218; 420,218" keyTimes="0;0.09;0.2;1" dur="12s" begin="0.00s" repeatCount="indefinite"/>
 <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.015;0.185;0.2;1" dur="12s" begin="0.00s" repeatCount="indefinite"/>

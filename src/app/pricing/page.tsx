@@ -6,14 +6,14 @@ import { PLANS, PRICE, type Plan } from "@/lib/plans";
 import { UpgradeButton } from "./UpgradeButton";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Pricing · Telligis", description: "Telligis firm plans for Phase I ESA consultancies. Free is a limited evaluation. Solo is $500 a month for one analyst. Pro is $1,500 a month for a team, with sharing, notes, map design, outside research and unlimited packages. Per-report work is $150–$250." };
+export const metadata: Metadata = { title: "Pricing · Telligis", description: "Telligis plans for environmental consulting firms. Free is a limited evaluation. Solo is $500 a month for one analyst. Pro is $1,500 a month for a team, with sharing, notes, map design, outside research and unlimited site packets. Per-report work is $150–$250." };
 
 type Cell = string | boolean;
 const ROWS: { label: string; free: Cell; solo: Cell; pro: Cell; ent?: Cell }[] = [
   { label: "Evaluation access", free: "Limited", solo: true, pro: true },
   { label: "Shared links to an exact view", free: false, solo: false, pro: "Any package", ent: "Any package" },
-  { label: "Phase I packages from your files", free: false, solo: `Up to ${PLANS.solo.stories}, private to you`, pro: "Unlimited", ent: "Unlimited" },
-  { label: "REC briefings and answers on your own data", free: false, solo: true, pro: true },
+  { label: "Site packets from your files", free: false, solo: `Up to ${PLANS.solo.stories}, private to you`, pro: "Unlimited", ent: "Unlimited" },
+  { label: "Risk summaries and answers on your own data", free: false, solo: true, pro: true },
   { label: "Click-to-source page and table citations", free: false, solo: true, pro: true },
   { label: "Documents and packages shared with your team", free: false, solo: false, pro: true },
   { label: "Seats", free: `${PLANS.free.seats}`, solo: `${PLANS.solo.seats}`, pro: `${PLANS.pro.seats} included, more at $${PRICE.extraSeatMonthly} each`, ent: "As many as you need" },
@@ -53,7 +53,7 @@ export default async function PricingPage() {
         <section className="relative z-10 mx-auto max-w-6xl px-6 pb-10 pt-8 text-center md:pt-14">
           <h1 className="text-balance text-4xl font-semibold tracking-tight md:text-6xl">Pricing</h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-mist md:text-xl">
-            Firm plans for environmental and engineering consultancies. Free is a limited evaluation. Solo is ${PRICE.soloMonthly} a month for one analyst. Pro is ${PRICE.proMonthly} a month for a team, with sharing, notes, map design, outside research and unlimited Phase I packages. Per-report work is ${PRICE.reportMin}–${PRICE.reportMax}.
+            Plans for environmental and engineering firms that review property contamination. Free is a limited evaluation. Solo is ${PRICE.soloMonthly} a month for one analyst. Pro is ${PRICE.proMonthly} a month for a team, with sharing, notes, map design, outside research and unlimited site packets. Per-report work is ${PRICE.reportMin}–${PRICE.reportMax}.
           </p>
         </section>
       </div>
@@ -89,7 +89,7 @@ export default async function PricingPage() {
             <span className="text-5xl font-semibold tracking-tight">${PRICE.soloMonthly}</span>
             <span className="text-mist">per month</span>
           </div>
-          <p className="mt-3 text-base text-mist">One analyst, with up to {PLANS.solo.stories} private Phase I packages built from EDR/ERIS dumps and prior reports. Cited REC briefings included.</p>
+          <p className="mt-3 text-base text-mist">One analyst, with up to {PLANS.solo.stories} private site packets built from radius reports and prior reviews. Cited risk summaries included.</p>
           <ul className="mt-6 space-y-2.5 text-[15px] text-fog">
             <li className="flex gap-2.5">
               <Check /> <span>Everything in Free</span>
@@ -189,7 +189,7 @@ export default async function PricingPage() {
           <Link href="/contact?topic=Enterprise" className="text-glow underline decoration-glow/40 underline-offset-2">
             contact us
           </Link>
-          . Telligis is an analyst workpaper; it does not replace the Environmental Professional. See the{" "}
+          . Telligis helps the reviewer; it does not replace the Environmental Professional. See the{" "}
           <Link href="/faq" className="text-glow underline decoration-glow/40 underline-offset-2">
             FAQ
           </Link>

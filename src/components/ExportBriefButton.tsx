@@ -59,7 +59,7 @@ export function ExportBriefButton({
         onClick={() => void download()}
         disabled={blocked}
         className="inline-flex items-center gap-1.5 rounded-lg border border-line px-3 py-1.5 text-sm font-medium text-fog hover:border-glow/50 disabled:opacity-60"
-        title={!brief ? "A briefing is required before export" : "Download the Phase I ESA briefing as a PDF"}
+        title={!brief ? "A risk summary is required before export" : "Download the risk summary as a PDF"}
       >
         {busy ? "Preparing PDF" : "Export briefing PDF"}
       </button>

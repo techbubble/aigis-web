@@ -69,7 +69,7 @@ export function SignIn({ next, setupFor = null }: { next: string; setupFor?: str
         <form onSubmit={createOrg}>
           <h1 className="text-2xl font-semibold">Set up your organization</h1>
           <p className="mt-1.5 text-sm text-mist">
-            Stories, notes and seats belong to an organization. You will be its admin and can invite your team.
+            Site packets, notes, and seats belong to an organization. You will be its admin and can invite your team.
           </p>
           <label className="mt-6 block text-xs font-medium uppercase tracking-[0.2em] text-dim">
             Organization name

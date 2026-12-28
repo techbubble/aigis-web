@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const ds = await loadDataset(id).catch(() => null);
   if (!ds) return {};
   const title = `${ds.name} · Telligis`;
-  const site = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Telligis: Phase I ESA workpapers for ASTM E1527-21" };
-  const description = `${ds.events.length.toLocaleString("en-US")} located, dated events on a timeline map. Select a window and Telligis explains what changed.`;
+  const site = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Telligis: map every environmental risk around a property" };
+  const description = `${ds.events.length.toLocaleString("en-US")} located, dated findings on a timeline map. Open a time window and Telligis writes a risk summary with source pages.`;
   return {
     title,
     description,

@@ -7,7 +7,7 @@ import { PLANS, PRICE } from "@/lib/plans";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "FAQ · Telligis",
-  description: "Telligis FAQ: Phase I ESA, ASTM E1527-21, EDR and ERIS packages, REC briefings, citations, sharing, privacy, teams, plans and pricing.",
+  description: "Telligis FAQ: what the product does, which files it reads, how risk summaries and source pages work, sharing, privacy, teams, and pricing.",
 };
 
 type QA = { q: string; a: React.ReactNode; text: string };
@@ -23,45 +23,45 @@ const GROUPS: Group[] = [
     items: [
       qa(
         "What is Telligis?",
-        "Telligis is an analyst workpaper for Phase I Environmental Site Assessments under ASTM E1527-21. It reads LightBox EDR and ERIS radius reports, historicals, and prior Phase I/II PDFs, places every located, dated finding on a timeline map centered on the target parcel with ASTM search radii, and writes a structured REC briefing with click-to-source page and table citations.",
+        "Telligis reads a property's environmental packet: spill records, underground tanks, past dry cleaners, historical maps, and prior site reports. It plots every incident around the property on a timeline map and writes a risk summary. Click any finding to open the exact page and quote it came from. It is built for Phase I environmental site assessments, the standard review consultants run before a property sale or loan (ASTM E1527-21).",
       ),
       qa(
         "Who uses it?",
-        "Managing principals and analysts at environmental and engineering consultancies that prepare fixed-fee Phase I ESAs, typically firms of 5 to 100 people. Remediation, Phase II, industrial hygiene and geotechnical practices use the same package workflow when they review historical and regulatory records.",
+        "Managing principals and analysts at environmental and engineering firms that prepare fixed-fee Phase I site assessments, typically firms of 5 to 100 people. Remediation, Phase II, industrial hygiene, and geotechnical practices use the same packet workflow when they review historical and regulatory records.",
       ),
       qa(
         "Does Telligis replace the Environmental Professional?",
-        "No. Telligis does not issue a signed ASTM opinion and does not replace the Environmental Professional. It organizes the package as a briefing and map the EP and the analyst can check against the source pages and tables.",
+        "No. Telligis does not issue a signed opinion and does not replace the Environmental Professional. It organizes the packet as a map and a summary the reviewer can check against the source pages and tables.",
       ),
       qa(
         "What file types can I upload?",
-        "PDF, DOCX, CSV, Excel, Markdown and plain text, scanned pages and photos. Radius reports and prior Phase I/II PDFs are read for every listing, historical use, and table row with a place and a date. Spreadsheets are mapped column by column. Each finding stores the passage, page or table it came from.",
+        "PDF, DOCX, CSV, Excel, Markdown and plain text, scanned pages and photos. Radius reports from LightBox EDR or ERIS, and prior Phase I or Phase II PDFs, are read for every listing, historical use, and table row with a place and a date. Spreadsheets are mapped column by column. Each finding stores the passage, page, or table it came from.",
       ),
       qa(
-        "What is in a REC briefing?",
-        "The briefing is structured for ASTM E1527-21 review: recognized environmental conditions, historical recognized environmental conditions, controlled recognized environmental conditions, and de minimis conditions, with the records that support each finding. Citations open the source page or table.",
+        "What is in a risk summary?",
+        "The summary follows a Phase I review: current environmental risks (recognized environmental conditions, or RECs), past risks that were closed, leftover contamination under a control, and minor issues that do not rise to a REC. Citations open the source page or table.",
       ),
-      qa("Does it work on a phone?", "Yes. On a phone, a toggle at the top switches between the map and the briefing."),
+      qa("Does it work on a phone?", "Yes. On a phone, a toggle at the top switches between the map and the summary."),
     ],
   },
   {
-    title: "Briefings, radii and citations",
+    title: "Summaries, search rings, and citations",
     items: [
       qa(
-        "How is a briefing made?",
-        "Counts, listings, historical uses and overlapping records are computed from the findings in the map area and time window on screen. A language model writes the briefing from those figures. When the map or the timeline moves, the briefing is rewritten for the new area and window.",
+        "How is a summary made?",
+        "Counts, listings, historical uses, and overlapping records are computed from the findings in the map area and time window on screen. A language model writes the summary from those figures. When the map or the timeline moves, the summary is rewritten for the new area and window.",
       ),
       qa(
         "Where do the citations come from?",
-        "Every finding links to the file and the page, table or passage it came from. Figures and listings in PDF tables are read by a model and can contain extraction errors. The Environmental Professional remains responsible for verifying the record.",
+        "Every finding links to the file and the page, table, or passage it came from. Figures and listings in PDF tables are read by a model and can contain extraction errors. The Environmental Professional remains responsible for verifying the record.",
       ),
       qa(
-        "How are ASTM search radii shown?",
-        "The map is centered on the target parcel. ASTM E1527-21 search distances for the subject property, adjoining properties, and the standard and additional environmental record sources are drawn as radii so the analyst can see which listings fall inside each search.",
+        "How are search distances shown?",
+        "The map is centered on the property. Standard Phase I search distances (ASTM E1527-21) for the site, neighboring properties, and nearby environmental records are drawn as rings so the reviewer can see which listings fall inside each search.",
       ),
       qa(
         "What is outside research?",
-        "Each package lists outside data related to it, such as agency databases or published site records. When one is turned on, briefings and answers search it and cite the results. Outside research is a Pro feature.",
+        "Each packet lists outside data related to it, such as agency databases or published site records. When one is turned on, summaries and answers search it and cite the results. Outside research is a Pro feature.",
       ),
       qa(
         "Can I ask questions?",
@@ -73,20 +73,20 @@ const GROUPS: Group[] = [
     title: "Sharing, notes and privacy",
     items: [
       qa(
-        "Who can see my packages?",
-        "Packages belong to an organization. Every member can open them. Admins can edit all of them; members can edit the packages they created. People outside the organization can open a package only through a shared link. Links to your own packages are part of Pro.",
+        "Who can see my packets?",
+        "Packets belong to an organization. Every member can open them. Admins can edit all of them; members can edit the packets they created. People outside the organization can open a packet only through a shared link. Links to your own packets are part of Pro.",
       ),
       qa(
         "What does a shared link show?",
-        "The map area, time window and briefing from when the link was made, and the sender's notes in that area. The view stays fixed until the reader moves the map or the timeline, then updates. Anyone with the link can open the package.",
+        "The map area, time window, and summary from when the link was made, and the sender's notes in that area. The view stays fixed until the reader moves the map or the timeline, then updates. Anyone with the link can open the packet.",
       ),
       qa(
         "How do notes work?",
-        "A note is pinned to a place and a time span and appears when the timeline overlaps that span. Notes are private unless Share with my team is checked. Briefings include the notes in view and compare them with the data. Notes are a Pro feature.",
+        "A note is pinned to a place and a time span and appears when the timeline overlaps that span. Notes are private unless Share with my team is checked. Summaries include the notes in view and compare them with the data. Notes are a Pro feature.",
       ),
       qa(
         "What happens to uploaded files?",
-        "Files are stored for your organization and used to build and analyze its packages. Each file is visible only to the person who added it, to their organization, or on Pro to the whole team, as set when it is added. Their contents are sent to AI models through the Vercel AI Gateway for extraction and briefings. Deleting a file removes it and everything read from it from every package.",
+        "Files are stored for your organization and used to build and analyze its packets. Each file is visible only to the person who added it, to their organization, or on Pro to the whole team, as set when it is added. Their contents are sent to AI models for extraction and summaries. Deleting a file removes it and everything read from it from every packet.",
       ),
     ],
   },
@@ -95,23 +95,23 @@ const GROUPS: Group[] = [
     items: [
       qa(
         "How do organizations and seats work?",
-        "The first person from a consultancy to sign up names the organization and becomes its admin. On Pro, admins invite people by email, set them as admin or member, and remove them. An email address belongs to one organization. Each member and each pending invitation uses a seat.",
+        "The first person from a firm to sign up names the organization and becomes its admin. On Pro, admins invite people by email, set them as admin or member, and remove them. An email address belongs to one organization. Each member and each pending invitation uses a seat.",
       ),
       qa(
         "What is included in Free?",
-        "A limited evaluation for one person. Free does not include building Phase I packages from your own files.",
+        "A limited evaluation for one person. Free does not include building site packets from your own files.",
       ),
       qa(
         "What does Solo add?",
-        `Up to ${PLANS.solo.stories} Phase I packages built from your own files, with REC briefings, answers and click-to-source citations, for one analyst. Solo packages are private: they cannot be shared. Solo is $${PRICE.soloMonthly} a month.`,
+        `Up to ${PLANS.solo.stories} site packets built from your own files, with risk summaries, answers, and click-to-source citations, for one analyst. Solo packets are private: they cannot be shared. Solo is $${PRICE.soloMonthly} a month.`,
       ),
       qa(
         "What does Pro add?",
-        `Unlimited packages, shared links to them, documents and packages shared with your team, notes on the map, map design, outside research, and ${PLANS.pro.seats} seats. Pro is $${PRICE.proMonthly} a month. Extra seats are $${PRICE.extraSeatMonthly} each per month.`,
+        `Unlimited packets, shared links to them, documents and packets shared with your team, notes on the map, map design, outside research, and ${PLANS.pro.seats} seats. Pro is $${PRICE.proMonthly} a month. Extra seats are $${PRICE.extraSeatMonthly} each per month.`,
       ),
       qa(
         "Is there per-report pricing?",
-        `Yes. Firms that prefer to pay by package can request per-report pricing of $${PRICE.reportMin}–$${PRICE.reportMax}. Firm plans remain $${PRICE.soloMonthly}–$${PRICE.proMonthly} a month.`,
+        `Yes. Firms that prefer to pay by packet can request per-report pricing of $${PRICE.reportMin}–$${PRICE.reportMax}. Firm plans remain $${PRICE.soloMonthly}–$${PRICE.proMonthly} a month.`,
       ),
       qa(
         "How do we upgrade?",
@@ -154,7 +154,7 @@ export default async function FaqPage() {
         <SiteHeader user={clientSession(s)} />
         <section className="relative z-10 mx-auto max-w-3xl px-6 pb-6 pt-8 md:pt-14">
           <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">Frequently asked questions</h1>
-          <p className="mt-5 text-lg leading-relaxed text-mist md:text-xl">Phase I ESA, ASTM E1527-21, citations, sharing, privacy, teams and pricing.</p>
+          <p className="mt-5 text-lg leading-relaxed text-mist md:text-xl">What Telligis does, which files it reads, how source pages work, sharing, privacy, teams, and pricing.</p>
         </section>
       </div>
       <div className="mx-auto max-w-3xl px-6 pb-24">
@@ -178,7 +178,7 @@ export default async function FaqPage() {
         ))}
         <div className="mt-14 flex flex-wrap gap-3">
           <Link href="/studio" className="rounded-full bg-glow px-6 py-3 text-sm font-semibold text-ink hover:opacity-90">
-            Open Studio
+            Upload your files
           </Link>
           <Link href="/pricing" className="rounded-full border border-fog/60 px-6 py-3 text-sm font-semibold text-fog hover:bg-fog/5">
             See pricing
