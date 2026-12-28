@@ -4,7 +4,7 @@ import { clientSession, getSession } from "@/lib/tenancy";
 import { ContactForm } from "./ContactForm";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Contact · Telligis", description: "Contact Telligis about firm plans, Enterprise terms, per-report pricing or support for Phase I ESA consultancies." };
+export const metadata: Metadata = { title: "Contact · Telligis", description: "Contact Telligis about firm plans, Enterprise terms, per-report pricing, or support for environmental consulting firms." };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
   const s = await getSession();

@@ -8,7 +8,7 @@ export const DEMO_DOC_ID = "demo-edr";
 export const DEMO_PDF_NAME = "EDR-Radius-Map-1840-W-Fulton.pdf";
 
 export const DEMO_PAGES = [
-  "EDR RADIUS MAP REPORT\nSubject property: 1840 W Fulton Street, Chicago, IL\nParcel 17-07-226-014\nPhase I ESA workpaper sample. ASTM E1527-21 records review.",
+  "EDR RADIUS MAP REPORT\nSubject property: 1840 W Fulton Street, Chicago, IL\nParcel 17-07-226-014\nSample environmental records for a Phase I site review.",
   "TABLE 3 LEAKING UNDERGROUND STORAGE TANKS\nAcme Cleaners, 1812 W Fulton St, 0.12 mi N\n1987 gasoline release. Case closed 1994 with residual contamination noted.\nLUST ID 1987-4412.",
   "DRY CLEANERS\nFulton Street Cleaners, 1840 W Fulton Street, subject property\nCity directory listing 1968-1984. Chlorinated solvent use reported.",
   "SPILLS\nERNS spill 12 May 2003, 0.04 mi E adjoining alley\n55 gallons mineral spirits released during drum transfer.",
@@ -185,8 +185,8 @@ export function demoDataset(): Dataset {
 
   return {
     id: DEMO_ID,
-    name: "1840 W Fulton Street Phase I ESA",
-    subtitle: "Read-only sample package · ASTM E1527-21",
+    name: "1840 W Fulton Street",
+    subtitle: "Read-only sample site",
     createdAt: "2026-12-01T00:00:00.000Z",
     public: true,
     targetParcel: { address: "1840 W Fulton Street, Chicago, IL", parcelId: "17-07-226-014", lat: 41.8864, lng: -87.6712 },
@@ -237,8 +237,8 @@ const cite = (eventId: string, page: number, quote: string, table: string | null
 
 export function demoBrief(): Brief {
   return {
-    headline: "1840 W Fulton Street: historical dry cleaning on the subject property is a REC; the adjoining closed LUST is an HREC/CREC.",
-    narrative: "This sample Phase I ESA briefing is compiled from the EDR-style radius packet for 1840 W Fulton Street, Chicago. It is a workpaper, not a signed Environmental Professional opinion.",
+    headline: "1840 W Fulton Street: past dry cleaning on this property is a serious environmental risk. A closed leaking fuel tank next door still has leftover groundwater contamination.",
+    narrative: "This sample summary is compiled from the radius packet for 1840 W Fulton Street, Chicago. It helps the reviewer; it is not a signed Environmental Professional opinion.",
     subjectProperty: {
       summary: "The subject property is the industrial parcel at 1840 W Fulton Street (parcel 17-07-226-014). Directories and the 1921 Sanborn map show dry-cleaning occupancy.",
       citations: [cite("e-subject", 3, "Fulton Street Cleaners, 1840 W Fulton Street, subject property", "Dry Cleaners")],

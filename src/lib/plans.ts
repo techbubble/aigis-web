@@ -26,7 +26,7 @@ export const PLANS: Record<Plan, { name: string; seats: number; stories: number;
 export const PRICE = { soloMonthly: 500, proMonthly: 1500, extraSeatMonthly: 99, reportMin: 150, reportMax: 250 };
 
 export const FEATURE_LABEL: Record<Feature, string> = {
-  stories: "Phase I packages from your files",
+  stories: "Site packets from your files",
   share: "Sharing with your team",
   notes: "Notes on the map",
   design: "Map design",

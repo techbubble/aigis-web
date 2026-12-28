@@ -8,15 +8,15 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
-const description = "Telligis reads LightBox EDR and ERIS radius reports and prior Phase I/II PDFs, maps findings on the target parcel with ASTM search radii, and writes an ASTM E1527-21 structured REC briefing with click-to-source citations.";
+const description = "Upload a property's environmental packet. Telligis maps every spill, tank, dry cleaner, and past site use, then writes a risk summary where each finding clicks to the page it came from.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://telligis.com"),
-  title: "Telligis · Phase I ESA workpapers for ASTM E1527-21",
+  title: "Telligis · Map every environmental risk around a property",
   description,
   applicationName: "Telligis",
-  openGraph: { type: "website", siteName: "Telligis", title: "Telligis · Phase I ESA workpapers for ASTM E1527-21", description, url: "/" },
-  twitter: { card: "summary_large_image", title: "Telligis · Phase I ESA workpapers for ASTM E1527-21", description },
+  openGraph: { type: "website", siteName: "Telligis", title: "Telligis · Map every environmental risk around a property", description, url: "/" },
+  twitter: { card: "summary_large_image", title: "Telligis · Map every environmental risk around a property", description },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

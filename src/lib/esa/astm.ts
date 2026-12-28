@@ -12,6 +12,16 @@ export const REC_CLASS_LABEL: Record<RecClass, string> = {
   unreviewed: "Unreviewed",
 };
 
+// Plain-English hover text for the industry class names above.
+export const REC_CLASS_HINT: Record<RecClass, string> = {
+  REC: "REC: a current environmental risk on or near the property",
+  HREC: "HREC: a past environmental risk that was closed",
+  CREC: "CREC: leftover contamination that remains under a control",
+  de_minimis: "De minimis: a minor issue that is not treated as a site risk",
+  not_a_rec: "Not a REC: reviewed and not treated as an environmental risk",
+  unreviewed: "Unreviewed: not yet classified",
+};
+
 // ASTM E1527-21 approximate minimum search distances, in miles.
 export const ASTM_RINGS = [
   { id: "subject", label: "Subject / adjoining", miles: 0.05, color: "#1769ff" },

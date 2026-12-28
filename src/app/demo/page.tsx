@@ -4,8 +4,8 @@ import { demoBrief, demoDataset } from "@/lib/demo/package";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Live Phase I ESA demo · Telligis",
-  description: "Read-only sample Phase I ESA package with ASTM search radii, cited REC briefing, and click-to-source PDF pages.",
+  title: "Live demo · Telligis",
+  description: "Walk through a sample Chicago property. See spills, tanks, and past dry cleaning on a timeline map, then click any finding to open the source page.",
 };
 
 export default function DemoPage() {

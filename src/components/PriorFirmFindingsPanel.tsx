@@ -143,7 +143,7 @@ export function PriorFirmFindingsPanel({
           {error && <p className="text-xs text-mist">{error}</p>}
           {!loading && !error && findings.length === 0 && (
             <div className="space-y-2">
-              <p className="text-xs leading-relaxed text-mist">No prior firm findings within {radiusMiles.toFixed(1)} mi. Index this organization&apos;s reports to search Phase I/II work, borings and groundwater hits.</p>
+              <p className="text-xs leading-relaxed text-mist">No earlier findings from this firm within {radiusMiles.toFixed(1)} mi. Index this organization&apos;s reports to search prior site reviews, soil borings, and groundwater hits.</p>
               {storyId && (
                 <button onClick={() => void indexStory()} disabled={indexing} className="rounded-md border border-line bg-ink-2 px-2.5 py-1.5 text-xs text-fog hover:bg-ink-3 disabled:opacity-60">
                   {indexing ? "Indexing…" : "Index this story"}

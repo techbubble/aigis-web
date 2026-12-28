@@ -1,14 +1,14 @@
 # Telligis
 
-**Phase I ESA workpapers for ASTM E1527-21**
+**Map every environmental risk around a property**
 
-Telligis is an analyst workpaper for environmental and engineering consultancies. Drop in LightBox EDR or ERIS radius reports, historicals, and prior Phase I/II PDFs. Telligis pulls out every finding that has a place and a time, puts it on a timeline map centered on the target parcel with ASTM search radii, and writes a structured REC briefing with click-to-source page and table citations. Ask it questions and it answers from the package, with citations, and moves the map itself.
+Telligis is for environmental and engineering firms. Upload hundreds of pages of spill records, underground tanks, past dry cleaners, historical maps, and prior site reports. Telligis plots every incident around the property on a timeline map and writes a risk summary. Click any finding to open the exact page and quote it came from. It is built for Phase I environmental site assessments (ASTM E1527-21) and supports LightBox EDR, ERIS, and prior inspection PDFs.
 
-Telligis does not replace the Environmental Professional and does not issue a signed ASTM opinion.
+Telligis does not replace the Environmental Professional and does not issue a signed opinion.
 
 Live at [telligis.com](https://telligis.com).
 
-![EDR and ERIS reports and Phase I PDFs flow through extraction into findings that land on an animated globe](public/workflow.svg)
+![Site packets flow through Telligis into a map of spills, tanks, and past uses, then a cited risk summary](public/workflow.svg)
 
 ## What it does
 

@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   const session = await getSession();
   if (!session?.org) return Response.json({ error: "Sign in to upload" }, { status: 401 });
   if (!session.superAdmin && !hasFeature(session.org.plan, "stories")) {
-    return Response.json({ error: "Upgrade to Solo or Pro to upload Phase I packages." }, { status: 403 });
+    return Response.json({ error: "Upgrade to Solo or Pro to upload site packets." }, { status: 403 });
   }
   const body = (await req.json()) as HandleUploadBody;
   const json = await handleUpload({
